@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>12월 7-13일 — 워치타워 온라인 라이브러리</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📚️</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub- docId-202026406 pub-mwb26 pub-집교 pub-mwb26 docClass-106 jwac showRuby ml-KO ms-KOREAN dir-ltr includeSecondaryNav" data-lang="KO" dir="ltr" id="article" lang="ko" role="article">
+<div class="scalableui">
+<header>
+<h1 class="du-fontSize--basePlus2 du-color--textSubdued" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>12월 7-13일</h1>
+<h2 class="du-fontSize--base du-margin-top--2 du-margin-top-desktopOnly--4" data-pid="2" id="p2"><a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/0/0"><strong>에스겔 3-4장</strong></a></h2>
+</header>
+<div class="bodyTxt">
+<h3 class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-horizontal--8 du-fontSize--base du-borderStyle-top--solid du-borderColor--borderDefault du-borderWidth--2 du-padding-top--4 du-padding-top-desktopOnly--5" data-pid="3" id="p3"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/0/0"><strong>노래 71</strong></a> <strong>및 기도 | 소개말</strong> <span class="du-fontWeight--normal">(1분)</span></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[노래 71]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="91" data-no="91" id="page91"></span><strong>71번</strong></p>
+<h1 data-pid="2" id="p2"><strong>우리는 여호와의 군대!</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016871/0/0">에베소 6:11-14</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">우리는 여호와의</p>
+<p class="sz" data-pid="5" id="p5">용감한 군대.</p>
+<p class="sp" data-pid="6" id="p6">예수의 지휘 아래</p>
+<p class="sz" data-pid="7" id="p7">사탄과 맞서네.</p>
+<p class="sp" data-pid="8" id="p8">충실하게 말씀을</p>
+<p class="sz" data-pid="9" id="p9">전파하면서</p>
+<p class="sp" data-pid="10" id="p10">계속 전진하네,</p>
+<p class="sz" data-pid="11" id="p11">두려움 없이.</p>
+<div class="chorus"><p class="se" data-pid="12" id="p12">(후렴)</p>
+<p class="sp" data-pid="13" id="p13">주 여호와의 군대,</p>
+<p class="sz" data-pid="14" id="p14" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">기뻐 외치세,</p>
+<p class="sp" data-pid="15" id="p15">“하느님의 통치</p>
+<p class="sz" data-pid="16" id="p16" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">시작되었다.”</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="17" id="p17">소중한 주의 양들</p>
+<p class="sz" data-pid="18" id="p18">찾아야 하네.</p>
+<p class="sp" data-pid="19" id="p19">길 잃고 탄식하는</p>
+<p class="sz" data-pid="20" id="p20">수많은 사람을.</p>
+<p class="sp" data-pid="21" id="p21">충실하게 찾아가</p>
+<p class="sz" data-pid="22" id="p22">계속 돌보며</p>
+<p class="sp" data-pid="23" id="p23">함께 모이도록</p>
+<p class="sz" data-pid="24" id="p24">초대하리라.</p>
+<div class="chorus"><p class="se" data-pid="25" id="p25">(후렴)</p>
+<p class="sp" data-pid="26" id="p26">주 여호와의 군대,</p>
+<p class="sz" data-pid="27" id="p27" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">기뻐 외치세,</p>
+<p class="sp" data-pid="28" id="p28">“하느님의 통치</p>
+<p class="sz" data-pid="29" id="p29" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">시작되었다.”</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="30" id="p30"><span aria-hidden="true" class="pageNum" data-before-text="92" data-no="92" id="page92"></span>예수의 명령 따라</p>
+<p class="sz" data-pid="31" id="p31">주의 군대는</p>
+<p class="sp" data-pid="32" id="p32">전투할 준비하고</p>
+<p class="sz" data-pid="33" id="p33">굳건히 서 있네.</p>
+<p class="sp" data-pid="34" id="p34">신중하게 옳은 길</p>
+<p class="sz" data-pid="35" id="p35">계속 걸으며</p>
+<p class="sp" data-pid="36" id="p36">위험 직면해도</p>
+<p class="sz" data-pid="37" id="p37">진리 지키리.</p>
+<div class="chorus"><p class="se" data-pid="38" id="p38">(후렴)</p>
+<p class="sp" data-pid="39" id="p39">주 여호와의 군대,</p>
+<p class="sz" data-pid="40" id="p40" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">기뻐 외치세,</p>
+<p class="sp" data-pid="41" id="p41">“하느님의 통치</p>
+<p class="sz" data-pid="42" id="p42" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">시작되었다.”</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="43" id="p43">(<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016871/1/0">빌립보 1:7;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016871/1/1"> 빌레몬 2</a> 참조)</p>
+</div>
+<p class="sb" data-pid="44" id="p44"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+<div class="du-fontSize--basePlus2 dc-icon--gem dc-icon-layout--top dc-icon-bgColor--teal-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-margin-top--8 du-margin-bottom--2" id="tt7">
+<h2 class="du-fontSize--base du-color--teal-700 du-margin-vertical--0" data-pid="4" id="p4"><strong>성경에 담긴 보물</strong></h2>
+</div>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--bgSecondary du-margin-top--8 du-padding-bottom--4" id="tt9">
+<div class="dc-bleedToArticleEdge" id="f1">
+<figure>
+<img alt="호별 방문을 하는 두 형제가 집주인이 화를 내자 차분하게 그 집을 떠납니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/mwb26/2026/450" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/mwb26/2026/451" style="max-width: min(100%, 700px); height: auto;"/>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">호별 방문을 하는 두 형제가 집주인이 화를 내자 차분하게 그 집을 떠납니다.</td></tr></tbody></table></div></figure>
+</div>
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-top--8 du-margin-bottom--0" data-pid="5" id="p5"><strong>1. 우리가 두려움 없이 전파하는 이유</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt11">
+<div class="du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt12">
+<p data-pid="6" id="p6">(10분)</p>
+</div>
+<p data-pid="7" id="p7">여호와께서는 우리가 전파하는 데 필요한 힘을 주십니다 (<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/1/0">겔 3:8, 9</a>; <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/1/0">「파22.11」 5면 10-11항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[겔 3:8, 9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-8-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20626">8 </a>보아라! 내가 너의 얼굴을 그들의 얼굴처럼 단단하게 만들고 너의 이마를 그들의 이마처럼 단단하게 만들었다.<a class="b" data-bid="55-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/54">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-9-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20627">9 </a>내가 너의 이마를 부싯돌보다 더 단단하게 하여<a class="b" data-bid="56-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/55">+</a> 다이아몬드처럼 만들었다. 그들을 두려워하지 말고, 그들의 얼굴을 보고 겁내지 마라.<a class="b" data-bid="57-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/56">+</a> 그들은 반역하는 집이기 때문이다.”</span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「파22.11」 5면 10-11항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="19" data-rel-pid="[48]" id="p19" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> 우리가 전파 활동을 수행하려면 어떤 도움이 필요합니까? 에스겔의 경우를 다시 생각해 보겠습니다. 그는 전파 활동을 시작하기 전에 하느님의 영을 통해 필요한 힘을 얻었습니다. 오늘날 우리도 하느님의 영의 도움을 받아야만 전파 활동을 수행할 수 있습니다. 왜 그러합니까? 사탄이 전파 활동을 중단시키려고 우리와 맞서 싸우고 있기 때문입니다. (<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/23/0">계시록 12:17</a>) 사람의 관점에서 보면 우리는 결코 사탄에게 상대가 되지 않습니다. 하지만 우리는 전파 활동을 통해 사탄에게 승리를 거두고 있습니다! (<a class="b" data-bid="25-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/24/0">계시록 12:9-11</a>) 어떻게 말입니까? 우리는 전파 활동에 참여함으로 사탄의 위협을 두려워하지 않는다는 것을 나타냅니다. 우리가 전파할 때마다 사탄은 패배를 맛보게 됩니다. 우리가 반대를 받으면서도 계속 전파 활동을 수행하고 있다는 점을 생각해 보십시오. 그 점을 생각하면, 성령이 우리를 강력하게 해 주며 우리가 여호와의 승인을 받고 있다는 것을 확신하게 됩니다.—<a class="b" data-bid="26-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/25/0">마태 5:10-12;</a><a class="b" data-bid="26-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/25/1"> 베드로 전서 4:14</a>.</div><div class="sb" data-pid="20" data-rel-pid="[49]" id="p20" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> 여호와께서 비유적으로 에스겔의 얼굴과 이마를 단단하게 만드셨다는 점에서 또 무엇을 <span aria-hidden="true" class="pageNum" data-before-text="6" data-no="6" id="page6"></span>배울 수 있습니까? 하느님의 영은 우리가 봉사에서 어떤 어려움에 직면하든 그 어려움을 극복할 수 있도록 도와줍니다. (<a class="b" data-bid="27-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/26/0">고린도 후서 4:7-9</a>) 그러면 하느님의 영을 계속 받으려면 어떻게 해야 합니까? 여호와께서 우리의 기도를 들어 주실 것이라고 확신하면서 꾸준히 기도로 성령을 구해야 합니다. 예수께서는 제자들에게 ‘계속 청하고, 계속 찾고, 계속 두드리라’고 말씀하셨습니다. 여호와께서는 그처럼 ‘청하는 사람들에게 성령을 주실’ 것입니다.—<a class="b" data-bid="28-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/27/0">누가 11:9,</a><a class="b" data-bid="28-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/27/1"> 13;</a><a class="b" data-bid="28-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/27/2"> 사도 1:14;</a><a class="b" data-bid="28-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2022640/27/3"> 2:4</a>.</div></td></tr></tbody></table></div>
+<p data-pid="8" id="p8">우리가 전하는 소식은 여호와께서 주신 것입니다 (<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/2/0">겔 3:10, 11</a>; <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/2/0">「철」 134면 7항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[겔 3:10, 11]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-10-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20628">10 </a>그분이 계속 내게 말씀하셨다. “사람의 아들아, 내가 너에게 하는 말을 모두 마음에 받아들이고 귀 기울여 들어라. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-11-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20629">11 </a>그리고 유배된 네 백성<a class="fn pr" data-fnid="14" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/13" id="footnotesource14">*</a><em> (각주: 직역하면 “네 백성의 아들들”.)</em><a class="b" data-bid="58-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/57">+</a> 가운데로 들어가서 그들에게 말하여라. 그들이 듣든지 듣지 않든지, 너는 ‘주권자인 주 여호와가 이렇게 말한다’ 하고 말하여라.”<a class="b" data-bid="59-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/58">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「철」 134면 7항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="parNum" data-pnum="7"><strong><sup>7</sup></strong></span> 하느님의 말씀에 들어 있는 소식은 힘이 있습니다. (<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102009061/10/0">히브리 4:12</a>) 따라서 오늘날 그리스도인들은 예수와 바울과 다른 사도들처럼 하느님의 말씀을 근거로 가르칩니다. 우리 역시 사람들이 올바른 결론을 내리도록 돕고 성경의 의미를 설명하며 우리가 가르치는 내용을 <span aria-hidden="true" class="pageNum" data-before-text="135" data-no="135" id="page135"></span>증명해 주는 성경 구절을 보여 줍니다. 우리가 전하는 소식은 우리의 것이 아닙니다. 성경을 자주 사용하는 것은 우리가 전하는 소식이 우리의 생각이 아니라 하느님의 가르침이라는 것을 사람들이 분별하는 데 도움이 됩니다. 또한 그 소식이 하느님의 말씀에 확고한 기초를 두고 있다는 것을 기억할 필요가 있습니다. 성경은 온전히 신뢰할 만합니다. 이 점을 알면 바울처럼 그 소식을 담대하게 전할 수 있는 확신을 갖게 되지 않습니까?</td></tr></tbody></table></div>
+<p data-pid="9" id="p9">우리의 전파 활동은 생명을 구하는 일입니다 (<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/3/0">겔 3:18, 19;</a><a class="b" data-bid="4-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/3/1"> 딤전 4:16</a>; <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/3/0">「파18.05」 19면 8-9항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[겔 3:18, 19;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-18-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20636">18 </a>내가 악인에게 ‘너는 반드시 죽을 것이다’ 하고 말하는데도, 네가 그에게 경고하지 않고, 자기의 악한 길에서 돌아서서 계속 살도록 경고하는 말을 하지 않으면,<a class="b" data-bid="67-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/66">+</a> 그는 악하므로 자기 잘못 때문에 죽겠지만,<a class="b" data-bid="68-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/67">+</a> 나는 그의 피를 네게서 되찾을<a class="fn" data-fnid="15" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/14" id="footnotesource15">*</a><em> (각주: 또는 “피에 대한 책임을 너에게 물을”.)</em> 것이다.<a class="b" data-bid="69-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/68">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-19-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20637">19 </a>그러나 네가 악인에게 경고하는데도 그가 자기의 악과 자기의 악한 길에서 돌아서지 않는다면, 그는 자기 잘못 때문에 죽겠지만, 너는 틀림없이 네 생명<a class="fn" data-fnid="16" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/15" id="footnotesource16">*</a><em> (각주: 또는 “영혼”.)</em>을 구할 것이다.<a class="b" data-bid="70-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/69">+</a> </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[딤전 4:16]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v54-4-16-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070158/29855">16 </a>그대 자신과 그대의 가르침에 한결같이 주의를 기울이십시오.<a class="b" data-bid="94-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070158/93">+</a> 이러한 일들을 꾸준히 하십시오. 이렇게 하면 그대 자신과 그대의 말을 잘 듣는 사람들을 구원하게 될 것입니다.<a class="b" data-bid="95-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070158/94">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「파18.05」 19면 8-9항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="18" data-rel-pid="[41]" id="p18" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="8"><strong><sup>8</sup></strong></span> 우리가 계속 전파해야 하는 이유가 또 있습니다. <strong><em>우리는 경고를 발하기 위해 전파합니다.</em></strong> 성경은 노아를 가리켜 “전파자”라고 말합니다. <strong>(</strong><a class="b" data-bid="17-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/16/0"><strong>베드로 후서 2:5</strong></a> <strong>낭독)</strong> 분명 그는 대홍수 전에 전파하면서 다가오는 멸망에 대해서도 경고했을 것입니다. 그렇게 말할 수 있는 이유는 무엇입니까? 예수께서 이렇게 말씀하셨기 때문입니다. “홍수 이전 시대에, 노아가 방주에 들어가던 날까지 사람들은 먹고 마시고 장가가고 시집가고 하면서 홍수가 닥쳐 그들을 모두 쓸어버릴 때까지 <strong><em>유의하지 않았습니다.</em></strong> ‘사람의 아들’의 임재도 그러할 것입니다.” (<a class="b" data-bid="18-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/17/0">마태 24:38, 39</a>) 사람들이 냉담한 반응을 보였지만, 노아는 하느님이 주신 경고의 소식을 충실히 전했습니다.</div><div class="sb" data-pid="19" data-rel-pid="[41]" id="p19" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> 오늘날 우리는 왕국 소식을 전함으로 사람들에게 인류에 대한 하느님의 뜻이 무엇인지 배울 수 있는 기회를 줍니다. 여호와처럼 우리도 사람들이 그 소식을 받아들이고 ‘계속 살기를’ 진심으로 바랍니다. (<a class="b" data-bid="19-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/18/0">에스겔 18:23</a>) 또한 우리는 호별 방문을 하거나 공공장소에서 전파할 때, 하느님의 왕국이 와서 이 불경건한 세상을 없앨 것이라고 가능한 한 많은 사람들에게 경고합니다.—<a class="b" data-bid="20-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/19/0">에스겔 3:18, 19;</a><a class="b" data-bid="20-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/19/1"> 다니엘 2:44;</a><a class="b" data-bid="20-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2018404/19/2"> 계시록 14:6, 7</a>.</div></td></tr></tbody></table></div>
+</div>
+</div>
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-top--8 du-margin-bottom--0" data-pid="10" id="p10"><strong>2. 영적 보물 찾기</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt14">
+<div class="du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt15">
+<p data-pid="11" id="p11">(10분)</p>
+</div>
+<ul class="du-listStyleType--none du-padding-inlineStart--0"><li><p data-pid="12" id="p12"><a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/4/0">겔 4:12-15</a>—여호와께서 에스겔의 말을 기꺼이 들어주신 것에서 무엇을 배울 수 있습니까? (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/4/0">「파94」 8/1 13면 14-15항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[겔 4:12-15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-4-12-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20657">12 </a>너는 둥근 보리빵처럼 그 빵을 먹되, 그들의 눈앞에서 마른 인분을 땔감으로 써서 그것을 구워라.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-4-13-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20658">13 </a>여호와께서 또 말씀하셨다. “내가 이스라엘 사람들을 나라들 가운데로 흩어 버리면, 그들이 거기에서 이와 같이 자기들의 빵—부정한 것—을 먹을 것이다.”<a class="b" data-bid="90-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/89">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-4-14-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20659">14 </a>그래서 내가 말씀드렸다. “안 됩니다. 주권자인 주 여호와여! 어릴 때부터 지금까지 저는 죽어 있는 짐승이나 찢긴 짐승의 고기를 먹어<a class="b" data-bid="91-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/90">+</a> 저 자신<a class="fn" data-fnid="25" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/24" id="footnotesource25">*</a><em> (각주: 또는 “제 영혼”.)</em>을 더럽힌 적이 없습니다. 부정한<a class="fn" data-fnid="26" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/25" id="footnotesource26">*</a><em> (각주: 또는 “더러운”.)</em> 고기를 제 입에 넣은 적도 없습니다.”<a class="b" data-bid="92-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/91">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-4-15-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20660">15 </a>그러자 그분이 내게 말씀하셨다. “좋다. 인분 대신에 쇠똥을 쓰도록 허락한다. 그것으로 빵을 구워라.” </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「파94」 8/1 13면 14-15항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="20" data-rel-pid="[47]" id="p20" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="14"><sup>14</sup></span> 여호와께서는 다른 경우에도 행로를 바꾸신 적이 있는데—비교적 사소한 문제에 대해서도 그렇게 하셨습니다. 예를 들어, 한번은 여호와께서 예언자 에스겔에게 예언적 드라마를 연출할 사명을 주셨을 때, 그분의 교훈 중에는 에스겔에게 인분을 연료로 사용하여 음식을 만들라는 지시가 들어 있었습니다. 이것은 그 예언자에게 너무 힘겨운 일이었기에, 그는 “오호라 주 여호와여”라고 외치면서 자기에게 그처럼 역겨운 일을 하지 않게 해 달라고 간청하였습니다. 여호와께서는 이 예언자의 감정을 불합리한 것으로 일축하지 않으셨습니다. 오히려 그분은 에스겔에게, 오늘날까지 많은 나라에서 흔히 사용하는 연료인 쇠똥을 사용하도록 허락하셨습니다.—<a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/20/0">에스겔 4:12-15</a>.</div><div class="sb" data-pid="21" data-rel-pid="[48]" id="p21" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="15"><sup>15</sup></span> 우리 하나님 여호와의 겸손을 깊이 생각해 보는 것은 마음을 푸근하게 해주지 않습니까? (<a class="b" data-bid="22-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/21/0">시 18:35</a>, 「신세」 참조) 그분은 우리보다 엄청나게 더 높으신 분입니다. 그렇지만 그분은 불완전한 인간들의 말을 참을성 있게 귀기울여 들으시며 때로는 그에 따라 행로를 바꾸시기까지 하십니다. 여호와께서는 아브라함이 소돔과 고모라의 멸망에 관해 그분께 상세히 간청하는 것을 허락하셨습니다. (<a class="b" data-bid="23-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/22/0">창세 18:23-33</a>) 그리고 그분은 반역적인 이스라엘인들을 멸망시키고 대신에 모세에게서 강국이 나오게 하시겠다는 그분의 제안에 대해 모세가 이의를 제기하는 것을 허락하셨습니다. (<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/23/0">출애굽 32:7-14;</a><a class="b" data-bid="24-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/23/1"> 신명 9:14,</a><a class="b" data-bid="24-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/23/2"> 19</a>; 비교 <a class="b" data-bid="25-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/24/0">아모스 7:1-6</a>) 이렇게 하심으로 그분은 겸손한 종들을 위해 완전한 본을 세우셨으며, 그분의 종들도 다른 사람의 말에 귀기울이는 것이 합리적이고 가능할 경우, 그렇게 하려는 자진성을 나타내야 합니다.—비교 <a class="b" data-bid="26-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1994563/25/0">야고보 1:19</a>.</div></td></tr></tbody></table></div>
+
+</li>
+<li class="du-margin-top--8"><p data-pid="14" id="p14">이번 주 성경 읽기를 통해 어떤 영적 보물을 발견했습니까?</p>
+
+</li>
+</ul>
+</div>
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-top--8 du-margin-bottom--0" data-pid="16" id="p16"><strong>3. 성경 낭독</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt28">
+<p data-pid="17" id="p17">(4분) <a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/202026406/5/0">겔 3:16-27</a> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/5/0">「읽가」 2과</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[겔 3:16-27]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-16-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20634">16 </a>7일 후에 여호와의 말씀이 나에게 임했다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-17-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20635">17 </a>“사람의 아들아, 내가 너를 이스라엘 집의 파수꾼으로 임명하였다.<a class="b" data-bid="65-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/64">+</a> 너는 내 입에서 나오는 말을 듣고 나를 대신하여 그들에게 경고해야 한다.<a class="b" data-bid="66-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/65">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-18-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20636">18 </a>내가 악인에게 ‘너는 반드시 죽을 것이다’ 하고 말하는데도, 네가 그에게 경고하지 않고, 자기의 악한 길에서 돌아서서 계속 살도록 경고하는 말을 하지 않으면,<a class="b" data-bid="67-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/66">+</a> 그는 악하므로 자기 잘못 때문에 죽겠지만,<a class="b" data-bid="68-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/67">+</a> 나는 그의 피를 네게서 되찾을<a class="fn" data-fnid="15" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/14" id="footnotesource15">*</a><em> (각주: 또는 “피에 대한 책임을 너에게 물을”.)</em> 것이다.<a class="b" data-bid="69-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/68">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-19-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20637">19 </a>그러나 네가 악인에게 경고하는데도 그가 자기의 악과 자기의 악한 길에서 돌아서지 않는다면, 그는 자기 잘못 때문에 죽겠지만, 너는 틀림없이 네 생명<a class="fn" data-fnid="16" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/15" id="footnotesource16">*</a><em> (각주: 또는 “영혼”.)</em>을 구할 것이다.<a class="b" data-bid="70-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/69">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-20-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20638">20 </a>그리고 의인이 자기 의를 버리고 그릇된<a class="fn" data-fnid="17" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/16" id="footnotesource17">*</a><em> (각주: 또는 “불공정한”.)</em> 일을 한다면, 내가 그 앞에 걸림돌을 놓아 그가 죽게 할 것이다.<a class="b" data-bid="71-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/70">+</a> 네가 그에게 경고하지 않았으면, 그는 자기 죄 때문에 죽고 그의 의로운 행동들은 기억되지 않을 것이지만, 나는 그의 피를 네게서 되찾을<a class="fn" data-fnid="18" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/17" id="footnotesource18">*</a><em> (각주: 또는 “피에 대한 책임을 너에게 물을”.)</em> 것이다.<a class="b" data-bid="72-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/71">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-21-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20639">21 </a>그러나 의인이 죄를 짓지 않도록 네가 경고하여서 그가 죄를 짓지 않으면, 그는 경고를 받았기 때문에 반드시 계속 살겠고,<a class="b" data-bid="73-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/72">+</a> 너도 네 생명<a class="fn" data-fnid="19" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/18" id="footnotesource19">*</a><em> (각주: 또는 “영혼”.)</em>을 구할 것이다.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-22-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20640">22 </a>그곳에서 여호와의 손이 내게 내렸다. 그리고 그분이 내게 말씀하셨다. “일어나서 골짜기<a class="fn" data-fnid="20" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/19" id="footnotesource20">*</a><em> (각주: 또는 “평야”.)</em>로 가거라. 거기에서 내가 너와 이야기하겠다.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-23-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20641">23 </a>그래서 내가 일어나 골짜기<a class="fn" data-fnid="21" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070130/20" id="footnotesource21">*</a><em> (각주: 또는 “평야”.)</em>로 가서 보니, 여호와의 영광이 거기에 있었는데,<a class="b" data-bid="74-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/73">+</a> 내가 크발 강가에서 보았던 영광과 같았다.<a class="b" data-bid="75-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/74">+</a> 나는 얼굴을 숙이고 엎드렸다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20642">24 </a>그때에 영이 내 속으로 들어와 나를 내 발로 일어서게 했다.<a class="b" data-bid="76-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/75">+</a> 그리고 그분이 내게 이렇게 말씀하셨다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-24-2">“가서 문을 닫고 집 안에 있어라. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20643">25 </a>너 사람의 아들아, 사람들이 너를 밧줄로 감고 묶어서, 네가 그들에게 나가지 못하게 할 것이다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-26-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20644">26 </a>그리고 내가 네 혀를 입천장에 붙여 말을 못 하게 만들 것이니, 너는 그들을 책망하지 못할 것이다. 그들은 반역하는 집이기 때문이다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-3-27-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070130/20645">27 </a>그러나 내가 너와 이야기할 때에는 네 입을 열어 줄 것이니, 너는 그들에게 ‘주권자인 주 여호와가 이렇게 말한다’ 하고 말해야 한다.<a class="b" data-bid="77-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/76">+</a> 들을 사람은 듣고,<a class="b" data-bid="78-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/77">+</a> 듣지 않을 사람은 듣지 않게 두어라. 그들은 반역하는 집이기 때문이다.”<a class="b" data-bid="79-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070130/78">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「읽가」 2과]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="5" data-no="5" id="page5"></span><strong>2과</strong></p>
+<h1 data-pid="2" id="p2"><strong>자연스럽게 말하기</strong></h1>
+</header>
+<div class="bodyTxt">
+<div class="west_left eighth suppressZoom" id="f1">
+<figure>
+<img alt="참조 성구" class="west_left eighth suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/th/2018/25" height="104" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/th/2018/26" width="150"/>
+</figure>
+</div>
+<h2 data-pid="3" id="p3"><a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102018442/0/0"><strong>고린도 후서 2:17</strong></a></h2>
+<div class="grpItems du-clearfix"><p data-pid="4" id="p4"><strong>이 과의 요점:</strong> 말하는 내용과 듣는 사람에 대해 자신이 느끼는 감정을 담아서 진심 어리고 자연스러운 방식으로 말해야 합니다.</p>
+<table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Embedded Video]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/5/0" style="display: block;" target="_blank"><img src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/th/2018/31" style="display: block; margin: 0 auto; max-width: min(100%, 700px); height: auto;"/></a></td></tr></tbody></table>
+<h2 data-pid="5" id="p5"><strong>어떻게 해야 하는가?</strong></h2>
+</div><ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="6" id="p6"> <strong>기도하면서 주의 깊이 준비한다.</strong> 자신이 긴장할까 봐 지나치게 걱정하는 것이 아니라 전할 소식에 집중할 수 있도록 도와 달라고 기도하십시오. 전달해야 할 요점들을 정신에 새기십시오. 자료의 표현을 그대로 사용하지 말고 사상을 자신의 말로 표현하십시오.</p>
+<table class="box-supplement-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; background-color: #f1f3f5; border-top: 1px solid #a7a7a7; border-left: 1px solid #a7a7a7; border-right: 1px solid #a7a7a7; border-bottom: 1px solid #a7a7a7; border-radius: 0px;"><tbody><tr><td style="padding: 15px 33px 30px; font-size: 1.2em; line-height: 1.5; color: #212529; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; border-top-left-radius: 0px; border-top-right-radius: 0px;"><div class="grpItems imgWestEighth"><div class="west_left eighth suppressZoom" id="f2">
+<figure>
+<img alt="실용적인 제안" class="west_left eighth suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/th/2018/27" height="104" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/th/2018/28" width="150"/>
+</figure>
+</div>
+<p data-pid="7" id="p7">성경이나 출판물의 내용을 읽어 주려고 한다면, 내용을 잘 파악해서 유창하게 낭독하도록 하십시오. 사람들의 말을 인용한 부분은 감정을 잘 살려 낭독해야 합니다. 그렇다고 지나치게 과장해서 읽어서는 안 됩니다.</p>
+</div></td></tr></tbody></table>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="8" id="p8"> <strong>진심을 담아 말한다.</strong> 듣는 사람들에게 왜 이 소식이 필요할지 생각하고 그들에게 초점을 맞추십시오. 그러면 당신의 자세와 몸짓과 표정에서 진심 어린 따뜻함과 관심이 나타날 것입니다.</p>
+<table class="box-supplement-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; background-color: #f1f3f5; border-top: 1px solid #a7a7a7; border-left: 1px solid #a7a7a7; border-right: 1px solid #a7a7a7; border-bottom: 1px solid #a7a7a7; border-radius: 0px;"><tbody><tr><td style="padding: 15px 33px 30px; font-size: 1.2em; line-height: 1.5; color: #212529; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; border-top-left-radius: 0px; border-top-right-radius: 0px;"><div class="grpItems imgWestEighth"><div class="west_left eighth suppressZoom" id="f3">
+<figure>
+<img alt="실용적인 제안" class="west_left eighth suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/th/2018/29" height="104" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/th/2018/30" width="150"/>
+</figure>
+</div>
+<p data-pid="9" id="p9">자연스럽게 말해야 한다고 해서 아무렇게나 말해도 된다는 것은 아닙니다. 또렷하고 문법에 맞게 말하면 당신이 전하는 소식에 품위가 더해질 것입니다.</p>
+</div></td></tr></tbody></table>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="10" id="p10"> <strong>듣는 사람을 바라본다.</strong> 상대의 눈을 바라보는 것이 무례하게 여겨지지 않는다면 듣는 사람을 바라보며 말하십시오. 연설할 때 청중 전체를 바라보거나 한 번에 훑어보지 말고 한 명씩 바라보십시오.</p>
+</li>
+</ul>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<div class="dc-icon--wheat dc-icon-layout--top dc-icon-bgColor--gold-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-fontSize--basePlus2 du-borderStyle-bottom--solid du-borderColor--borderDefault du-borderWidth--1 du-margin-top--12 du-margin-bottom--2 du-padding-bottom--2" id="tt29">
+<h2 class="du-fontSize--base du-color--gold-700 du-margin-vertical--0" data-pid="18" id="p18"><strong>야외 봉사에 힘쓰십시오</strong></h2>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="19" id="p19"><strong>4. 대화 시작하기</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt32">
+<p data-pid="20" id="p20">(3분) 호별 방문. 집주인에게 한 가지 성경 진리에 대해 이야기한다. 「사람들을 사랑하십시오」 팜플렛 <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/6/0">부록 가</a>에 나오는 주제나 그 밖의 주제를 사용한다. (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/7/0">「랑제」 1과 요점 5</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[부록 가]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="contextTtl du-color--white du-letterSpacing--2" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="28" data-no="28" id="page28"></span><strong>부록 가</strong></div><h1 class="du-color--coolGray-500 du-margin-top--6" data-pid="2" id="p2"><strong>우리가 사람들에게 알려 주고 싶은 진리</strong></h1><div data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">예수께서는 마음이 진실한 사람들이 진리를 들으면 그것이 진리임을 분별할 것이라고 말씀하셨습니다. (<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/0/0">요한 10:4,</a><a class="b" data-bid="1-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/0/1"> 27</a>) 따라서 우리는 사람들에게 이야기할 때 항상 간단한 성경 진리를 전해 주기를 원합니다. 먼저, “···라는 점을 알고 계셨나요?”나 “···라는 점을 들어 보셨나요?”와 같은 질문을 사용해 성경 진리를 이야기해 보십시오. 그런 다음, 성구를 사용해 그 진리를 설명해 주십시오. 간단한 성경 진리를 이야기해 주는 것만으로도 사람들의 마음에 진리의 씨를 심어 줄 수 있습니다. 그리고 하느님께서는 그 씨가 자라게 해 주실 것입니다!—<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/1/0">고린도 전서 3:6, 7</a>.</div><ul class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12"><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="4" id="p4"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=13-19:0"><strong>미래</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="5" id="p5"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=19-24:0"><strong>가정</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="6" id="p6"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=24-29:0"><strong>하느님</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="7" id="p7"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=29-33:0"><strong>기도</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="8" id="p8"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=33-38:0"><strong>예수</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="9" id="p9"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=38-42:0"><strong>하느님의 왕국</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="10" id="p10"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=42-47:0"><strong>고난</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="11" id="p11"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=47-52:0"><strong>죽음</strong></a></p>
+</li><li class="du-margin-children-vertical--2" style="line-height: 1.5; margin-bottom: 15px"><p data-pid="12" id="p12"><a class="it" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/1102023316#h=52-56:0"><strong>종교</strong></a></p>
+</li></ul><h2 class="du-fontSize--basePlus1" data-pid="13" id="p13"><strong>미래</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="14" id="p14">지금 일어나고 있는 일들과 사람들이 나타내는 태도를 보면 이 세상에 곧 변화가 있을 것임을 알 수 있습니다.—<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/2/0">마태 24:3,</a><a class="b" data-bid="3-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/2/1"> 7, 8;</a><a class="b" data-bid="3-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/2/2"> 누가 21:10, 11;</a><a class="b" data-bid="3-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/2/3"> 디모데 후서 3:1-5</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="15" id="p15">지구는 결코 멸망되지 않을 것입니다.—<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/3/0">시 104:5;</a><a class="b" data-bid="4-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/3/1"> 전도 1:4</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="16" id="p16">환경 문제가 해결되고 땅이 낙원이 될 것입니다.—<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/4/0">이사야 35:1, 2;</a><a class="b" data-bid="5-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/4/1"> 계시록 11:18</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="17" id="p17">모든 사람이 아프지 않고 건강해질 것입니다.—<a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/5/0">이사야 33:24;</a><a class="b" data-bid="6-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/5/1"> 35:5, 6</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="18" id="p18">죽지 않고 땅에서 영원히 살게 될 것입니다.—<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/6/0">시 37:29;</a><a class="b" data-bid="7-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/6/1"> 마태 5:5</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="19" id="p19"><strong>가정</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="20" id="p20">남편은 “자신을 사랑하듯이 아내를 사랑”해야 합니다.—<a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/7/0">에베소 5:33;</a><a class="b" data-bid="8-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/7/1"> 골로새 3:19</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="21" id="p21">아내는 남편을 깊이 존경해야 합니다.—<a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/8/0">에베소 5:33;</a><a class="b" data-bid="9-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/8/1"> 골로새 3:18</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="22" id="p22">남편과 아내는 서로에게 충실해야 합니다.—<a class="b" data-bid="10-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/9/0">말라기 2:16;</a><a class="b" data-bid="10-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/9/1"> 마태 19:4-6,</a><a class="b" data-bid="10-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/9/2"> 9;</a><a class="b" data-bid="10-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/9/3"> 히브리 13:4</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="23" id="p23">부모를 존경하고 부모의 말에 순종하는 자녀는 행복하고 성공적인 삶을 살게 됩니다.—<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/10/0">잠언 1:8, 9;</a><a class="b" data-bid="11-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/10/1"> 에베소 6:1-3</a>.</p>
+</li></ol><div class="imgCredit" data-pid="58" id="p58" style="margin-top: 0; margin-bottom: 8px"><a href="https://www.nasa.gov">NASA</a>, <a href="https://www.esa.int">ESA</a> and the Hubble Heritage Team (<a href="https://www.stsci.edu">STScI</a>/<a href="https://www.aura-astronomy.org">AURA</a>)-ESA/<a href="https://esahubble.org">Hubble</a> Collaboration. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://esahubble.org/images/heic0702a/">Source</a>.</div><h2 class="du-fontSize--basePlus1" data-pid="24" id="p24"><strong>하느님</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="25" id="p25">하느님에게는 이름이 있습니다.—<a class="b" data-bid="12-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/11/0">시 83:18;</a><a class="b" data-bid="12-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/11/1"> 예레미야 10:10</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="26" id="p26">하느님은 우리에게 중요한 소식을 알려 주셨습니다.—<a class="b" data-bid="13-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/12/0">디모데 후서 3:16, 17;</a><a class="b" data-bid="13-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/12/1"> 베드로 후서 1:20, 21</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="27" id="p27">하느님은 공정하시고 편견이 없으십니다.—<a class="b" data-bid="14-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/13/0">신명 10:17;</a><a class="b" data-bid="14-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/13/1"> 사도 10:34, 35</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="28" id="p28">하느님은 우리를 돕고 싶어 하십니다.—<a class="b" data-bid="15-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/14/0">시 46:1;</a><a class="b" data-bid="15-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/14/1"> 145:18, 19</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="29" id="p29"><span aria-hidden="true" class="pageNum" data-before-text="29" data-no="29" id="page29"></span><strong>기도</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="30" id="p30">하느님은 우리가 그분에게 기도하기를 바라십니다.—<a class="b" data-bid="16-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/15/0">시 62:8;</a><a class="b" data-bid="16-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/15/1"> 65:2;</a><a class="b" data-bid="16-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/15/2"> 베드로 전서 5:7</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="31" id="p31">성경은 기도하는 방법을 알려 줍니다.—<a class="b" data-bid="17-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/16/0">마태 6:7-13;</a><a class="b" data-bid="17-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/16/1"> 누가 11:1-4</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="32" id="p32">우리는 자주 기도해야 합니다.—<a class="b" data-bid="18-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/17/0">마태 7:7, 8;</a><a class="b" data-bid="18-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/17/1"> 데살로니가 전서 5:17</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="33" id="p33"><strong>예수</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="34" id="p34">예수는 훌륭한 선생님이셨으며 그분의 가르침은 오늘날 우리에게도 도움이 됩니다.—<a class="b" data-bid="19-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/18/0">마태 6:14, 15,</a><a class="b" data-bid="19-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/18/1"> 34;</a><a class="b" data-bid="19-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/18/2"> 7:12</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="35" id="p35">예수는 오늘날 일어나는 일들을 예언했습니다.—<a class="b" data-bid="20-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/19/0">마태 24:3,</a><a class="b" data-bid="20-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/19/1"> 7, 8,</a><a class="b" data-bid="20-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/19/2"> 14;</a><a class="b" data-bid="20-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/19/3"> 누가 21:10, 11</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="36" id="p36">예수는 하느님의 아들입니다.—<a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/20/0">마태 16:16;</a><a class="b" data-bid="21-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/20/1"> 요한 3:16;</a><a class="b" data-bid="21-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/20/2"> 요한 1서 4:15</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="37" id="p37">예수는 전능한 하느님이 아닙니다.—<a class="b" data-bid="22-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/21/0">요한 14:28;</a><a class="b" data-bid="22-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/21/1"> 고린도 전서 11:3</a>.</p>
+</li></ol><div class="imgCredit" data-pid="61" id="p61" style="margin-top: 0; margin-bottom: 8px">Based on NASA/Visible Earth imagery</div><h2 class="du-fontSize--basePlus1" data-pid="38" id="p38"><strong>하느님의 왕국</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="39" id="p39">하느님의 왕국은 하늘에 있는 실제 정부입니다.—<a class="b" data-bid="23-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/22/0">다니엘 2:44;</a><a class="b" data-bid="23-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/22/1"> 7:13, 14;</a><a class="b" data-bid="23-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/22/2"> 마태 6:9, 10;</a><a class="b" data-bid="23-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/22/3"> 계시록 11:15</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="40" id="p40">앞으로는 인간 정부가 아니라 하느님의 왕국이 온 땅을 다스릴 것입니다.—<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/23/0">시 2:7-9;</a><a class="b" data-bid="24-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/23/1"> 다니엘 2:44</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="41" id="p41">하느님의 왕국만이 인류가 겪고 있는 모든 문제를 해결할 수 있습니다.—<a class="b" data-bid="25-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/24/0">시 37:10, 11;</a><a class="b" data-bid="25-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/24/1"> 46:9;</a><a class="b" data-bid="25-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/24/2"> 이사야 65:21-23</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="42" id="p42"><strong>고난</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="43" id="p43">우리가 겪는 고난은 하느님 때문이 아닙니다.—<a class="b" data-bid="26-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/25/0">신명 32:4;</a><a class="b" data-bid="26-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/25/1"> 야고보 1:13</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="44" id="p44">이 세상은 사탄이 통치하고 있습니다.—<a class="b" data-bid="27-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/26/0">누가 4:5, 6;</a><a class="b" data-bid="27-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/26/1"> 요한 1서 5:19</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="45" id="p45">하느님은 우리가 고난을 겪을 때 도와주고 싶어 하십니다.—<a class="b" data-bid="28-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/27/0">시 34:17-19;</a><a class="b" data-bid="28-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/27/1"> 이사야 41:10,</a><a class="b" data-bid="28-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/27/2"> 13</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="46" id="p46">하느님이 곧 모든 고난을 없애실 것입니다.—<a class="b" data-bid="29-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/28/0">이사야 65:17;</a><a class="b" data-bid="29-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/28/1"> 계시록 21:3, 4</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="47" id="p47"><strong>죽음</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="48" id="p48">죽은 사람은 의식이 없으며 고통도 느끼지 못합니다.—<a class="b" data-bid="30-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/29/0">전도 9:5;</a><a class="b" data-bid="30-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/29/1"> 요한 11:11-14</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="49" id="p49">죽은 사람은 우리에게 도움을 주거나 해를 끼칠 수 없습니다.—<a class="b" data-bid="31-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/30/0">시 146:4;</a><a class="b" data-bid="31-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/30/1"> 전도 9:6,</a><a class="b" data-bid="31-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/30/2"> 10</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="50" id="p50">사망한 가족과 친구들이 부활될 것입니다.—<a class="b" data-bid="32-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/31/0">욥 14:13-15;</a><a class="b" data-bid="32-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/31/1"> 요한 5:28, 29;</a><a class="b" data-bid="32-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/31/2"> 사도 24:15</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="51" id="p51">“더 이상 죽음이 없을 것입니다.”—<a class="b" data-bid="33-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/32/0">계시록 21:3, 4;</a><a class="b" data-bid="33-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/32/1"> 이사야 25:8</a>.</p>
+</li></ol><h2 class="du-fontSize--basePlus1" data-pid="52" id="p52"><strong>종교</strong></h2><ol class="du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12 du-margin-inlineStart--2 du-margin-children-vertical--0"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="53" id="p53">모든 종교를 하느님이 좋아하시는 것은 아닙니다.—<a class="b" data-bid="34-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/33/0">예레미야 7:11;</a><a class="b" data-bid="34-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/33/1"> 마태 7:13, 14,</a><a class="b" data-bid="34-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/33/2"> 21-23</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="54" id="p54">하느님은 위선을 싫어하십니다.—<a class="b" data-bid="35-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/34/0">이사야 29:13;</a><a class="b" data-bid="35-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/34/1"> 미가 3:11;</a><a class="b" data-bid="35-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/34/2"> 마가 7:6-8</a>.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="55" id="p55">진정한 사랑을 보이는 종교가 참종교입니다.—<a class="b" data-bid="36-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/35/0">미가 4:3;</a><a class="b" data-bid="36-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102023316/35/1"> 요한 13:34, 35</a>.</p>
+</li></ol></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「랑제」 1과 요점 5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div data-pid="20" id="p20" style="margin-top: 0; margin-bottom: 8px">5. <strong>잘 들으십시오.</strong></div><ol class="du-listStyleType--source du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="21" id="p21"> 말을 너무 많이 하지 마십시오.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="22" id="p22"> 상대방이 자기 생각을 편하게 이야기할 수 있게 해 주십시오. 적절한 경우에는 질문을 하십시오.</p>
+</li></ol></td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="21" id="p21"><strong>5. 대화 시작하기</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt34">
+<p data-pid="22" id="p22">(4분) 공개 증거. 여호와의 증인이 사이비 종교라는 말을 들은 적이 있는 집주인과 대화한다. (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/8/0">「랑제」 4과 요점 4</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「랑제」 4과 요점 4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">4. <strong>우리가 전하는 진리가 성경에 근거한 것임을 상대방이 분명히 알 수 있게 하십시오.</strong> 하느님의 말씀에 들어 있는 진리는 사람들의 마음을 감동시킵니다. 우리가 그 말씀을 사용하면 사람들이 올바른 기초 위에 믿음을 세우도록 도와줄 수 있습니다.</td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="23" id="p23"><strong>6. 제자가 되도록 돕기</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt36">
+<p data-pid="24" id="p24">(5분) 연구생에게 신체적 깨끗함에 대해 말한다. (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/9/0">「랑제」 12과 요점 4</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「랑제」 12과 요점 4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div data-pid="17" id="p17" style="margin-top: 0; margin-bottom: 8px">4. <strong>연구생이 발전하는 데 방해가 되는 것이 무엇인지 파악하고, 그러한 장애물을 극복할 수 있도록 도와주십시오.</strong></div><ol class="du-listStyleType--source du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="18" id="p18"> 이렇게 자문해 보십시오.</p>
+<ul class="du-listStyleType--disc"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="19" id="p19">  ‘연구생이 침례받을 정도로 발전하는 데 방해가 되는 것은 무엇인가?’</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="20" id="p20">  ‘그를 어떻게 도와줄 수 있는가?’</p>
+</li>
+</ul>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="21" id="p21"> 연구생이 발전하기 위해 해야 할 일에 관해 솔직하면서도 사랑에 찬 방식으로 이야기할 수 있게 용기를 달라고 기도하십시오.</p>
+</li></ol></td></tr></tbody></table></div>
+</div>
+<div class="dc-icon--sheep dc-icon-layout--top dc-icon-bgColor--red-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-fontSize--basePlus2 du-borderStyle-bottom--solid du-borderColor--borderDefault du-borderWidth--1 du-margin-top--12 du-margin-bottom--2 du-padding-bottom--2" id="tt37">
+<h2 class="du-fontSize--base du-color--maroon-600 du-margin-vertical--0" data-pid="25" id="p25"><strong>그리스도인 생활</strong></h2>
+</div>
+<h3 class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-horizontal--8 du-fontSize--base" data-pid="26" id="p26"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/10/0"><strong>노래 161</strong></a></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[노래 161]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><strong>161번</strong></p>
+<h1 data-pid="2" id="p2"><strong>당신의 뜻 행하리다</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102022961/0/0">시편 40:8</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">“이는 사랑하는 내 아들.”</p>
+<p class="sb" data-pid="5" id="p5">울려 퍼진 주의 말씀.</p>
+<p class="sb" data-pid="6" id="p6">예수 마음 깊이 새겼죠,</p>
+<p class="sb" data-pid="7" id="p7">당신의 오랜 뜻을.</p>
+<p class="sb" data-pid="8" id="p8">주를 향한 그 사랑으로</p>
+<p class="sb" data-pid="9" id="p9">유혹 이겨 내셨죠.</p>
+<p class="sb" data-pid="10" id="p10">당신의 뜻을 사랑하신</p>
+<p class="sb" data-pid="11" id="p11">그분 따르리이다.</p>
+<div class="chorus"><p class="se" data-pid="12" id="p12">(코러스)</p>
+<p class="se" data-pid="13" id="p13">당신의 뜻 행하리다.</p>
+<p class="sb" data-pid="14" id="p14">가장 큰 기쁨입니다.</p>
+<p class="sb" data-pid="15" id="p15">내 온 마음, 내 정성을</p>
+<p class="sb" data-pid="16" id="p16">영원히 드리리다.</p>
+<p class="sb" data-pid="17" id="p17">당신의 뜻 행하리다.</p>
+<p class="sb" data-pid="18" id="p18">가장 큰 영예입니다.</p>
+<p class="sb" data-pid="19" id="p19">내 아버지, 내 하느님</p>
+<p class="sb" data-pid="20" id="p20">주의 기쁨이 나의</p>
+<p class="sb" data-pid="21" id="p21">기쁨이죠.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="22" id="p22">나를 당신께 이끄시니</p>
+<p class="sb" data-pid="23" id="p23">내 맘 벅차오릅니다.</p>
+<p class="sb" data-pid="24" id="p24">큰 목소리로 외칩니다,</p>
+<p class="sb" data-pid="25" id="p25">당신의 선하심을.</p>
+<p class="sb" data-pid="26" id="p26">크고 놀라운 주의 이름</p>
+<p class="sb" data-pid="27" id="p27">모두 알게 하리다.</p>
+<p class="sb" data-pid="28" id="p28">내게 이보다 영예로운</p>
+<p class="sb" data-pid="29" id="p29">삶이 있겠습니까?</p>
+<div class="chorus"><p class="se" data-pid="30" id="p30">(코러스)</p>
+<p class="se" data-pid="31" id="p31">당신의 뜻 행하리다.</p>
+<p class="sb" data-pid="32" id="p32">가장 큰 기쁨입니다.</p>
+<p class="sb" data-pid="33" id="p33">내 온 마음, 내 정성을</p>
+<p class="sb" data-pid="34" id="p34">영원히 드리리다.</p>
+<p class="sb" data-pid="35" id="p35">당신의 뜻 행하리다.</p>
+<p class="sb" data-pid="36" id="p36">가장 큰 영예입니다.</p>
+<p class="sb" data-pid="37" id="p37">내 아버지, 내 하느님</p>
+<p class="sb" data-pid="38" id="p38">주의 기쁨이 나의</p>
+<p class="sb" data-pid="39" id="p39">기쁨이죠.</p>
+<p class="sb" data-pid="40" id="p40">주 뜻 행하리다.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="41" id="p41">(<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102022961/1/0">시 40:3,</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102022961/1/1"> 10</a> 참조)</p>
+</div>
+<p class="sb" data-pid="42" id="p42"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+<h3 class="du-fontSize--base du-color--maroon-600 du-margin-top--8 du-margin-bottom--0" data-pid="27" id="p27"><strong>7. 회중의 필요</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt42">
+<p data-pid="28" id="p28">(15분)</p>
+</div>
+<h3 class="du-fontSize--base du-color--maroon-600 du-margin-top--8 du-margin-bottom--0" data-pid="29" id="p29"><strong>8. 회중 성서 연구</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt44">
+<p data-pid="30" id="p30">(30분) <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/11/0">「용하」 20장</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「용하」 20장]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<div class="suppressZoom" id="f1">
+<figure>
+<img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/490" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/491" style="max-width: min(100%, 700px); height: auto;"/>
+</figure>
+</div>
+<p class="contextTtl du-letterSpacing--1 du-color--orange-700 du-borderColor--orange-700 du-borderStyle-bottom--solid du-borderWidth--1 du-padding-vertical--2" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="94" data-no="94" id="page94"></span><strong>20</strong> 삼손</p>
+<h1 class="du-color--coolGray-600 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="2" id="p2"><strong>약할 때에 용기를 내다</strong></h1>
+</header> <div class="clearfix alternatePresentation clickable noTooltips">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/488" data-alt-type="svg" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/486" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">인쇄판</div>
+</div>
+<div class="clearfix alternatePresentation clickable noTooltips hidden">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/489" data-alt-type="svg" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/487" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">인쇄판</div>
+</div>
+<div class="bodyTxt">
+<div id="tt4">
+<p data-pid="3" id="p3">삼손은 아무것도 볼 수 없었습니다. 하지만 블레셋 사람들이 조롱하고 비웃는 소리는 들을 수 있었습니다. 어쩌다 이런 처지가 된 것입니까? 그는 어리석게도 하느님께서 주신 힘의 비밀을 다른 사람에게 털어놓았으며, 그로 인해 블레셋 사람들에게 잡혀 눈이 멀게 되었습니다. 블레셋 사람들은 그에게 족쇄를 채워 감옥에서 힘든 일을 하게 했습니다. 이제 그들이 그와 그의 하느님 여호와를 조롱하고 있는 것입니다. 삼손은 상황이 이렇게 된 데는 자신의 책임이 크다는 것을 알았습니다. 그는 이제까지 대단한 용기를 나타내 왔지만, 과연 이런 상황에서도 용기를 낼 수 있을 것입니까?</p>
+<p data-pid="4" id="p4">20년 동안 삼손은 이스라엘의 재판관으로 일했습니다. 하지만 그는 다른 재판관들과는 달랐습니다. 바락, 기드온, 입다와 같은 재판관들은 군대를 이끌고 하느님의 적들과 싸웠습니다. 하지만 삼손은 군대 없이 <strong><em>혼자서</em></strong> 싸웠습니다! 여호와께서는 삼손 혼자서 수많은 블레셋 사람들을 물리치게 하셨습니다. 어떻게 그런 일이 가능했습니까?</p>
+<p data-pid="5" id="p5">삼손의 부모는 하느님의 지시에 따라 삼손이 나실인으로 평생 그분을 섬기게 했습니다. 그래서 삼손은 한 번도 머리카락을 깎지 않았습니다. 그가 나실인 서원을 지키는 동안 여호와께서는 그에게 엄청난 힘을 주셨습니다. 삼손은 맨손으로 사자를 둘로 찢어 버린 적도 있었습니다! 삼손은 하느님께서 주신 힘을 사용해 이스라엘 사람들을 압제하던 블레셋 사람들과 싸웠습니다. 당시 이스라엘 사람들은 하느님을 저버리고 우상 숭배를 하고 있었습니다.</p>
+<p data-pid="6" id="p6">한번은 이스라엘 사람들이 블레셋 사람들을 두려워해 삼손을 묶어 그들에게 넘겨주었습니다. 하지만 삼손은 자신을 묶은 밧줄을 불에 탄 아마실처럼 쉽게 끊어 버리고 수나귀의 턱뼈만을 사용해 블레셋 사람 1000명을 쳐 죽였습니다. 또 한번은 삼손이 가자에 갔을 때 그의 적들이 동이 트면 그를 죽이려고 매복해 있었습니다. 하지만 그는 한밤중에 일어나 도시 성문의 문짝들과 문기둥을 빗장째 뽑아서 어깨에 메고 약 60킬로미터 떨어져 있는 헤브론 근처의 산꼭대기로 갔습니다!</p>
+<p data-pid="7" id="p7">이렇게 삼손은 거듭거듭 블레셋 사람들에게 승리를 거두었습니다. 그는 블레셋 사람들에게 다곤을 비롯해 그들의 신들이 여호와의 충실한 종과 싸우는 데 아무런 도움도 주지 못한다는 것을 증명했습니다. 하지만 블레셋 사람들은 결국 삼손을 굴복시킬 교활한 방법을 찾아냈습니다. 바로 들릴라라는 여자를 이용하는 것이었습니다.</p>
+<p data-pid="8" id="p8"><span aria-hidden="true" class="pageNum" data-before-text="95" data-no="95" id="page95"></span>삼손은 그 여자를 사랑했지만 그 여자는 삼손을 배신했습니다. 들릴라는 삼손의 엄청난 힘이 어디에서 나오는지 알려 주는 대가로 블레셋 사람들에게서 많은 돈을 받았습니다. 그 여자가 끈질기게 졸라 대자 지친 삼손은 마침내 자신의 힘의 비밀을 털어놓았습니다. 그는 머리카락을 깎으면 자신이 보통 사람처럼 약해질 것이라고 말했습니다. 그래서 들릴라는 삼손이 잠들 때까지 기다렸다가 사람을 시켜 그의 긴 머리카락을 깎게 했습니다. 그러자 ‘여호와께서 그를 떠나셨다’고 성경은 알려 줍니다. 삼손이 힘을 잃게 된 것입니다. 그 후 블레셋 사람들이 들이닥쳐 그를 붙잡고 눈을 멀게 했습니다.</p>
+<p data-pid="9" id="p9">블레셋 사람들은 삼손이 그들을 위해 곡식을 맷돌질하는 고된 일을 하게 했습니다. 그들은 기쁨에 넘쳤습니다. 한때 도저히 이길 수 없었던 적이 그들의 노예가 되어 구리 족쇄를 차고 있는 것입니다. 그들은 다곤에게 영예를 돌리기 위해 큰 축제를 열었습니다. 축제 날에 많은 블레셋 사람들이 큰 신전에 모였습니다. 지붕에도 약 3000명이 있었습니다. 그들은 흥을 돋우려고 삼손을 불러내어 큰 기둥 사이에 세웠습니다. 그 무렵 삼손의 머리카락은 어느 정도 자라 있었고 그는 자신의 잘못을 깊이 뉘우치고 있었습니다.</p>
+<div class="stdPullQuote dc-ttClassStyle--unset du-color--orange-700 du-float-desktopOnly--inlineStart du-width-desktopOnly--oneHalf du-margin-inlineStart-mobileOnly--6 du-margin-inlineEnd-desktopOnly--4 du-margin-children-top-desktopOnly--0"><p data-pid="46" id="p46"><strong>삼손은 자신의 잘못 때문에 감옥에 갇혔지만, 마지막으로 자신의 힘을 여호와를 위해 사용했습니다</strong></p>
+</div>
+<p data-pid="10" id="p10">삼손은 양손을 두 기둥에 대고 여호와께 이전과 같은 힘을 달라고 청했습니다. 그는 이렇게 기도했습니다. “부디 저를 기억해 주십시오. 오 하느님, 부디 이번 한 번만 저에게 힘을 주십시오.” 그러고는 “제가 블레셋 사람들과 함께 죽게 해 주십시오!” 하고 외쳤습니다. 그가 온 힘을 다해 밀자 그 거대한 기둥들이 움직이기 시작했습니다. 블레셋 사람들이 어떻게 손쓸 겨를도 없이 그 기둥들과 함께 신전 전체가 무너져 내렸습니다! 그가 마지막으로 엄청난 힘을 발휘하여 많은 블레셋 사람들을 죽인 것입니다. 그가 이때 죽인 자들의 수가 그가 평생 죽인 자들의 수보다 더 많았습니다.</p>
+<div class="du-margin-vertical--8 du-margin-vertical-desktopOnly--12" id="f2">
+<figure>
+<img alt="삼손이 두 기둥 사이에 서서 기도하고 있고 많은 사람들이 흥청대며 그를 비웃고 있습니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/492" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/493" style="max-width: min(100%, 700px); height: auto;"/>
+</figure>
+</div>
+<p data-pid="11" id="p11">여러 세기 후에 사도 바울은 강한 믿음을 가진 사람들을 열거하면서 삼손도 언급했습니다. 바울은 그들이 “약한 상태에서 강해졌다”고 기록할 때 분명 큰 용기를 나타낸 삼손도 떠올렸을 것입니다.—<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025920/0/0">히브리 11:32-34</a>.</p>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="12" id="p12"><strong>성경 기록을 읽어 보십시오</strong></h3>
+<ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="13" id="p13"> <a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025920/1/0"><strong>사사기 13:1–16:31</strong></a></p>
+</li>
+</ul>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="14" id="p14"><strong>토의해 보십시오</strong></h3>
+<p data-pid="15" id="p15"><strong>삼손은 어떻게 용기를 나타냈습니까?</strong></p>
+
+</div>
+<div id="tt13">
+<h2 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--2" data-pid="17" id="p17"><span aria-hidden="true" class="pageNum" data-before-text="96" data-no="96" id="page96"></span><strong>더 깊이 알아보기</strong></h2>
+<ol class="du-listStyleType--source"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="18" id="p18"><strong>삼손이 시체를 만졌는데도 나실인 신분을 유지할 수 있었던 이유는 무엇입니까?</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/0/0">「파05」 1/15 30면 1항–31면 1항</a>)</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="20" id="p20"><strong>삼손이 도시 성문의 문짝들과 기둥들을 가자에서 헤브론으로 옮기는 데 하느님의 성령의 도움이 필요했다는 것을 어떻게 알 수 있습니까?</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/1/0">「파04」 10/15 15면 7-8항</a>) <span class="du-color--orange-700"><strong>삽화 가</strong></span></p>
+
+<div class="south_center" id="f3">
+<figure>
+<img alt="삼손이 도시 성문의 문짝들과 문기둥을 어깨에 메고 바위가 많은 언덕을 걸어 올라가고 있습니다. 배경에 있는 지도는 가자에서 헤브론까지의 거리와 고도 차이를 보여 줍니다." class="south_center" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/494" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/495" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="48" id="p48"><span class="dc-screenReaderText"><strong>삽화</strong></span> <span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>가</strong></span></p>
+</figcaption>
+</figure>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="22" id="p22"><strong>무엇을 볼 때 들릴라는 이스라엘 사람이었을 수 있습니까?</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/2/0">「파05」 3/15 28면 2항</a>)</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="24" id="p24"><strong>삼손이 자신의 “두 눈 중 하나”에 대해서만 복수를 하게 해 달라고 기도한 이유는 무엇입니까?</strong> (<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025920/2/0">사사 16:28</a>; <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/3/0">「통」 “삼손” 10항</a>)</p>
+
+</li>
+</ol>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="26" id="p26"><span aria-hidden="true" class="pageNum" data-before-text="97" data-no="97" id="page97"></span><strong>교훈점 적용하기</strong></h2>
+<ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="27" id="p27">  삼손은 들릴라가 계속 졸라 대자 그에게 비밀을 털어놓았습니다. 장로들과 그들의 아내들은 이 점을 통해 무엇을 배울 수 있습니까? <span class="du-color--orange-700"><strong>삽화 나</strong></span></p>
+
+<div class="south_center" id="f4">
+<figure>
+<img alt="삽화 모음: 1. 세 명의 장로가 한 자매를 만나고 있습니다. 2. 그중 한 장로가 나중에 집에서 아내와 차를 마시면서 이야기를 나누고 있습니다." class="south_center" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/496" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/497" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="60" id="p60"><span class="dc-screenReaderText"><strong>삽화</strong></span> <span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>나</strong></span></p>
+</figcaption>
+</figure>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="29" id="p29">  삼손이 심각한 잘못을 했는데도 후에 여호와께서는 그를 놀라운 일에 사용하셨습니다. 오늘날 그리스도인이 잘못을 할 경우, 그가 포기하지 않는 데 삼손의 예가 어떻게 도움이 됩니까?</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="31" id="p31">  당신은 어떻게 생활에서 삼손을 본받아 용기를 나타낼 수 있습니까?</p>
+
+</li>
+</ul>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="33" id="p33"><strong>시야를 넓혀 생각해 보기</strong></h2>
+<ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="34" id="p34">  이 성경 기록을 통해 여호와에 대해 무엇을 배울 수 있을까?</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="36" id="p36">  이 성경 기록은 여호와의 목적과 어떤 관련이 있을까?</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="38" id="p38">  부활된 삼손을 만나면 무엇을 물어볼까?</p>
+
+</li>
+</ul>
+<div class="du-bgColor--warmGray-50 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--4 du-padding-bottom--8" id="tt76">
+<h2 class="du-color--orange-700 du-margin-top--0" data-pid="40" id="p40"><strong>더 찾아보기</strong></h2>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt78">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f5">
+<figure>
+<a href="https://www.jw.org/finder?wtlocale=KO&amp;docid=502015259"><img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/498" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/499" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt79">
+<p data-pid="41" id="p41">삼손이 가장 힘센 사람이 될 수 있었던 이유가 무엇인지 자녀에게 가르쳐 주십시오.</p>
+<p data-pid="42" id="p42"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/4/0"><strong>“성령이 삼손에게 강한 힘을 주다”</strong> (「웹만성」 기사 14)</a></p>
+</div>
+</div>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt80">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f6">
+<figure>
+<a href="https://wol.jw.org/wol/rslink/r8/lp-ko?lang=KO&amp;docid=2023560&amp;pub=w23&amp;issuesymbol=w23.09&amp;issuedate=202309&amp;issuenumber=9"><img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/500" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/501" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt81">
+<p data-pid="43" id="p43">삼손에 대한 성경 기록에서 또 어떤 교훈을 배울 수 있습니까?</p>
+<p data-pid="44" id="p44"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025920/5/0"><strong>“삼손처럼 여호와를 의지하십시오”</strong> (「파23.09」 2-7면)</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-borderStyle-top--solid du-borderColor--borderDefault du-borderWidth--2 du-margin-top--12 du-padding-top--4 du-padding-top-desktopOnly--5" data-pid="31" id="p31"><strong>맺음말</strong> <span class="du-fontWeight--normal">(3 분)</span> <strong>|</strong> <span class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-inlineStart--2 dc-icon-margin-inlineEnd--8"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/202026406/12/0"><strong>노래 7</strong></a></span> <strong>및 기도</strong></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[노래 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="16" data-no="16" id="page16"></span><strong>7번</strong></p>
+<h1 data-pid="2" id="p2"><strong>여호와, 우리의 힘</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016807/0/0">이사야 12:2</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">여호와, 우리의 힘과 능력,</p>
+<p class="sz" data-pid="5" id="p5">구원과 기쁨을 주시는 분.</p>
+<p class="sp" data-pid="6" id="p6">우리는 당신의 증인 되어</p>
+<p class="sz" data-pid="7" id="p7">듣든지 않든지 전하리다.</p>
+<div class="chorus"><p class="se" data-pid="8" id="p8">(후렴)</p>
+<p class="sp" data-pid="9" id="p9">여호와, 우리의 힘과 능력,</p>
+<p class="sz" data-pid="10" id="p10" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">당신의 이름 알리리다.</p>
+<p class="sp" data-pid="11" id="p11">빛나는 여호와, 전능한 분,</p>
+<p class="sz" data-pid="12" id="p12" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">우리의 산성이 되시리다.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="13" id="p13">밝은 빛 우리 눈 열어 주니</p>
+<p class="sz" data-pid="14" id="p14">진리를 선명히 보나이다.</p>
+<p class="sp" data-pid="15" id="p15">성경을 살펴서 계명 듣고</p>
+<p class="sz" data-pid="16" id="p16">주의 왕국 편에 서리이다.</p>
+<div class="chorus"><p class="se" data-pid="17" id="p17">(후렴)</p>
+<p class="sp" data-pid="18" id="p18">여호와, 우리의 힘과 능력,</p>
+<p class="sz" data-pid="19" id="p19" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">당신의 이름 알리리다.</p>
+<p class="sp" data-pid="20" id="p20">빛나는 여호와, 전능한 분,</p>
+<p class="sz" data-pid="21" id="p21" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">우리의 산성이 되시리다.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="22" id="p22">즐거이 주의 뜻 행하리다,</p>
+<p class="sz" data-pid="23" id="p23">사탄이 비웃고 해하여도.</p>
+<p class="sp" data-pid="24" id="p24">주 통치 끝까지 옹호하여</p>
+<p class="sz" data-pid="25" id="p25">확고함 지키게 도우소서.</p>
+<div class="chorus"><p class="se" data-pid="26" id="p26">(후렴)</p>
+<p class="sp" data-pid="27" id="p27">여호와, 우리의 힘과 능력,</p>
+<p class="sz" data-pid="28" id="p28" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">당신의 이름 알리리다.</p>
+<p class="sp" data-pid="29" id="p29">빛나는 여호와, 전능한 분,</p>
+<p class="sz" data-pid="30" id="p30" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">우리의 산성이 되시리다.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="31" id="p31">(<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016807/1/0">사무엘하 22:3;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016807/1/1"> 시 18:2;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016807/1/2"> 이사야 43:12</a> 참조)</p>
+</div>
+<p class="sb" data-pid="32" id="p32"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="집교26 11월호 {StartingPageNumber}-{EndingPageNumber}면"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="집교26 11월호 {PageNumber}면"/>
+<input id="documentDescription" type="hidden" value="집교26 11월호"/>
+<input id="englishSym" type="hidden" value="mwb"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="mwb"/>
+<input id="chapNo" type="hidden" value="-1"/>
+<input id="issue" type="hidden" value="202611"/>
+<input id="docId" type="hidden" value="202026406"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=KO&amp;docid=202026406&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="12월 7-13일"/>
+<input id="parentTitle" type="hidden" value="그리스도인 생활과 봉사—집회 교재—2026"/>
+<input id="contentThumbnail" type="hidden" value="/ko/wol/d/r8/lp-ko/202026406/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
