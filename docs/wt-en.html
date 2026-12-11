@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>Show Yourself Thankful—Why and How? — Watchtower ONLINE LIBRARY</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📰</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub-w docId-2026601 pub-w26 pub-w pub-w26 docClass-40 jwac showRuby ml-E ms-ROMAN dir-ltr includeSecondaryNav" data-lang="E" dir="ltr" id="article" lang="en" role="article">
+<div class="scalableui">
+<header>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--coral-500 du-padding-vertical--2" id="tt2">
+<p class="contextTtl du-color--white" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="6" data-no="6" id="page6"></span><strong>DECEMBER 7-13, 2026</strong></p>
+</div>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt4">
+<p class="pubRefs" data-pid="2" id="p2"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026601/0/0"><strong>SONG 46</strong></a> We Thank You, Jehovah</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[SONG 46]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="60" data-no="60" id="page60"></span><strong>SONG 46</strong></p>
+<h1 data-pid="2" id="p2"><strong>We Thank You, Jehovah</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016846/0/0">1 Thessalonians 5:18</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">We thank you, Jehovah, each day and each night,</p>
+<p class="sz" data-pid="5" id="p5">That you shed upon us your precious light.</p>
+<p class="sp" data-pid="6" id="p6">We thank you that we have the priv’lege of prayer,</p>
+<p class="sz" data-pid="7" id="p7">That we can approach you with ev’ry care.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="8" id="p8">We thank you, Jehovah, for your loving Son,</p>
+<p class="sz" data-pid="9" id="p9">Who conquered the world; by his faith he won.</p>
+<p class="sp" data-pid="10" id="p10">We thank you for guidance in doing your will.</p>
+<p class="sz" data-pid="11" id="p11">You lovingly help us our vows fulfill.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="12" id="p12">We thank you, our God, for the honor to preach</p>
+<p class="sz" data-pid="13" id="p13">About your great name and the truth to teach.</p>
+<p class="sp" data-pid="14" id="p14">We thank you that soon all earth’s woes will be past,</p>
+<p class="sz" data-pid="15" id="p15">While your Kingdom blessings forever last.</p>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="16" id="p16">(See also <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016846/1/0">Ps. 50:14;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016846/1/1"> 95:2;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016846/1/2"> 147:7;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016846/1/3"> Col. 3:15</a>.)</p>
+</div>
+<p class="sb" data-pid="17" id="p17"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<h1 class="du-color--coolGray-700 du-margin-top--8" data-pid="3" id="p3"><strong>Show Yourself Thankful​—Why and How?</strong></h1>
+</header>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt8">
+<p class="themeScrp" data-pid="4" id="p4"><em>“Show yourselves thankful.”</em>​—<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/0/0">COL. 3:15</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[COL. 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29624">15 </a>Also, let the peace of the Christ rule in your hearts,<a class="b" data-bid="111-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/110">+</a> for you were called to that peace in one body. And show yourselves thankful. </span></td></tr></tbody></table></div>
+</div>
+<div class="du-color--textSubdued du-borderStyle-inlineStart--solid du-borderWidth--2 du-borderColor--coral-500 du-margin-vertical--8 du-margin-children--0 du-padding-inlineStart--4 du-padding-vertical--1" id="tt10">
+<p class="pubRefs" data-pid="5" id="p5"><strong>FOCUS</strong></p>
+<p class="pubRefs" data-pid="6" id="p6">To help us cultivate and demonstrate a thankful attitude.</p>
+</div>
+<div class="bodyTxt">
+<p class="qu" data-pid="40" id="p40"> <strong>1.</strong> What do you learn from John’s experience? (See also pictures.)</p>
+
+<p data-pid="7" data-rel-pid="[40]" id="p7"><span class="parNum" data-pnum="1"></span>AT THE age of 95, John<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/0" id="footnotesource1">a</a> was failing in health and had caregivers looking after him. Each day, whenever someone visited him or offered help even in a small way, John would say, “Thank you.” Then he would write the person’s name in a small notebook. At the end of the day, he would ask his caregiver to help him kneel beside his bed so that John could pray. He would then thank Jehovah for each individual who had shown him kindness that day. One of his caregivers said, “Despite his frail condition, John remained a very happy and contented person.” John’s experience shows that a thankful attitude contributes to happiness and contentment.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote a]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/0#footnotesource1">a</a> Name has been changed.</p></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f1">
+<figure>
+<img alt="Collage: 1. A young couple visit an elderly brother. The wife prepares refreshments while the elderly brother shows photos to her husband. 2. Before going to bed, the elderly brother kneels by his bed and prays. A notebook lies open on his bed, and his caregiver observes him." data-img-small-src="/en/wol/mp/r1/lp-e/w26/2026/587" src="https://wol.jw.org/en/wol/mp/r1/lp-e/w26/2026/588" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="73" id="p73">A thankful attitude contributes to happiness and contentment (See paragraph 1)<a class="fn" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/1" id="footnotesource2">b</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote b]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="79" id="p79"><a class="fn-symbol" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/1#footnotesource2">b</a> <strong>PICTURE DESCRIPTION:</strong> A reenactment of John’s experience.</p></td></tr></tbody></table></div>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Collage: 1. A young couple visit an elderly brother. The wife prepares refreshments while the elderly brother shows photos to her husband. 2. Before going to bed, the elderly brother kneels by his bed and prays. A notebook lies open on his bed, and his caregiver observes him.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="42" id="p42"> <strong>2.</strong> What is true of many in today’s world?</p>
+
+<p data-pid="8" data-rel-pid="[42]" id="p8"><span class="parNum" data-pnum="2"><strong><sup>2</sup></strong></span> Sadly, we live in a thankless world. The Bible foretold that in these last days, people would be unthankful. (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/1/0">2 Tim. 3:1, 2</a>) Some individuals may simply forget to express gratitude. However, many do not even see the need to be thankful​—they feel entitled, as if everything they have were owed to them. That is a selfish attitude.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Tim. 3:1, 2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-1-1"><a class="cl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29946"><strong>3</strong> </a>But know this, that in the last days<a class="b" data-bid="56-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070159/55">+</a> critical times hard to deal with will be here. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29947">2 </a>For men will be lovers of themselves, lovers of money, boastful, haughty, blasphemers, disobedient to parents, unthankful, disloyal, </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="44" id="p44"> <strong>3.</strong> What will we discuss in this article?</p>
+
+<p data-pid="9" data-rel-pid="[44]" id="p9"><span class="parNum" data-pnum="3"><strong><sup>3</sup></strong></span> Jehovah’s worshippers must be different from people in this thankless world. The apostle Paul urges us: “Show <span aria-hidden="true" class="pageNum" data-before-text="7" data-no="7" id="page7"></span>yourselves thankful.” (<a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/2/0">Col. 3:15</a>) So it is not enough for us to <strong><em>feel</em></strong> grateful; we also need to look for ways to <strong><em>express</em></strong> our thankfulness. Let us discuss three questions: (1) Why should we be thankful? (2) How can we cultivate a deep sense of gratitude? (3) How can we show ourselves thankful?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Col. 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29624">15 </a>Also, let the peace of the Christ rule in your hearts,<a class="b" data-bid="111-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/110">+</a> for you were called to that peace in one body. And show yourselves thankful. </span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="10" id="p10"><strong>WHY SHOULD WE BE THANKFUL?</strong></h2>
+<p class="qu" data-pid="46" id="p46"> <strong>4.</strong> Why is a thankless attitude harmful?</p>
+
+<p data-pid="11" data-rel-pid="[46]" id="p11"><span class="parNum" data-pnum="4"><strong><sup>4</sup></strong></span> <strong><em>A thankless attitude is harmful.</em></strong> Ungrateful people tend to be negative. The Bible says: “All the days of the afflicted one are bad.” (<a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/3/0">Prov. 15:15</a>) At times, we all face trials that can cause us to feel downhearted. We cannot always control the trials we face, but we can control how we respond to them. If we focus only on the negative things in our life, every day will seem “bad,” or gloomy. Such a mental and emotional outlook robs us of joy, for it blinds us to the positive things in our life.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Prov. 15:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/16938">15 </a>All the days of the afflicted one are bad,<a class="b" data-bid="465-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/464">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-2">But the one with a cheerful<a class="fn" data-fnid="188" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070124/187" id="footnotesource188">*</a><em> (Footnote: Or “good.”)</em> heart has a continual feast.<a class="b" data-bid="466-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/465">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="48" id="p48"> <strong>5.</strong> How does a thankful attitude increase our happiness?</p>
+
+<p data-pid="12" data-rel-pid="[48]" id="p12"><span class="parNum" data-pnum="5"><strong><sup>5</sup></strong></span> <strong><em>A thankful attitude is good for us.</em></strong> Gratitude increases our happiness. The latter part of <a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/4/0">Proverbs 15:15</a> says: “The one with a cheerful heart has a continual feast.” One who has “a cheerful heart” tends to focus on the positive​—the things for which he is thankful. As a result, the negative things in his life fade from view. Such a thankful, positive attitude makes him happier, causing him to feel as if he were enjoying “a continual feast.”</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Proverbs 15:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/16938">15 </a>All the days of the afflicted one are bad,<a class="b" data-bid="465-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/464">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-2">But the one with a cheerful<a class="fn" data-fnid="188" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070124/187" id="footnotesource188">*</a><em> (Footnote: Or “good.”)</em> heart has a continual feast.<a class="b" data-bid="466-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/465">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="50" id="p50"> <strong>6.</strong> Why can it be said that expressing gratitude helps us not to “be anxious”? (<a class="b" data-bid="29-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/28/0">Philippians 4:6, 7</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Philippians 4:6, 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-6-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070154/29540">6 </a>Do not be anxious over anything,<a class="b" data-bid="104-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/103">+</a> but in everything by prayer and supplication along with thanksgiving, let your petitions be made known to God;<a class="b" data-bid="105-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/104">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070154/29541">7 </a>and the peace<a class="b" data-bid="106-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/105">+</a> of God that surpasses all understanding will guard your hearts<a class="b" data-bid="107-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/106">+</a> and your mental powers by means of Christ Jesus.</span></div></td></tr></tbody></table></div>
+
+<p data-pid="13" data-rel-pid="[50]" id="p13"><span class="parNum" data-pnum="6"><strong><sup>6</sup></strong></span> <strong>Read</strong> <a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/5/0"><strong>Philippians 4:6, 7</strong></a><strong>.</strong> Thanksgiving, expressing our gratitude to Jehovah in prayer, can help us not to “be anxious.” Why can we say that? Because when we express gratitude, we shift our focus away from what we may or may not have tomorrow to what Jehovah has already given us. As we reflect on how he has cared for us until now, we strengthen <span aria-hidden="true" class="pageNum" data-before-text="8" data-no="8" id="page8"></span>our confidence that he will continue to care for us in the future​—thus helping us not to be anxious about tomorrow. (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/6/0">Matt. 6:25-34</a>) Also, in response to our heartfelt, even tearful prayers, Jehovah gives us “the peace of God,” a peace of mind and heart that eases anxiety.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Philippians 4:6, 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-6-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070154/29540">6 </a>Do not be anxious over anything,<a class="b" data-bid="104-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/103">+</a> but in everything by prayer and supplication along with thanksgiving, let your petitions be made known to God;<a class="b" data-bid="105-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/104">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070154/29541">7 </a>and the peace<a class="b" data-bid="106-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/105">+</a> of God that surpasses all understanding will guard your hearts<a class="b" data-bid="107-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/106">+</a> and your mental powers by means of Christ Jesus.</span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 6:25-34]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-25-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23423">25 </a>“On this account I say to you: Stop being anxious<a class="b" data-bid="224-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/223">+</a> about your lives as to what you will eat or what you will drink, or about your bodies as to what you will wear.<a class="b" data-bid="225-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/224">+</a> Does not life mean more than food and the body than clothing?<a class="b" data-bid="226-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/225">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-26-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23424">26 </a>Observe intently the birds of heaven;<a class="b" data-bid="227-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/226">+</a> they do not sow seed or reap or gather into storehouses, yet your heavenly Father feeds them. Are you not worth more than they are? </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-27-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23425">27 </a>Who of you by being anxious can add one cubit to his life span?<a class="b" data-bid="228-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/227">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-28-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23426">28 </a>Also, why are you anxious about clothing? Take a lesson from the lilies of the field, how they grow; they do not toil, nor do they spin; </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-29-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23427">29 </a>but I tell you that not even Solʹo·mon<a class="b" data-bid="229-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/228">+</a> in all his glory was arrayed as one of these. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-30-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23428">30 </a>Now if this is how God clothes the vegetation of the field that is here today and tomorrow is thrown into the oven, will he not much rather clothe you, you with little faith? </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-31-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23429">31 </a>So never be anxious<a class="b" data-bid="230-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/229">+</a> and say, ‘What are we to eat?’ or, ‘What are we to drink?’ or, ‘What are we to wear?’<a class="b" data-bid="231-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/230">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-32-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23430">32 </a>For all these are the things the nations are eagerly pursuing. Your heavenly Father knows that you need all these things.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-33-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23431">33 </a>“Keep on, then, seeking first the Kingdom and his righteousness, and all these other things will be added to you.<a class="b" data-bid="232-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/231">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-34-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23432">34 </a>So never be anxious about the next day,<a class="b" data-bid="233-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/232">+</a> for the next day will have its own anxieties. Each day has enough of its own troubles.</span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="52" id="p52"> <strong>7.</strong> How does a thankful attitude draw us closer to Jehovah? (<a class="b" data-bid="30-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/29/0">James 1:17</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[James 1:17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v59-1-17-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070163/30375">17 </a>Every good gift and every perfect present is from above,<a class="b" data-bid="21-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/20">+</a> coming down from the Father of the celestial lights,<a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/21">+</a> who does not vary or change like the shifting shadows.<a class="fn pr" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070163/0" id="footnotesource1">*</a><em> (Footnote: Or “with whom there is not a variation of the turning of the shadow.”)</em><a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/22">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="14" data-rel-pid="[52]" id="p14"><span class="parNum" data-pnum="7"><strong><sup>7</sup></strong></span> <strong><em>A thankful attitude draws us closer to Jehovah.</em></strong> Every good thing that we have comes from Jehovah. <strong>(Read</strong> <a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/7/0"><strong>James 1:17</strong></a><strong>.)</strong> He has given us many gifts, including the ransom and the hope of salvation. Why? Not because we deserve them, but because he loves us. (<a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/8/0">Rom. 3:24;</a><a class="b" data-bid="9-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/8/1"> Eph. 2:8</a>) When we are grateful for Jehovah’s undeserved kindness, we draw closer to him as our beloved Father and best Friend.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[James 1:17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v59-1-17-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070163/30375">17 </a>Every good gift and every perfect present is from above,<a class="b" data-bid="21-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/20">+</a> coming down from the Father of the celestial lights,<a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/21">+</a> who does not vary or change like the shifting shadows.<a class="fn pr" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070163/0" id="footnotesource1">*</a><em> (Footnote: Or “with whom there is not a variation of the turning of the shadow.”)</em><a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/22">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Rom. 3:24;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-3-24-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070149/28107">24 </a>and it is as a free gift<a class="b" data-bid="102-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/101">+</a> that they are being declared righteous by his undeserved kindness<a class="b" data-bid="103-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/102">+</a> through the release by the ransom paid by Christ Jesus.<a class="b" data-bid="104-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/103">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eph. 2:8]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-2-8-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29329">8 </a>By this undeserved kindness you have been saved through faith,<a class="b" data-bid="40-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/39">+</a> and this is not of your own doing; rather, it is God’s gift.<a class="b" data-bid="41-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/40">+</a> </span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="15" id="p15"><strong>HOW CAN WE CULTIVATE A DEEP SENSE OF GRATITUDE?</strong></h2>
+<p class="qu" data-pid="54" id="p54"> <strong>8.</strong> How do we benefit by reflecting on past blessings? (<a class="b" data-bid="31-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/30/0">2 Corinthians 4:7</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Corinthians 4:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/28958">7 </a>However, we have this treasure<a class="b" data-bid="85-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/84">+</a> in earthen vessels,<a class="b" data-bid="86-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/85">+</a> so that the power beyond what is normal may be God’s and not from us.<a class="b" data-bid="87-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/86">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="16" data-rel-pid="[54]" id="p16"><span class="parNum" data-pnum="8"><strong><sup>8</sup></strong></span> <strong><em>Reflect on your past blessings.</em></strong> For example, has there ever been a time in your life when you faced a difficult challenge​—perhaps the loss of a loved one, a serious health crisis, or opposition because of your faith—​and wondered, ‘How did I get through that?’ But now, looking back, you realize that you did not endure in your own strength. Rather, Jehovah blessed your efforts to cope by giving you the extra strength you needed. <strong>(Read</strong> <a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/9/0"><strong>2 Corinthians 4:7</strong></a><strong>;</strong> see <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026601/1/0">study note</a> on “the power beyond what is normal.”) When you reflect on how Jehovah helped you in the past, you will feel a deep sense of gratitude for him.​—<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/10/0">Ps. 103:2</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Corinthians 4:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/28958">7 </a>However, we have this treasure<a class="b" data-bid="85-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/84">+</a> in earthen vessels,<a class="b" data-bid="86-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/85">+</a> so that the power beyond what is normal may be God’s and not from us.<a class="b" data-bid="87-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/86">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[study note]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="s5" data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px"><strong>treasure in earthen vessels:</strong> Or “treasure in jars of clay.” The Scriptures often compare humans to earthen jars. (<a class="b" data-bid="25-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/24/0">Job 10:9;</a><a class="b" data-bid="25-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/24/1"> Ps 31:12</a>) In Paul’s day, there were mounds of broken vessels near ancient harbors or market areas. These vessels had been used to transport food or liquids​—wine, grain, oil​—and even silver and gold coins. Often, the vessels broke or were discarded once the more valuable contents had been delivered. Although the clay vessels were inexpensive, they were useful in getting valuable goods to their destinations. Such vessels were also used to preserve important items. (<a class="b" data-bid="26-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/25/0">Jer 32:13-15</a>) One example is the <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1001070753/6/0">Dead Sea Scrolls</a>, which were preserved in jars in the <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1001070753/7/0">Qumran</a> area. The “treasure” referred to in Paul’s illustration is the God-given commission, or ministry, to preach the life-giving message of God’s Kingdom. (<a class="b" data-bid="27-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/26/0">Mt 13:44;</a><a class="b" data-bid="27-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/26/1"> 2Co 4:1, 2,</a><a class="b" data-bid="27-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070753/26/2"> 5</a>) The earthen vessels are the frail humans to whom Jehovah has entrusted this treasure. Although they are ordinary people whose imperfect bodies have limitations, God uses them to get the “treasure” to its destination.</div><div class="s5" data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><strong>the power beyond what is normal:</strong> Paul here uses the Greek word <em>hy·per·bo·leʹ</em> to describe power that is “beyond what is normal,” the extraordinary power that only God can give.​—See <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1001070753/8/0">study note on 2Co 12:7</a>.</div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 103:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-103-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/15641">2 </a>Let me<a class="fn" data-fnid="699" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/698" id="footnotesource699">*</a><em> (Footnote: Or “my soul.”)</em> praise Jehovah;</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-103-2-2">May I never forget all that he has done.<a class="b" data-bid="2101-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2100">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="56" id="p56"><strong>9-10.</strong> What blessings from Jehovah do you enjoy each day? (See also picture.)</p>
+
+<p data-pid="17" data-rel-pid="[56]" id="p17"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> <strong><em>Reflect on your present blessings.</em></strong> The Bible urges: “Give thanks for everything.” (<a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/11/0">1 Thess. 5:18</a>) Take time each day to count your blessings. You can do so in the morning​—to get your day off to a good start—​or at night​—to end your day on a positive note—​or at another convenient time. (<a class="b" data-bid="13-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/12/0">Ps. 92:1, 2</a>) Like John, mentioned previously, you might <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>try making a written list. How can you decide what to put on your list?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Thess. 5:18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v52-5-18-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070156/29731">18 </a>Give thanks for everything.<a class="b" data-bid="96-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/95">+</a> This is God’s will for you in Christ Jesus. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 92:1, 2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/15497"><strong>92</strong> </a>It is good to give thanks to Jehovah<a class="b" data-bid="1919-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/1918">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-1-2">And to sing praises<a class="fn" data-fnid="631" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/630" id="footnotesource631">*</a><em> (Footnote: Or “make music.”)</em> to your name, O Most High,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/15498">2 </a>To declare your loyal love<a class="b" data-bid="1920-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/1919">+</a> in the morning</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-2-2">And your faithfulness during the nights,</span></div></td></tr></tbody></table></div>
+<p data-pid="18" data-rel-pid="[56]" id="p18"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> Start by reflecting on the reasons you have to be thankful to Jehovah each day. (<a class="b" data-bid="14-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/13/0">Ps. 40:5</a>) You can be grateful to him for the <strong><em>spiritual</em></strong> blessings you enjoy​—each prayer he hears, each scripture you read that brings you comfort, and each article, video, or broadcast that moves you to feel, ‘That’s just what I needed today!’ (<a class="b" data-bid="15-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/14/0">Ps. 65:2;</a><a class="b" data-bid="15-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/14/1"> Matt. 24:45;</a><a class="b" data-bid="15-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/14/2"> Rom. 15:4</a>) Reflect, too, on the <strong><em>physical</em></strong> blessings that enrich your life​—the beauty of a sunset, the taste of a meal, or the warmth of a tender hug. We enjoy all such blessings because God has given us “life and breath.” (<a class="b" data-bid="16-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/15/0">Acts 17:25</a>) What other blessings from Jehovah would you put on your list today?​—<a class="b" data-bid="17-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/16/0">Eph. 5:20</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 40:5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14566">5 </a>How many things you have done,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-2">O Jehovah my God,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-3">Your wonderful works and your thoughts toward us.<a class="b" data-bid="783-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/782">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-4">None can compare to you;<a class="b" data-bid="784-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/783">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-5">If I were to try to tell and speak of them,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-6">They would be too numerous to recount!<a class="b" data-bid="785-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/784">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 65:2;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v19-65-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14922">2 </a>O Hearer of prayer, to you people of all sorts<a class="fn" data-fnid="406" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/405" id="footnotesource406">*</a><em> (Footnote: Lit., “all flesh.”)</em> will come.<a class="b" data-bid="1225-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/1224">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 24:45;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-24-45-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24118">45 </a>“Who really is the faithful and discreet slave whom his master appointed over his domestics, to give them their food at the proper time?<a class="b" data-bid="879-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/878">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Rom. 15:4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-15-4-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070149/28399">4 </a>For all the things that were written beforehand were written for our instruction,<a class="b" data-bid="503-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/502">+</a> so that through our endurance<a class="b" data-bid="504-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/503">+</a> and through the comfort from the Scriptures we might have hope.<a class="b" data-bid="505-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/504">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 17:25]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-17-25-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27640">25 </a>nor is he served by human hands as if he needed anything,<a class="b" data-bid="576-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/575">+</a> because he himself gives to all people life and breath<a class="b" data-bid="577-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/576">+</a> and all things. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eph. 5:20]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-5-20-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29416">20 </a>always giving thanks<a class="b" data-bid="164-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/163">+</a> to our<a class="fn" data-fnid="12" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070153/11" id="footnotesource12">*</a><em> (Footnote: Lit., “to the.”)</em> God and Father for everything in the name of our Lord Jesus Christ.<a class="b" data-bid="165-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/164">+</a></span></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f2">
+<figure>
+<img alt="While reading her Bible at her desk, a young sister pauses to look at a photo of her friends." data-img-small-src="/en/wol/mp/r1/lp-e/w26/2026/589" src="https://wol.jw.org/en/wol/mp/r1/lp-e/w26/2026/590" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="75" id="p75">Take time each day to count your blessings (See paragraphs 9-10)<a class="fn" data-fnid="3" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/2" id="footnotesource3">c</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote c]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="80" id="p80"><a class="fn-symbol" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026601/2#footnotesource3">c</a> <strong>PICTURE DESCRIPTION:</strong> On a gloomy day, a sister reflects on the blessings she enjoys, including scriptures that bring her comfort.</p></td></tr></tbody></table></div>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">While reading her Bible at her desk, a young sister pauses to look at a photo of her friends.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="58" id="p58"><strong>11-12.</strong> What blessings do we receive through our brothers and sisters?</p>
+
+<p data-pid="19" data-rel-pid="[58]" id="p19"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> Think also about the blessings you enjoy because you are part of a loving, united brotherhood. (<a class="b" data-bid="18-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/17/0">Ps. 133:1;</a><a class="b" data-bid="18-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/17/1"> Prov. 18:24</a>) Has a brother or a sister shown you kindness through some thoughtful deed or encouraging words? (<a class="b" data-bid="19-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/18/0">Prov. 12:25;</a><a class="b" data-bid="19-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/18/1"> 16:24</a>) You can count even small acts of kindness among your blessings. Consider an example. A sister whose daughter had died found it hard at first to sing the songs at our meetings. She recalls: “One time, a sister who was sitting across the aisle saw me crying. She came over, put her arm around me, and sang the rest of the song with me. I felt so full of love for the brothers and sisters.” A simple hug helped that grieving mother’s heart to be filled with gratitude.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 133:1;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/16277"><strong>133</strong> </a>Look! How good and how pleasant it is</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-2">For brothers to dwell together in unity!<a class="b" data-bid="2805-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2804">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Prov. 18:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-18-24-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/17041">24 </a>There are companions ready to crush one another,<a class="b" data-bid="606-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/605">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-18-24-2">But there is a friend who sticks closer than a brother.<a class="b" data-bid="607-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/606">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Prov. 12:25;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-12-25-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/16860">25 </a>Anxiety in a man’s heart weighs it down,<a class="fn pr" data-fnid="142" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070124/141" id="footnotesource142">*</a><em> (Footnote: Or “depresses him.”)</em><a class="b" data-bid="367-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/366">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-12-25-2">But a good word cheers it up.<a class="b" data-bid="368-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/367">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[16:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-16-24-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/16980">24 </a>Pleasant sayings are a honeycomb,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-16-24-2">Sweet to the soul<a class="fn" data-fnid="214" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070124/213" id="footnotesource214">*</a><em> (Footnote: Or “taste.” See Glossary.)</em> and a healing to the bones.<a class="b" data-bid="527-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/526">+</a></span></div></td></tr></tbody></table></div>
+<p data-pid="20" data-rel-pid="[58]" id="p20"><span class="parNum" data-pnum="12"><strong><sup>12</sup></strong></span> When we reflect on our blessings​—both past and present—​we cultivate a deep sense of gratitude in our heart. But as we were reminded at the outset, we not only need to <strong><em>feel</em></strong> thankful but we also need to <strong><em>express</em></strong> our thankfulness. How?</p>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="21" id="p21"><strong>HOW CAN WE SHOW OURSELVES THANKFUL?</strong></h2>
+<p class="qu" data-pid="60" id="p60"><strong>13.</strong> How can we express our thankfulness?</p>
+
+<p data-pid="22" data-rel-pid="[60]" id="p22"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> How can we show ourselves thankful? Consider the context of the words found in our theme text. After exhorting us to show ourselves thankful, the apostle Paul goes on to say: “Whatever it is that you do <strong><em>in word or in deed,</em></strong> do everything in the name of the Lord Jesus, thanking God the Father through him.” (<a class="b" data-bid="20-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/19/0">Col. 3:15,</a><a class="b" data-bid="20-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/19/1"> 17</a>) Thankfulness is expressed both in word and in deed. Here Paul is talking about expressing thanks to Jehovah. But our God is pleased when we also express our gratitude to others. Consider some suggestions on how we can show ourselves thankful by means of our words and our deeds.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Col. 3:15,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29624">15 </a>Also, let the peace of the Christ rule in your hearts,<a class="b" data-bid="111-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/110">+</a> for you were called to that peace in one body. And show yourselves thankful. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-17-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29626">17 </a>Whatever it is that you do in word or in deed, do everything in the name of the Lord Jesus, thanking God the Father through him.<a class="b" data-bid="114-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/113">+</a></span></td></tr></tbody></table></div>
+<p class="qu" data-pid="62" id="p62"><strong>14.</strong> In what ways can you express your thankfulness to others in words? (See also pictures.)</p>
+
+<p data-pid="23" data-rel-pid="[62]" id="p23"><span class="parNum" data-pnum="14"><strong><sup>14</sup></strong></span> <strong><em>Express your thankfulness in words.</em></strong> Make it a habit to say thank you when others show you even a small kindness​—perhaps holding a door open or offering a compliment or an encouraging word. At times, you may want to express your gratitude in writing by sending a text, an email, or a letter. For example, have you and your family benefited from an elder’s shepherding call? You could send a written message to express your gratitude to the elder. (<a class="b" data-bid="21-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/20/0">1 Thess. 5:12, 13</a>) From time to time, you might also express thanks to the wives of elders. After <span aria-hidden="true" class="pageNum" data-before-text="10" data-no="10" id="page10"></span>all, these wives give up time with their husbands so that these loving shepherds can help and encourage others.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Thess. 5:12, 13]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v52-5-12-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070156/29725">12 </a>Now we request you, brothers, to show respect for those who are working hard among you and presiding over you in the Lord and admonishing you; </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v52-5-13-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070156/29726">13 </a>and to give them extraordinary consideration in love because of their work.<a class="b" data-bid="87-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/86">+</a> Be peaceable with one another.<a class="b" data-bid="88-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/87">+</a> </span></div></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f3">
+<figure>
+<img alt="Collage: The same sister from the previous image expressing her thankfulness. 1. She talks with two brothers who are visiting to encourage her. 2. She gives cookies and a card to the wife of one of the brothers who visited her." data-img-small-src="/en/wol/mp/r1/lp-e/w26/2026/591" src="https://wol.jw.org/en/wol/mp/r1/lp-e/w26/2026/592" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="77" id="p77">How can you express your thankfulness to others? (See paragraph 14)</p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Collage: The same sister from the previous image expressing her thankfulness. 1. She talks with two brothers who are visiting to encourage her. 2. She gives cookies and a card to the wife of one of the brothers who visited her.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="64" id="p64"><strong>15.</strong> How can we express our thankfulness to Jehovah in words?</p>
+
+<p data-pid="24" data-rel-pid="[64]" id="p24"><span class="parNum" data-pnum="15"><strong><sup>15</sup></strong></span> Above all, we want to express our thankfulness to Jehovah in words. How? By our heartfelt prayers. Remember, though, that there are various forms of prayer. (<a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/21/0">Eph. 6:18</a>) We may often offer prayers of <strong><em>petition</em></strong> or even <strong><em>supplication.</em></strong> In such prayers, we are asking Jehovah for something​—perhaps asking for strength to endure a trial, wisdom to make a good decision, or forgiveness for a mistake we have committed. But when we reflect on the many ways that Jehovah has blessed us, we are also moved to offer prayers of <strong><em>thanksgiving.</em></strong> (<a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/22/0">Ps. 95:2</a>) On occasion, we might examine the quality of our prayers by asking ourselves, ‘In my prayers, am I mindful of thanking Jehovah for my blessings or do I just ask him for what I need?’</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eph. 6:18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-6-18-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29447">18 </a>while with every form of prayer<a class="b" data-bid="207-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/206">+</a> and supplication you carry on prayer on every occasion in spirit.<a class="b" data-bid="208-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/207">+</a> And to that end stay awake, constantly making supplication in behalf of all the holy ones. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 95:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-95-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/15541">2 </a>Let us come into his presence<a class="fn" data-fnid="652" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/651" id="footnotesource652">*</a><em> (Footnote: Lit., “before his face.”)</em> with thanksgiving;<a class="b" data-bid="1968-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/1967">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-95-2-2">Let us sing and shout in triumph to him.</span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="66" id="p66"><strong>16.</strong> Why should we express our thankfulness to others in deeds?</p>
+
+<p data-pid="25" data-rel-pid="[66]" id="p25"><span class="parNum" data-pnum="16"><strong><sup>16</sup></strong></span> <strong><em>Express your thankfulness in deeds.</em></strong> When your heart is touched by the kindness someone has shown to you, look for ways to show your appreciation. When you express your gratitude to others not only in words but also in deeds, or actions, you experience the greater happiness that comes from giving. (<a class="b" data-bid="24-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/23/0">Acts 20:35</a>) You also help others to feel appreciated and valued. As a result, you strengthen your bond with them.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 20:35]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-20-35-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27753">35 </a>I have shown you in all things that by working hard in this way,<a class="b" data-bid="683-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/682">+</a> you must assist those who are weak and must keep in mind the words of the Lord Jesus, when he himself said: ‘There is more happiness in giving<a class="b" data-bid="684-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/683">+</a> than there is in receiving.’”</span></td></tr></tbody></table></div>
+<p class="qu" data-pid="68" id="p68"><strong>17-18.</strong> How can we express our thankfulness to Jehovah in deeds? (<a class="b" data-bid="32-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/31/0">Romans 12:1</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Romans 12:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-12-1-1"><a class="cl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070149/28338"><strong>12</strong> </a>Therefore, I appeal to you by the compassions of God, brothers, to present your bodies<a class="b" data-bid="403-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/402">+</a> as a living sacrifice, holy<a class="b" data-bid="404-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/403">+</a> and acceptable to God,<a class="b" data-bid="405-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/404">+</a> a sacred service with your power of reason.<a class="b" data-bid="406-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/405">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="26" data-rel-pid="[68]" id="p26"><span class="parNum" data-pnum="17"><strong><sup>17</sup></strong></span> We can show the depth of our gratitude to Jehovah by our deeds. Our deep, heartfelt appreciation for all that he has given us moves us to give back to him. What can we give to Jehovah? We present our “bodies as a living sacrifice” to him. <strong>(Read</strong> <a class="b" data-bid="25-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/24/0"><strong>Romans 12:1</strong></a><strong>.)</strong> A <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026601/2/0">study note</a> on this verse explains: “A Christian continually presents his body, his whole being, <span aria-hidden="true" class="pageNum" data-before-text="11" data-no="11" id="page11"></span><strong><em>as a living sacrifice.</em></strong> This ‘sacrifice’ includes the person’s mind, heart, and strength​—all his faculties. It is an act of total dedication involving every aspect of his life.” What specifically does this entail?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Romans 12:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-12-1-1"><a class="cl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070149/28338"><strong>12</strong> </a>Therefore, I appeal to you by the compassions of God, brothers, to present your bodies<a class="b" data-bid="403-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/402">+</a> as a living sacrifice, holy<a class="b" data-bid="404-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/403">+</a> and acceptable to God,<a class="b" data-bid="405-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/404">+</a> a sacred service with your power of reason.<a class="b" data-bid="406-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070149/405">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[study note]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="s5" data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><strong>Therefore:</strong> Paul apparently uses this expression to link what he discussed in the preceding part of his letter with what he is about to say. In effect, he is saying: “In view of what I just explained to you, I appeal to you to do what I will tell you next.” Paul had discussed the opportunity open to both Jews and Gentiles to be declared righteous before God by faith, not by works, and to be corulers with Christ. (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/1/0">Ro 1:16;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/1/1"> 3:20-24;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/1/2"> 11:13-36</a>) Beginning in <a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/2/0">chapter 12</a>, Paul urges Christians to be thankful and to demonstrate their faith and gratitude by obeying God and by living a life of self-sacrifice.</div><div class="s5" data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><strong>brothers:</strong> See <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1001070729/0/0">study note on Ro 1:13</a>.</div><div class="s5" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px"><strong>present your bodies:</strong> Under the Mosaic Law, the Israelites slaughtered animals and presented these dead animals as sacrifices. Such sacrifices could be offered only once. In contrast, a Christian continually presents his body, his whole being, <strong>as a living sacrifice.</strong> This “sacrifice” includes the person’s mind, heart, and strength​—all his faculties. It is an act of total dedication involving every aspect of his life. Paul adds that a Christian’s sacrifice of himself must be <strong>holy and acceptable to God.</strong> This may allude to the fact that Israelites were never to offer unacceptable animal sacrifices, such as lame or deformed animals. (<a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/3/0">Le 22:19, 20;</a><a class="b" data-bid="4-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/3/1"> De 15:21;</a><a class="b" data-bid="4-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/3/2"> Mal 1:8,</a><a class="b" data-bid="4-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/3/3"> 13</a>) Likewise, Christians must live a clean life in harmony with what God approves in order for their sacrifices to be acceptable.</div><div class="s5" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px"><strong>a sacred service:</strong> Or “a worship.” The Greek word used here is <em>la·treiʹa</em> and refers to acts of worship. In the <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1001070729/1/0">Christian Greek Scriptures</a>, this noun is sometimes used in connection with the Jewish system of worship based on the Mosaic Law. (<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/4/0">Ro 9:4;</a><a class="b" data-bid="5-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/4/1"> Heb 9:1,</a><a class="b" data-bid="5-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/4/2"> 6</a>) However, here Paul uses it in connection with Christian worship. The related Greek verb <em>la·treuʹo</em> (“to render sacred service”) is used both with regard to worship according to the Mosaic Law (<a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/5/0">Lu 2:37;</a><a class="b" data-bid="6-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/5/1"> Heb 8:5;</a><a class="b" data-bid="6-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/5/2"> 9:9</a>) and Christian worship (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/6/0">Php 3:3;</a><a class="b" data-bid="7-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/6/1"> 2Ti 1:3;</a><a class="b" data-bid="7-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/6/2"> Heb 9:14;</a><a class="b" data-bid="7-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/6/3"> Re 7:15</a>). At <a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070729/7/0">Ro 1:9</a>, Paul showed that an important feature of his sacred service was “in connection with the good news about [God’s] Son,” that is, the preaching of this good news.</div><div class="s5" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px"><strong>with your power of reason:</strong> The expression “power of reason” is translated from the Greek word <em>lo·gi·kosʹ.</em> In this context, it conveys the idea of sacred service rendered in a “logical,” “rational,” or “intelligent,” manner. One lexicon defines it as “pert[aining] to being carefully thought through, <em>thoughtful.”</em> Christians are often called on to weigh Bible principles carefully. They need to understand how Bible principles relate to one another and to decisions under consideration. They can use their God-given power of reason, or thinking abilities, to make balanced decisions that will have Jehovah’s approval and blessing. This way of worship was a change for many Jews who had become Christians. They had previously lived their life following the many rules dictated by tradition.</div></td></tr></tbody></table></div>
+<p data-pid="27" data-rel-pid="[68]" id="p27"><span class="parNum" data-pnum="18"><strong><sup>18</sup></strong></span> Our heartfelt thankfulness moved us to dedicate ourselves to Jehovah and to get baptized. We continually give of ourselves​—our time, our energy, and our material resources—​as fully as we can in sacred service to Jehovah. To that end, we do our best to read his Word each day and meditate on it, to share the good news with others, to attend congregation meetings and participate in them regularly, and to contribute materially to support and advance Kingdom interests. (<a class="b" data-bid="26-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/25/0">Ps. 1:2, 3;</a><a class="b" data-bid="26-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/25/1"> 2 Cor. 8:4;</a><a class="b" data-bid="26-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/25/2"> Heb. 10:24, 25;</a><a class="b" data-bid="26-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/25/3"> 13:15</a>) When we do our best to serve Jehovah whole-souled, we are expressing the depth of our thankfulness to him.​—<a class="b" data-bid="27-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/26/0">Col. 3:23, 24</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 1:2, 3;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/13941">2 </a>But his delight is in the law of Jehovah,<a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-2-2">And he reads His law in an undertone<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/0" id="footnotesource1">*</a><em> (Footnote: Or “he meditates on His law.”)</em> day and night.<a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/3">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/13942">3 </a>He will be like a tree planted by streams of water,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-2">A tree that produces fruit in its season,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-3">The foliage of which does not wither.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-4">And everything he does will succeed.<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/4">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Cor. 8:4;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-8-4-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/29028">4 </a>while they on their own initiative kept earnestly begging us for the privilege of kindly giving, to have a share in the relief ministry for the holy ones.<a class="b" data-bid="179-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/178">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Heb. 10:24, 25;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v58-10-24-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070162/30249">24 </a>And let us consider one another so as to incite to love and fine works,<a class="b" data-bid="268-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/267">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v58-10-25-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070162/30250">25 </a>not forsaking our meeting together,<a class="b" data-bid="269-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/268">+</a> as some have the custom, but encouraging one another,<a class="b" data-bid="270-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/269">+</a> and all the more so as you see the day drawing near.<a class="b" data-bid="271-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/270">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[13:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-13-15-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070162/30348">15 </a>Through him let us always offer to God a sacrifice of praise,<a class="b" data-bid="428-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/427">+</a> that is, the fruit of our lips<a class="b" data-bid="429-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/428">+</a> that make public declaration to his name.<a class="b" data-bid="430-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/429">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Col. 3:23, 24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v51-3-23-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29632">23 </a>Whatever you are doing, work at it whole-souled as for Jehovah,<a class="b" data-bid="121-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/120">+</a> and not for men, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v51-3-24-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070155/29633">24 </a>for you know that it is from Jehovah you will receive the inheritance as a reward.<a class="b" data-bid="122-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070155/121">+</a> Slave for the Master, Christ. </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="70" id="p70"><strong>19.</strong> Why are you determined to show yourself thankful?</p>
+
+<p data-pid="28" data-rel-pid="[70]" id="p28"><span class="parNum" data-pnum="19"><strong><sup>19</sup></strong></span> Although we are living in a thankless world, we have every reason to show ourselves thankful. We know that a thankful attitude increases happiness, reduces anxiety and, most important, draws us closer to Jehovah. When we reflect on our blessings​—past and present—​our feelings of gratitude grow deeper. Let us be determined to continue showing ourselves thankful in word and in deed​—especially to Jehovah. If we do, then our appreciative God will reward us with blessings too numerous to count, now and forever.​—<a class="b" data-bid="28-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/27/0">Ps. 106:1;</a><a class="b" data-bid="28-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026601/27/1"> Heb. 11:6</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 106:1;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/15742"><strong>106</strong> </a>Praise Jah!<a class="fn" data-fnid="732" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/731" id="footnotesource732">*</a><em> (Footnote: Or “Hallelujah!” “Jah” is a shortened form of the name Jehovah.)</em></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-2">Give thanks to Jehovah, for he is good;<a class="b" data-bid="2232-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2231">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-3">His loyal love endures forever.<a class="b" data-bid="2233-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2232">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Heb. 11:6]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-11-6-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070162/30270">6 </a>Moreover, without faith it is impossible to please God well, for whoever approaches God must believe that he is<a class="fn" data-fnid="6" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070162/5" id="footnotesource6">*</a><em> (Footnote: Or “exists.”)</em> and that he becomes the rewarder of those earnestly seeking him.<a class="b" data-bid="297-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/296">+</a></span></td></tr></tbody></table></div>
+</div>
+<div class="blockTeach dc-ttClassStyle--unset"><aside><div class="boxTtl dc-ttClassStyle--unset du-borderStyle-top--solid du-borderColor--coral-500 du-borderWidth--2 du-margin-top--6 du-margin-children-vertical--6" data-pid="29" id="p29"><h2><strong>HOW WOULD YOU ANSWER?</strong></h2></div>
+<div class="boxContent dc-ttClassStyle--unset"><ul><li><p data-pid="30" id="p30">  Why be thankful?</p>
+
+</li>
+<li><p data-pid="32" id="p32">  How can you cultivate a deep sense of gratitude?</p>
+
+</li>
+<li><p data-pid="34" id="p34">  How can you show yourself thankful?</p>
+
+</li>
+</ul>
+</div>
+</aside></div>
+<div class="du-color--textSubdued" id="tt36">
+<p class="pubRefs" data-pid="36" id="p36"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026601/3/0"><strong>SONG 139</strong></a> See Yourself When All Is New</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[SONG 139]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="170" data-no="170" id="page170"></span><strong>SONG 139</strong></p>
+<h1 data-pid="2" id="p2"><strong>See Yourself When All Is New</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/0/0">Revelation 21:1-5</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">Just see yourself, just see me too;</p>
+<p class="sz" data-pid="5" id="p5">Just see us all in a world that is new.</p>
+<p class="sp" data-pid="6" id="p6">Think how you’ll feel, how it will be,</p>
+<p class="sz" data-pid="7" id="p7">To live in peace, to be truly free.</p>
+<p class="sp" data-pid="8" id="p8">No evil one will then prevail;</p>
+<p class="sz" data-pid="9" id="p9">Rule by our God cannot ever fail.</p>
+<p class="sp" data-pid="10" id="p10">The time will have come for a new earthly start,</p>
+<p class="sz" data-pid="11" id="p11">The song of our praises</p>
+<p class="sz" data-pid="12" id="p12">will pour out from our heart:</p>
+<div class="chorus"><p class="se" data-pid="13" id="p13">(CHORUS)</p>
+<p class="sp" data-pid="14" id="p14">“We thank you, our God, for all you have done.</p>
+<p class="sz" data-pid="15" id="p15" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All things are new by the rule of your Son.</p>
+<p class="sp" data-pid="16" id="p16">The fullness of our heart overflows in our song;</p>
+<p class="sz" data-pid="17" id="p17" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All glory and honor and praise to you belong.”</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="18" id="p18"><span aria-hidden="true" class="pageNum" data-before-text="171" data-no="171" id="page171"></span>Now see yourself, and see me too;</p>
+<p class="sz" data-pid="19" id="p19">And look ahead to a world that is new.</p>
+<p class="sp" data-pid="20" id="p20">No sight we see, no sound we hear</p>
+<p class="sz" data-pid="21" id="p21">Will cause alarm or give rise to fear.</p>
+<p class="sp" data-pid="22" id="p22">All has come true, just as he said;</p>
+<p class="sz" data-pid="23" id="p23">Now over mankind, his tent is spread.</p>
+<p class="sp" data-pid="24" id="p24">He now will awaken those sleeping in death;</p>
+<p class="sz" data-pid="25" id="p25">Their voices will join ours with</p>
+<p class="sz" data-pid="26" id="p26">ev’ry grateful breath:</p>
+<div class="chorus"><p class="se" data-pid="27" id="p27">(CHORUS)</p>
+<p class="sp" data-pid="28" id="p28">“We thank you, our God, for all you have done.</p>
+<p class="sz" data-pid="29" id="p29" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All things are new by the rule of your Son.</p>
+<p class="sp" data-pid="30" id="p30">The fullness of our heart overflows in our song;</p>
+<p class="sz" data-pid="31" id="p31" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All glory and honor and praise to you belong.”</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="32" id="p32">(See also <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/0">Ps. 37:10, 11;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/1"> Isa. 65:17;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/2"> John 5:28;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/3"> 2 Pet. 3:13</a>.)</p>
+</div>
+<p class="sb" data-pid="33" id="p33"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<div class="groupFootnote"><div class="fn-ref" data-fnid="1" id="footnote1"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/en/wol/d/r1/lp-e/2026601#footnotesource1">a</a> Name has been changed.</p></div>
+</div>
+<div class="groupFootnote"><div class="fn-ref" data-fnid="2" id="footnote2"><p data-pid="79" id="p79"><a class="fn-symbol" href="https://wol.jw.org/en/wol/d/r1/lp-e/2026601#footnotesource2">b</a> <strong>PICTURE DESCRIPTION:</strong> A reenactment of John’s experience.</p></div>
+<div class="fn-ref" data-fnid="3" id="footnote3"><p data-pid="80" id="p80"><a class="fn-symbol" href="https://wol.jw.org/en/wol/d/r1/lp-e/2026601#footnotesource3">c</a> <strong>PICTURE DESCRIPTION:</strong> On a gloomy day, a sister reflects on the blessings she enjoys, including scriptures that bring her comfort.</p></div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="w26 October p. {StartingPageNumber}-{EndingPageNumber}"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="w26 October p. {PageNumber}"/>
+<input id="documentDescription" type="hidden" value="w26 October"/>
+<input id="englishSym" type="hidden" value="w"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="w"/>
+<input id="chapNo" type="hidden" value="-1"/>
+<input id="issue" type="hidden" value="202610"/>
+<input id="docId" type="hidden" value="2026601"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=E&amp;docid=2026601&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="Show Yourself Thankful—Why and How?"/>
+<input id="parentTitle" type="hidden" value="The Watchtower Announcing Jehovah’s Kingdom (Study)—2026"/>
+<input id="contentThumbnail" type="hidden" value="/en/wol/d/r1/lp-e/2026601/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>

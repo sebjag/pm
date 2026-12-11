@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>감사를 표현하는 것을 잊지 마십시오 — 워치타워 온라인 라이브러리</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📰</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub-w docId-2026601 pub-w26 pub-파 pub-w26 docClass-40 jwac showRuby ml-KO ms-KOREAN dir-ltr includeSecondaryNav" data-lang="KO" dir="ltr" id="article" lang="ko" role="article">
+<div class="scalableui">
+<header>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--coral-500 du-padding-vertical--2" id="tt2">
+<p class="contextTtl du-color--white" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="6" data-no="6" id="page6"></span><strong>2026년 12월 7-13일</strong></p>
+</div>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt4">
+<p class="pubRefs" data-pid="2" id="p2"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/2026601/0/0"><strong>노래 46</strong></a> 여호와여, 감사합니다</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[노래 46]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="60" data-no="60" id="page60"></span><strong>46번</strong></p>
+<h1 data-pid="2" id="p2"><strong>여호와여, 감사합니다</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016846/0/0">데살로니가 전서 5:18</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">오, 감사합니다, 주 여호와여.</p>
+<p class="sz" data-pid="5" id="p5">이 소중한 빛 비춰 주시고,</p>
+<p class="sp" data-pid="6" id="p6">내 모든 염려를 말씀드리는</p>
+<p class="sz" data-pid="7" id="p7">특권 주시니 감사합니다.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="8" id="p8">오, 감사합니다. 아들 보내어</p>
+<p class="sz" data-pid="9" id="p9">믿음의 승리 보여 주시고,</p>
+<p class="sp" data-pid="10" id="p10">우리의 서원을 이행하도록</p>
+<p class="sz" data-pid="11" id="p11">도와주시니 감사합니다.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="12" id="p12">오, 주의 이름과 왕국 알리는</p>
+<p class="sz" data-pid="13" id="p13">영예 주시니 감사합니다.</p>
+<p class="sp" data-pid="14" id="p14">영원히 눈물을 없애시리니</p>
+<p class="sz" data-pid="15" id="p15">오 여호와여, 감사합니다.</p>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="16" id="p16">(<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016846/1/0">시 50:14;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016846/1/1"> 95:2;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016846/1/2"> 147:7;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016846/1/3"> 골로새 3:15</a> 참조)</p>
+</div>
+<p class="sb" data-pid="17" id="p17"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<h1 class="du-color--coolGray-700 du-margin-top--8" data-pid="3" id="p3"><strong>감사를 표현하는 것을 잊지 마십시오</strong></h1>
+</header>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt8">
+<p class="themeScrp" data-pid="4" id="p4"><em>“감사하고 있음을 나타내십시오.”</em>—<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/0/0">골로새 3:15</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[골로새 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29624">15 </a>그리스도의 평화가 여러분의 마음을 다스리게 하십시오.<a class="b" data-bid="111-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/110">+</a> 여러분은 그 평화를 누리도록 한 몸으로 부르심을 받았습니다. 또 감사하고 있음을 나타내십시오. </span></td></tr></tbody></table></div>
+</div>
+<div class="du-color--textSubdued du-borderStyle-inlineStart--solid du-borderWidth--2 du-borderColor--coral-500 du-margin-vertical--8 du-margin-children--0 du-padding-inlineStart--4 du-padding-vertical--1" id="tt10">
+<p class="pubRefs" data-pid="5" id="p5"><strong>요점</strong></p>
+<p class="pubRefs" data-pid="6" id="p6">어떻게 감사하는 마음을 기르고 표현할 수 있는지 알아보세요.</p>
+</div>
+<div class="bodyTxt">
+<p class="qu" data-pid="40" id="p40"> <strong>1.</strong> 존 형제의 경험에서 무엇을 배웠습니까? (또한 삽화 참조)</p>
+
+<p data-pid="7" data-rel-pid="[40]" id="p7"><span class="parNum" data-pnum="1"></span>95세인 존<a class="fn" data-fnid="1" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/0" id="footnotesource1">a</a>이라는 형제는 건강이 매우 좋지 않아서 간병인의 도움을 받으며 생활했습니다. 매일 그는 자신을 찾아와 주거나 작은 도움이라도 베풀어 주는 사람들에게 잊지 않고 고맙다는 인사를 했습니다. 그리고 그 사람들의 이름을 수첩에 적어 두었습니다. 존 형제는 하루가 끝날 때쯤 간병인의 도움을 받아 침대 옆에서 무릎을 꿇고 기도를 드렸습니다. 그러면서 그날 자신에게 관심을 보여 준 한 명 한 명에 대해 여호와께 감사를 드렸습니다. 간병인 중 한 사람은 이렇게 말했습니다. “몸이 그렇게 편찮으신데도 항상 행복해 보이셨어요. 불평하시는 걸 한 번도 본 적이 없죠.” 존 형제의 경험에서 알 수 있듯이, 감사하는 태도가 있으면 어떤 어려움을 겪더라도 행복한 삶을 살 수 있습니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote a]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/0#footnotesource1">a</a> 이름은 가명입니다.</p></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f1">
+<figure>
+<img alt="삽화 모음: 1. 한 젊은 부부가 연로한 형제를 방문합니다. 방문한 자매는 간식을 준비하고 있고, 그동안 그의 남편은 연로한 형제가 보여 주는 사진을 보고 있습니다. 2. 연로한 형제가 잠자리에 들기 전에 침대 옆에서 무릎을 꿇고 기도를 드립니다. 침대 위에는 수첩이 펼쳐져 있습니다. 간병인이 형제가 기도하는 모습을 지켜봅니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/w26/2026/587" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/w26/2026/588" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="73" id="p73">감사하는 태도가 있으면 어떤 어려움이 있어도 행복한 삶을 살 수 있습니다 (1항 참조)<a class="fn" data-fnid="2" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/1" id="footnotesource2">b</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote b]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="79" id="p79"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/1#footnotesource2">b</a> <strong>삽화 설명:</strong> 존 형제의 경험을 재연한 장면.</p></td></tr></tbody></table></div>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">삽화 모음: 1. 한 젊은 부부가 연로한 형제를 방문합니다. 방문한 자매는 간식을 준비하고 있고, 그동안 그의 남편은 연로한 형제가 보여 주는 사진을 보고 있습니다. 2. 연로한 형제가 잠자리에 들기 전에 침대 옆에서 무릎을 꿇고 기도를 드립니다. 침대 위에는 수첩이 펼쳐져 있습니다. 간병인이 형제가 기도하는 모습을 지켜봅니다.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="42" id="p42"> <strong>2.</strong> 오늘날 많은 사람들은 어떤 태도를 나타냅니까?</p>
+
+<p data-pid="8" data-rel-pid="[42]" id="p8"><span class="parNum" data-pnum="2"><strong><sup>2</sup></strong></span> 성경에서는 마지막 날에 사람들이 감사하지 않을 것이라고 예언했습니다. (<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/1/0">디모데 후서 3:1, 2</a>) 실제로 오늘날 많은 사람들은 다른 사람들이 베푸는 친절에 대해 감사하지 않습니다. 단지 감사를 표현하기를 잊어서 그런 경우도 있습니다. 그런가 하면 많은 사람들은 다른 사람의 친절을 너무 당연하게 여긴 나머지 고맙다는 생각조차 하지 않습니다. 이것은 정말 이기적인 태도가 아닙니까?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[디모데 후서 3:1, 2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-1-1"><a class="cl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070159/29946"><strong>3</strong> </a>이것을 알아 두십시오. 마지막 날에<a class="b" data-bid="56-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070159/55">+</a> 대처하기 어려운 위급한 때가 올 것입니다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-2-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070159/29947">2 </a>사람들은 자기를 사랑하고, 돈을 사랑하고, 자랑하고, 거만하고, 신성을 모독하고, 부모에게 불순종하고, 감사하지 않고, 충성스럽지 않고, </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="44" id="p44"> <strong>3.</strong> 이 기사에서는 무엇을 살펴볼 것입니까?</p>
+
+<p data-pid="9" data-rel-pid="[44]" id="p9"><span class="parNum" data-pnum="3"><strong><sup>3</sup></strong></span> 여호와를 섬기는 우리는 감사하지 않는 세상 사람들과는 달라야 합니다. 사도 바울은 이렇게 권고했습니다. “감사하고 있음을 나타내십시오.<span aria-hidden="true" class="pageNum" data-before-text="7" data-no="7" id="page7"></span>” (<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/2/0">골로새 3:15</a>) 바울의 말을 보면, 단지 감사를 <strong><em>느끼는</em></strong> 것만으로는 충분하지 않다는 것을 알 수 있습니다. 그런 마음을 적극적으로 <strong><em>표현해야</em></strong> 합니다. 이 기사에서는 다음과 같은 세 가지 질문을 살펴볼 것입니다. (1) 왜 감사하는 태도를 가져야 합니까? (2) 어떻게 감사하는 마음을 기를 수 있습니까? (3) 어떻게 감사를 표현할 수 있습니까?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[골로새 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29624">15 </a>그리스도의 평화가 여러분의 마음을 다스리게 하십시오.<a class="b" data-bid="111-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/110">+</a> 여러분은 그 평화를 누리도록 한 몸으로 부르심을 받았습니다. 또 감사하고 있음을 나타내십시오. </span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="10" id="p10"><strong>왜 감사하는 태도를 가져야 합니까?</strong></h2>
+<p class="qu" data-pid="46" id="p46"> <strong>4.</strong> 감사하지 않는 태도가 왜 해롭습니까?</p>
+
+<p data-pid="11" data-rel-pid="[46]" id="p11"><span class="parNum" data-pnum="4"><strong><sup>4</sup></strong></span> <strong><em>감사하지 않는 태도는 해롭습니다.</em></strong> 감사하지 않는 사람들은 매사에 부정적인 경향이 있습니다. 성경에서는 “괴로워하는 이에게는 모든 날이 불행하다”고 알려 줍니다. (<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/3/0">잠언 15:15</a>) 우리 모두는 살아가면서 때때로 어려움을 겪습니다. 그런 어려움을 피할 수는 없지만 그 상황에서 자신이 어떤 태도를 나타낼 것인지는 선택할 수 있습니다. 부정적인 면에만 초점을 맞추면 매일이 “불행”하고 우울하게 느껴질 것입니다. 그러다 보면 자신이 삶에서 누리는 좋은 것들을 보지 못하고 기쁨을 잃게 될 수 있습니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[잠언 15:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070124/16938">15 </a>괴로워하는 이에게는 모든 날이 불행하지만,<a class="b" data-bid="463-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/462">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-2">마음이 흥겨운<a class="fn" data-fnid="193" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070124/192" id="footnotesource193">*</a><em> (각주: 또는 “즐거운”.)</em> 이에게는 매일이 잔칫날이다.<a class="b" data-bid="464-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/463">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="48" id="p48"> <strong>5.</strong> 감사하는 태도를 가지면 왜 더 행복해집니까?</p>
+
+<p data-pid="12" data-rel-pid="[48]" id="p12"><span class="parNum" data-pnum="5"><strong><sup>5</sup></strong></span> <strong><em>감사하는 태도는 자신에게 유익합니다.</em></strong> 감사할 줄 아는 사람은 더 행복한 삶을 살아갑니다. <a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/4/0">잠언 15:15</a>의 후반부에서는 “마음이 흥겨운 이에게는 매일이 잔칫날”이라고 알려 줍니다. “마음이 흥겨운” 사람은 삶의 긍정적인 면이나 감사할 만한 일들에 초점을 맞춥니다. 그러다 보면 삶에서 겪는 문제들이 상대적으로 작게 느껴지게 됩니다. 이처럼 긍정적이고 감사할 줄 아는 태도를 가지면 “매일이 잔칫날”인 것처럼 더 행복한 하루하루를 살게 될 것입니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[잠언 15:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070124/16938">15 </a>괴로워하는 이에게는 모든 날이 불행하지만,<a class="b" data-bid="463-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/462">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-15-15-2">마음이 흥겨운<a class="fn" data-fnid="193" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070124/192" id="footnotesource193">*</a><em> (각주: 또는 “즐거운”.)</em> 이에게는 매일이 잔칫날이다.<a class="b" data-bid="464-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/463">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="50" id="p50"> <strong>6.</strong> 여호와께 감사를 표현하는 것이 “염려하지” 않는 데 어떻게 도움이 됩니까? (<a class="b" data-bid="29-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/28/0">빌립보서 4:6, 7</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[빌립보서 4:6, 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-6-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070154/29540">6 </a>아무것도 염려하지 말고,<a class="b" data-bid="102-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/101">+</a> 모든 일에 감사와 더불어 기도와 간구로 여러분의 청원을 하느님께 알리십시오.<a class="b" data-bid="103-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/102">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070154/29541">7 </a>그러면 모든 이해를 뛰어넘는 하느님의 평화가<a class="b" data-bid="104-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/103">+</a> 그리스도 예수를 통해 여러분의 마음과<a class="b" data-bid="105-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/104">+</a> 정신력을 지켜 줄 것입니다.</span></div></td></tr></tbody></table></div>
+
+<p data-pid="13" data-rel-pid="[50]" id="p13"><span class="parNum" data-pnum="6"><strong><sup>6</sup></strong></span> <a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/5/0"><strong>빌립보서 4:6, 7</strong></a> <strong>낭독.</strong> 여호와께 기도로 감사를 표현하면 “염려하지” 않는 데 도움이 됩니다. 왜 그렇습니까? 여호와께 감사를 드리다 보면, 그분이 나를 어떻게 도와주시고 돌봐 오셨는지에 초점을 맞추게 됩니다. 그 점을 곰곰이 생각하면, 그분이 계속 그렇게 해 주실 것이라는 확신이 강해지고 앞으로 있을지 모르는 일들에 대해 염려하지 않게 됩니다. (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/6/0">마태 6:25-34</a>) 그에 더해, 우리가 여호와께 감사드리면서 도와달라고 <span aria-hidden="true" class="pageNum" data-before-text="8" data-no="8" id="page8"></span>간청하면 그분은 우리의 눈물과 고통을 보시고 “하느님의 평화”를 주십니다. 그 평화는 우리의 마음을 평온하게 해 주고 지나친 염려에 휩싸이지 않게 해 줍니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[빌립보서 4:6, 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-6-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070154/29540">6 </a>아무것도 염려하지 말고,<a class="b" data-bid="102-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/101">+</a> 모든 일에 감사와 더불어 기도와 간구로 여러분의 청원을 하느님께 알리십시오.<a class="b" data-bid="103-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/102">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v50-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070154/29541">7 </a>그러면 모든 이해를 뛰어넘는 하느님의 평화가<a class="b" data-bid="104-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/103">+</a> 그리스도 예수를 통해 여러분의 마음과<a class="b" data-bid="105-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070154/104">+</a> 정신력을 지켜 줄 것입니다.</span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[마태 6:25-34]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-25-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23423">25 </a>그러므로 여러분에게 말합니다. 더는 여러분의 목숨을 위해 무엇을 먹을까 무엇을 마실까 염려하거나, 여러분의 몸을 위해 무엇을 입을까 염려하지 마십시오.<a class="b" data-bid="222-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/221">+</a> 목숨이 음식보다 소중하고 몸이 옷보다 소중하지 않습니까?<a class="b" data-bid="223-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/222">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-26-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23424">26 </a>하늘의 새들을 눈여겨보십시오.<a class="b" data-bid="224-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/223">+</a> 새들은 씨를 뿌리거나 거두거나 창고에 모아들이지 않습니다. 그러나 하늘에 계신 여러분의 아버지께서 새들을 먹이십니다. 여러분은 새보다 더 소중하지 않습니까? </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-27-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23425">27 </a>여러분 중에 누가 염려한다고 해서 자기의 수명을 조금이라도 늘릴 수 있겠습니까?<a class="b" data-bid="225-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/224">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-28-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23426">28 </a>또 여러분은 왜 옷에 대해 염려합니까? 들의 백합이 어떻게 자라는지 보고 교훈을 얻으십시오. 백합은 수고하지도 않고 옷감을 짜지도 않습니다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-29-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23427">29 </a>그러나 여러분에게 말하는데, 온갖 영화를 누린 솔로몬도<a class="b" data-bid="226-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/225">+</a> 이 꽃 하나만큼 차려입지 못했습니다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-30-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23428">30 </a>믿음이 적은 사람들이여, 오늘 있다가 내일 아궁이에 던져지는 들풀도 하느님께서 이처럼 입히신다면 여러분은 훨씬 더 잘 입히시지 않겠습니까? </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-31-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23429">31 </a>그러므로 ‘무엇을 먹을까?’, ‘무엇을 마실까?’, ‘무엇을 입을까?’ 하면서 결코 염려하지 마십시오.<a class="b" data-bid="227-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/226">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-32-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23430">32 </a>그 모든 것은 이방 사람들이 열렬히 추구하고 있는 것입니다. 하늘에 계신 여러분의 아버지께서는 그 모든 것이 여러분에게 필요하다는 것을 알고 계십니다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-33-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23431">33 </a>그러므로 왕국과 그분의 의를 계속 첫째로 구하십시오. 그러면 그분이 그 모든 것을 여러분에게 더해 주실 것입니다.<a class="b" data-bid="228-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/227">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-6-34-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/23432">34 </a>그러므로 내일 일을 결코 염려하지 마십시오.<a class="b" data-bid="229-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/228">+</a> 내일은 내일의 염려가 있을 것입니다. 그날의 괴로움은 그날로 충분합니다.”</span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="52" id="p52"> <strong>7.</strong> 감사하는 태도가 있으면 어떻게 여호와와 더 가까워집니까? (<a class="b" data-bid="30-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/29/0">야고보서 1:17</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[야고보서 1:17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v59-1-17-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070163/30375">17 </a>모든 좋은 선물과 모든 완전한 선물은 위에서,<a class="b" data-bid="19-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/18">+</a> 하늘의 빛들의 아버지에게서<a class="b" data-bid="20-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/19">+</a> 내려옵니다. 그분은 움직이는 그림자처럼 변하거나 달라지지 않으십니다.<a class="fn pr" data-fnid="10" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070163/9" id="footnotesource10">*</a><em> (각주: 또는 “그분에게는 그림자의 회전으로 인한 변화가 없습니다.”)</em><a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/20">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="14" data-rel-pid="[52]" id="p14"><span class="parNum" data-pnum="7"><strong><sup>7</sup></strong></span> <strong><em>감사하는 태도가 있으면 여호와와 더 가까워집니다.</em></strong> 우리가 가진 좋은 것들은 모두 여호와께서 주신 것입니다. <strong>(</strong><a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/7/0"><strong>야고보서 1:17</strong></a> <strong>낭독)</strong> 그분이 주신 많은 선물 중에는 대속과 영원한 생명의 희망이 있습니다. 여호와께서 우리에게 이런 선물을 주신 이유가 무엇입니까? 우리가 선물을 받을 자격이 있어서가 아니라 그분이 우리를 사랑하시기 때문입니다. (<a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/8/0">로마 3:24;</a><a class="b" data-bid="9-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/8/1"> 에베소 2:8</a>) 여호와의 그러한 과분한 친절에 대해 생각하면 그분께 감사하는 마음이 들고 그분을 더 사랑하고 신뢰하게 됩니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[야고보서 1:17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v59-1-17-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070163/30375">17 </a>모든 좋은 선물과 모든 완전한 선물은 위에서,<a class="b" data-bid="19-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/18">+</a> 하늘의 빛들의 아버지에게서<a class="b" data-bid="20-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/19">+</a> 내려옵니다. 그분은 움직이는 그림자처럼 변하거나 달라지지 않으십니다.<a class="fn pr" data-fnid="10" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070163/9" id="footnotesource10">*</a><em> (각주: 또는 “그분에게는 그림자의 회전으로 인한 변화가 없습니다.”)</em><a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070163/20">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[로마 3:24;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-3-24-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070149/28107">24 </a>그들은 그리스도 예수께서 지불하신 대속물에 의해 석방되어<a class="b" data-bid="102-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/101">+</a> 하느님의 과분한 친절로<a class="b" data-bid="103-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/102">+</a> 의롭다고 인정받습니다. 그것은 하느님께서 값없이 주시는 선물입니다.<a class="b" data-bid="104-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/103">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[에베소 2:8]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-2-8-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070153/29329">8 </a>이 과분한 친절로 여러분은 믿음을 통해 구원을 받았습니다.<a class="b" data-bid="39-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/38">+</a> 이것은 여러분 자신의 행위로 말미암은 것이 아니라 하느님의 선물입니다.<a class="b" data-bid="40-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/39">+</a> </span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="15" id="p15"><strong>어떻게 감사하는 마음을 기를 수 있습니까?</strong></h2>
+<p class="qu" data-pid="54" id="p54"> <strong>8.</strong> 과거에 여호와께서 주신 축복들에 대해 생각하는 것이 왜 유익합니까? (<a class="b" data-bid="31-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/30/0">고린도 후서 4:7</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[고린도 후서 4:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070151/28958">7 </a>그러나 우리는 이 보물을<a class="b" data-bid="85-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/84">+</a> 질그릇에<a class="b" data-bid="86-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/85">+</a> 지니고 있습니다. 그것은 정상적인 것을 초월하는 능력이 하느님의 것이지 우리 자신에게서 나오는 것이 아님을 보여 주려는 것입니다.<a class="b" data-bid="87-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/86">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="16" data-rel-pid="[54]" id="p16"><span class="parNum" data-pnum="8"><strong><sup>8</sup></strong></span> <strong><em>과거에 여호와께서 주신 축복들을 생각해 보십시오.</em></strong> 예를 들어, 살면서 정말 힘든 문제를 겪은 적이 있습니까? 사랑하는 사람과 사별했거나 심각한 건강 문제를 겪었거나 믿음 때문에 박해를 받았을 수 있습니다. 지금 그런 경험들을 돌이켜 보면 ‘내가 그 힘든 시기를 어떻게 이겨 냈지?’ 하는 생각이 들지 모릅니다. 분명 혼자 힘으로가 아니라 여호와께서 주신 힘 덕분에 어려움을 잘 극복할 수 있었다는 생각이 들 것입니다. (<a class="b" data-bid="10-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/9/0"><strong>고린도 후서 4:7</strong></a> <strong>낭독;</strong> <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/2026601/1/0">연구 노트</a> “정상적인 것을 초월하는 능력” 참조) 이처럼 여호와께서 과거에 자신을 어떻게 도와주셨는지 곰곰이 생각해 보면 그분께 더 깊이 감사하게 됩니다.—<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/10/0">시 103:2</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[고린도 후서 4:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070151/28958">7 </a>그러나 우리는 이 보물을<a class="b" data-bid="85-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/84">+</a> 질그릇에<a class="b" data-bid="86-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/85">+</a> 지니고 있습니다. 그것은 정상적인 것을 초월하는 능력이 하느님의 것이지 우리 자신에게서 나오는 것이 아님을 보여 주려는 것입니다.<a class="b" data-bid="87-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/86">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[연구 노트]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="s5" data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px"><strong>보물을 질그릇에:</strong> 성경의 여러 구절에서는 사람을 질그릇에 비한다. (<a class="b" data-bid="23-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/22/0">욥 10:9;</a><a class="b" data-bid="23-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/22/1"> 시 31:12</a>) 바울 시대에는 고대 항구나 시장 근처에 깨진 질그릇을 쌓아 놓는 곳이 있었다. 그 그릇들은 포도주, 곡물, 기름 같은 식품이나 액체, 심지어 은화나 금화를 담아 옮기는 데 쓰이던 것들이었다. 그 그릇 안에 있는 그러한 더 귀중한 내용물을 운반하고 나면 그 그릇을 깨뜨리거나 버리는 경우가 많았다. 질그릇은 값싼 것이었지만 귀중한 물품들을 목적지까지 운반하는 데 유용하게 사용되었다. 질그릇은 중요한 물건을 보관하는 데 사용되기도 했다. (<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/23/0">렘 32:13-15</a>) 한 가지 예로, <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1001070753/6/0">사해 두루마리</a>는 <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1001070753/7/0">쿰란</a> 지역에 있던 항아리에 보관되어 있었다. 바울이 비유 가운데서 언급한 “보물”은 하느님께서 주신 사명, 즉 생명을 주는 하느님의 왕국에 관한 소식을 전파하는 봉사의 직무를 가리킨다. (<a class="b" data-bid="25-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/24/0">마 13:44;</a><a class="b" data-bid="25-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/24/1"> 고후 4:1, 2,</a><a class="b" data-bid="25-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070753/24/2"> 5</a>) 질그릇은 여호와께서 이 보물을 맡기신 연약한 인간들을 의미한다. 그들은 불완전하고 한계가 있는 신체를 가진 평범한 사람들이지만 하느님께서는 그들을 사용하여 “보물”이 목적을 달성하게 하신다.</div><div class="s5" data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><strong>정상적인 것을 초월하는 능력:</strong> 여기서 “정상적인 것을 초월하는”으로 번역된 그리스어는 <em>히페르볼레</em>이다. 바울은 이 단어를 하느님께서만 주실 수 있는 특별한 능력을 묘사하는 데 사용했다.—<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1001070753/8/0">고후 12:7 연구 노트</a> 참조.</div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 103:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-103-2-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/15641">2 </a>내<a class="fn" data-fnid="706" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/705" id="footnotesource706">*</a><em> (각주: 또는 “내 영혼”.)</em>가 여호와를 찬양하리니</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-103-2-2">그분이 하신 모든 일을 결코 잊지 않으리라.<a class="b" data-bid="2099-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/2098">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="56" id="p56"><strong>9-10.</strong> 당신은 매일 여호와께서 주시는 어떤 축복들에 감사합니까? (또한 삽화 참조)</p>
+
+<p data-pid="17" data-rel-pid="[56]" id="p17"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> <strong><em>현재 누리고 있는 축복들을 생각해 보십시오.</em></strong> 성경에서는 우리에게 “모든 것에 대해 감사하라”고 권고합니다. (<a class="b" data-bid="12-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/11/0">데살로니가 전서 5:18</a>) 매일 시간을 내서 자신이 누리고 있는 축복들을 생각해 보십시오. 하루 중 언제라도 그렇게 해 볼 수 있습니다. 예를 들어, 아침에 그런 축복들을 생각해 보면 행복한 기분으로 하루를 시작할 수 있을 것입니다. 자기 전에 그렇게 하면 기분 좋게 하루를 마무리할 수 있을 것입니다. (<a class="b" data-bid="13-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/12/0">시 92:1, 2</a>) 또한 존 형제처럼 하루 중 있었던 감사한 일들을 <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>적어 볼 수도 있습니다. 그러면 구체적으로 어떤 점들을 적을 수 있습니까?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[데살로니가 전서 5:18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v52-5-18-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070156/29731">18 </a>모든 것에 대해 감사하십시오.<a class="b" data-bid="96-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070156/95">+</a> 이것이 그리스도 예수 안에서 여러분에 대한 하느님의 뜻입니다. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 92:1, 2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-1-1"><a class="cl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/15497"><strong>92</strong> </a>오 가장 높으신 분이여, 여호와께 감사드리고<a class="b" data-bid="1917-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/1916">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-1-2">당신의 이름을 찬양하여 노래하는<a class="fn" data-fnid="637" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/636" id="footnotesource637">*</a><em> (각주: 또는 “음악을 연주하는”.)</em> 것이 좋으니,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-2-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/15498">2 </a>아침에는 당신의 충성스러운 사랑을 알리고<a class="b" data-bid="1918-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/1917">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-92-2-2">밤에는 당신의 충실함을 알리는 것이 좋습니다,</span></div></td></tr></tbody></table></div>
+<p data-pid="18" data-rel-pid="[56]" id="p18"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> 먼저, 오늘 여호와께서 나를 위해 해 주신 일들에 대해 생각해 보십시오. (<a class="b" data-bid="14-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/13/0">시 40:5</a>) 예를 들어, 오늘 하루도 그분이 내 기도를 귀 기울여 들어 주신 것에 감사드릴 수 있습니다. 혹시 어떤 성구를 읽고 위로를 받았습니까? 나에게 꼭 필요한 내용이라고 느꼈던 기사나 동영상이 있습니까? 그런 점들에 대해서도 감사할 수 있습니다. (<a class="b" data-bid="15-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/14/0">시 65:2;</a><a class="b" data-bid="15-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/14/1"> 마태 24:45;</a><a class="b" data-bid="15-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/14/2"> 로마 15:4</a>) 또한 오늘 나에게 즐거움을 주었던 순간들에 대해서도 생각해 보십시오. 해 질 녘 노을을 보면서 아름답다고 느꼈습니까? 맛있는 음식을 먹으면서 행복했습니까? 친구의 따뜻한 포옹을 받고 힘이 났습니까? 우리가 그런 축복을 누리는 것은 모두 여호와께서 “생명과 호흡”을 주신 덕분입니다. (<a class="b" data-bid="16-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/15/0">사도 17:25</a>) 당신은 오늘 또 어떤 축복들을 적어 보고 싶습니까?—<a class="b" data-bid="17-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/16/0">에베소 5:20</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 40:5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/14566">5 </a>오 나의 하느님 여호와여,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-2">당신이 하신 일이, 당신의 놀라운 일과 우리에 대한 생각이</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-3">어찌 그리 많은지요.<a class="b" data-bid="782-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/781">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-4">당신에게 비할 자가 아무도 없습니다.<a class="b" data-bid="783-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/782">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-5">내가 그것들에 관해 말하고 알리려 해도</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-40-5-6">너무 많아 열거할 수 없습니다!<a class="b" data-bid="784-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/783">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 65:2;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v19-65-2-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/14922">2 </a>오 기도를 들으시는 분이여, 모든 부류의 사람<a class="fn" data-fnid="408" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/407" id="footnotesource408">*</a><em> (각주: 직역하면 “모든 육체”.)</em>이 당신에게 나아갈 것입니다.<a class="b" data-bid="1224-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/1223">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[마태 24:45;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-24-45-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070144/24118">45 </a>주인이 자기 집안 일꾼들을 돌보도록 임명하여 그들에게 제때에 양식을 나누어 주게 한 충실하고 슬기로운 종은 과연 누구입니까?<a class="b" data-bid="875-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070144/874">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[로마 15:4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-15-4-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070149/28399">4 </a>전에 기록된 모든 것은 우리에게 교훈을 주기 위해 기록되었습니다.<a class="b" data-bid="503-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/502">+</a> 그래서 우리는 인내와<a class="b" data-bid="504-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/503">+</a> 성경의 위로를 통해 희망을 가질 수 있습니다.<a class="b" data-bid="505-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/504">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사도 17:25]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-17-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070148/27640">25 </a>또한 무엇이 부족하기라도 한 것처럼 사람의 손으로 섬김을 받지도 않으십니다.<a class="b" data-bid="576-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070148/575">+</a> 그분 자신이 모든 사람에게 생명과 호흡과<a class="b" data-bid="577-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070148/576">+</a> 모든 것을 주시기 때문입니다. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[에베소 5:20]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-5-20-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070153/29416">20 </a>그리고 모든 것에 대해 우리 주 예수 그리스도의 이름으로<a class="b" data-bid="163-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/162">+</a> 우리 하느님 아버지께<a class="fn" data-fnid="13" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070153/12" id="footnotesource13">*</a><em> (각주: 직역하면 “그리스도의 이름으로 하느님 아버지께”.)</em> 항상 감사를 드리십시오.<a class="b" data-bid="164-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/163">+</a></span></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f2">
+<figure>
+<img alt="한 젊은 자매가 책상 앞에 앉아 성경을 읽다가 잠깐 멈춰 친구들과 찍은 사진을 봅니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/w26/2026/589" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/w26/2026/590" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="75" id="p75">매일 시간을 내서 자신이 누리고 있는 축복들을 생각해 보십시오 (9-10항 참조)<a class="fn" data-fnid="3" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/2" id="footnotesource3">c</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote c]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="80" id="p80"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/2026601/2#footnotesource3">c</a> <strong>삽화 설명:</strong> 어느 울적한 날에 한 자매가 자신에게 위로를 주는 성구들과 그 밖에 자신이 누리는 축복들을 생각해 봅니다.</p></td></tr></tbody></table></div>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">한 젊은 자매가 책상 앞에 앉아 성경을 읽다가 잠깐 멈춰 친구들과 찍은 사진을 봅니다.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="58" id="p58"><strong>11-12.</strong> 우리는 형제자매들과 연합해 있기 때문에 어떤 축복을 누립니까?</p>
+
+<p data-pid="19" data-rel-pid="[58]" id="p19"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> 또한 형제자매들과 연합하여 여호와를 섬기기 때문에 누리는 축복들도 생각해 보십시오. (<a class="b" data-bid="18-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/17/0">시 133:1;</a><a class="b" data-bid="18-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/17/1"> 잠언 18:24</a>) 어떤 형제나 자매가 친절한 행동이나 힘이 되는 말을 해 주었을지 모릅니다. (<a class="b" data-bid="19-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/18/0">잠언 12:25;</a><a class="b" data-bid="19-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/18/1"> 16:24</a>) 작은 친절도 우리가 누리는 축복이라는 점을 기억하십시오. 한 자매의 경험을 생각해 보겠습니다. 자매는 딸과 사별하고 나서 처음에는 집회 때 노래를 부르기가 힘들었습니다. 그는 이렇게 말합니다. “한번은 건너편 좌석에 앉아 있던 자매가 내가 울고 있는 걸 봤어요. 자매는 내 곁으로 와서 나를 팔로 감싸안으면서 함께 노래를 끝까지 불러 주었죠. 얼마나 고마웠는지 몰라요. 형제자매들에 대한 사랑으로 마음이 벅차올랐죠.” 작은 친절이 자매의 마음을 감사함으로 가득 채운 것입니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 133:1;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-1"><a class="cl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/16277"><strong>133</strong> </a>보라! 형제들이 연합하여 함께 거하는 것이</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-2">얼마나 좋으며 얼마나 즐거운가!<a class="b" data-bid="2799-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/2798">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[잠언 18:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-18-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070124/17041">24 </a>서로 짓밟으려 드는 동무들이 있는가 하면,<a class="b" data-bid="603-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/602">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-18-24-2">형제보다 더 친밀하게 고착하는 친구도 있다.<a class="b" data-bid="604-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/603">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[잠언 12:25;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-12-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070124/16860">25 </a>사람의 마음에 있는 염려는 마음을 짓누르지만,<a class="fn pr" data-fnid="146" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070124/145" id="footnotesource146">*</a><em> (각주: 또는 “그를 우울하게 하지만”.)</em><a class="b" data-bid="365-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/364">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-12-25-2">좋은 말은 마음을 북돋아 준다.<a class="b" data-bid="366-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/365">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[16:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-16-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070124/16980">24 </a>즐거움을 주는 말은 꿀송이라서</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-16-24-2">영혼<a class="fn" data-fnid="218" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070124/217" id="footnotesource218">*</a><em> (각주: 또는 “입”. 용어 설명 참조.)</em>에 달고 뼈를 낫게 한다.<a class="b" data-bid="525-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070124/524">+</a></span></div></td></tr></tbody></table></div>
+<p data-pid="20" data-rel-pid="[58]" id="p20"><span class="parNum" data-pnum="12"><strong><sup>12</sup></strong></span> 이처럼 과거에 받은 축복들과 현재 누리고 있는 축복들을 생각해 보면 감사하는 마음을 기를 수 있습니다. 그런데 서두에서 살펴본 것처럼, 단지 감사를 <strong><em>느끼는</em></strong> 것으로만 그쳐서는 안 됩니다. 감사하는 마음을 <strong><em>표현해야</em></strong> 합니다. 어떻게 그렇게 할 수 있습니까?</p>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="21" id="p21"><strong>어떻게 감사를 표현할 수 있습니까?</strong></h2>
+<p class="qu" data-pid="60" id="p60"><strong>13.</strong> 어떻게 감사하는 마음을 표현할 수 있습니까?</p>
+
+<p data-pid="22" data-rel-pid="[60]" id="p22"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> 우리는 어떻게 여호와께 감사하는 마음을 표현할 수 있습니까? 이 기사의 주제 성구에서 바울은 “감사하고 있음을 나타내라”고 권한 다음 이렇게 말했습니다. “무슨 <strong><em>말이나 행동</em></strong>을 하든지 모든 것을 주 예수의 이름으로 하고 그분을 통해 하느님 아버지께 감사하십시오.” (<a class="b" data-bid="20-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/19/0">골로새 3:15,</a><a class="b" data-bid="20-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/19/1"> 17</a>) 따라서 우리는 말과 행동으로 여호와께 감사를 표현할 수 있습니다. 그런데 여호와께서는 우리가 다른 사람들이 베푸는 친절에 대해서도 감사를 표현하기를 바라십니다. 이제 여호와와 사람들에게 구체적으로 어떻게 말과 행동으로 감사를 표현할 수 있는지 알아보겠습니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[골로새 3:15,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-15-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29624">15 </a>그리스도의 평화가 여러분의 마음을 다스리게 하십시오.<a class="b" data-bid="111-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/110">+</a> 여러분은 그 평화를 누리도록 한 몸으로 부르심을 받았습니다. 또 감사하고 있음을 나타내십시오. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[17]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v51-3-17-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29626">17 </a>무슨 말이나 행동을 하든지 모든 것을 주 예수의 이름으로 하고 그분을 통해 하느님 아버지께 감사하십시오.<a class="b" data-bid="114-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/113">+</a></span></td></tr></tbody></table></div>
+<p class="qu" data-pid="62" id="p62"><strong>14.</strong> 어떻게 말로 감사를 표현할 수 있습니까? (또한 삽화 참조)</p>
+
+<p data-pid="23" data-rel-pid="[62]" id="p23"><span class="parNum" data-pnum="14"><strong><sup>14</sup></strong></span> <strong><em>말로 감사를 표현하십시오.</em></strong> 작은 친절에도 고맙다고 말하는 습관을 들여 보십시오. 예를 들어, 누군가가 우리를 위해 문을 잡아 주거나 칭찬을 해 주거나 격려의 말을 해 줄 때 그렇게 할 수 있습니다. 또한 문자나 이메일이나 편지를 써서 글로 고마움을 표현할 수도 있을 것입니다. 혹시 장로들이 해 주는 양 치는 방문을 통해 유익을 얻었습니까? 그렇다면 장로 형제에게 문자나 카드로 고마운 마음을 표현해 보십시오. (<a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/20/0">데살로니가 전서 5:12, 13</a>) 때로는 장로들의 아내들에게도 말이나 글로 고마운 마음을 표현할 수 있습니다. 그들이 남편과 함께할 시간을 희생한 덕분에 장로들이 사랑 많은 목자로서 회중을 격려하는 일을 계속해 나갈 수 있기 때문입니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[데살로니가 전서 5:12, 13]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v52-5-12-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070156/29725">12 </a>형제 여러분, 여러분에게 부탁합니다. 여러분 가운데서 열심히 일하고, 주 안에서 여러분을 주재하고, 여러분을 훈계하는 사람들을 존경하십시오. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v52-5-13-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070156/29726">13 </a>그들이 하는 일 때문에 그들을 사랑으로 각별히 존중하십시오.<a class="b" data-bid="87-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070156/86">+</a> 서로 평화롭게 지내십시오.<a class="b" data-bid="88-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070156/87">+</a> </span></div></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f3">
+<figure>
+<img alt="삽화 모음: 앞 삽화에 나왔던 자매가 감사를 표현하는 모습. 1. 자매가 자신을 격려하러 와 준 두 형제와 이야기합니다. 2. 자매가 자신을 방문했던 형제의 아내에게 쿠키와 카드를 줍니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/w26/2026/591" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/w26/2026/592" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="77" id="p77">어떻게 감사하는 마음을 표현할 수 있습니까? (14항 참조)</p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">삽화 모음: 앞 삽화에 나왔던 자매가 감사를 표현하는 모습. 1. 자매가 자신을 격려하러 와 준 두 형제와 이야기합니다. 2. 자매가 자신을 방문했던 형제의 아내에게 쿠키와 카드를 줍니다.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--coral-500 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="64" id="p64"><strong>15.</strong> 어떻게 여호와께 말로 감사를 표현할 수 있습니까?</p>
+
+<p data-pid="24" data-rel-pid="[64]" id="p24"><span aria-hidden="true" class="pageNum" data-before-text="10" data-no="10" id="page10"></span><span class="parNum" data-pnum="15"><strong><sup>15</sup></strong></span> 무엇보다, 우리는 여호와께 말로 감사를 표현할 수 있습니다. 어떻게 그렇게 할 수 있습니까? 마음에서 우러나온 기도를 통해 그렇게 할 수 있습니다. (<a class="b" data-bid="22-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/21/0">에베소 6:18</a>) 평소에 우리는 여호와께 도와달라고 간청하는 기도를 자주 드립니다. 예를 들어, 시련을 인내하는 데 필요한 힘을 달라고 청하거나, 좋은 결정을 내리는 데 필요한 지혜를 구하거나, 우리가 지은 잘못을 용서해 달라고 기도합니다. 하지만 여호와께서 우리를 위해서 해 주시는 많은 것들에 대해 <strong><em>감사하는 것도</em></strong> 잊지 말아야 합니다. (<a class="b" data-bid="23-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/22/0">시 95:2</a>) 따라서 자신이 어떤 내용의 기도를 드리는지 정기적으로 검토해 볼 필요가 있습니다. 이렇게 자문해 보십시오. ‘나는 주로 내가 필요한 것에 대해서만 기도하는가? 아니면 그분이 주신 축복들에 대해서도 잊지 않고 자주 감사를 드리는가?’</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[에베소 6:18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-6-18-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070153/29447">18 </a>그리고 모든 형태의 기도와<a class="b" data-bid="206-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/205">+</a> 간구로 모든 경우에 영 안에서 계속 기도하십시오.<a class="b" data-bid="207-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070153/206">+</a> 그렇게 하기 위해 깨어 있고 모든 거룩한 자를 위해 끊임없이 간구하십시오. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 95:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-95-2-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/15541">2 </a>감사드리며 그분이 계신 곳에<a class="fn" data-fnid="658" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/657" id="footnotesource658">*</a><em> (각주: 직역하면 “그분의 얼굴 앞에”.)</em> 나아가서,<a class="b" data-bid="1966-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/1965">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-95-2-2">노래하며 그분에게 승리의 함성을 올리자.</span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="66" id="p66"><strong>16.</strong> 왜 우리는 행동으로 감사를 표현해야 합니까?</p>
+
+<p data-pid="25" data-rel-pid="[66]" id="p25"><span class="parNum" data-pnum="16"><strong><sup>16</sup></strong></span> <strong><em>행동으로 감사를 표현하십시오.</em></strong> 누군가가 당신을 도와주었거나 친절을 나타냈다면, 어떻게 감사를 표현할 수 있을지 생각해 보십시오. 말로만이 아니라 행동으로 감사를 표현하면, 주는 일에서 오는 큰 행복을 느끼게 될 것입니다. (<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/23/0">사도 20:35</a>) 또 상대방도 자신이 베푼 친절을 우리가 소중하게 여긴다는 사실에 보람과 행복을 느낄 것입니다. 그러면서 서로의 사랑과 우정이 더욱 깊어질 것입니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사도 20:35]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-20-35-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070148/27753">35 </a>내가 모든 일에서 여러분에게 보여 준 것처럼, 여러분도 그렇게 열심히 일하여<a class="b" data-bid="683-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070148/682">+</a> 약한 사람들을 도와주어야 하고, 또 ‘주는 것이<a class="b" data-bid="684-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070148/683">+</a> 받는 것보다 더 행복하다’고 하신 주 예수의 말씀을 기억해야 합니다.”</span></td></tr></tbody></table></div>
+<p class="qu" data-pid="68" id="p68"><strong>17-18.</strong> 어떻게 행동으로 여호와께 감사를 표현할 수 있습니까? (<a class="b" data-bid="32-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/31/0">로마서 12:1</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[로마서 12:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-12-1-1"><a class="cl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070149/28338"><strong>12</strong> </a>그러므로 형제 여러분, 나는 하느님의 동정심으로 여러분에게 호소합니다. 여러분의 몸을<a class="b" data-bid="403-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/402">+</a> 거룩하고<a class="b" data-bid="404-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/403">+</a> 하느님께서 받아들이실 만한<a class="b" data-bid="405-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/404">+</a> 산 희생 제물로 바치십시오. 그것이 여러분이 이지력으로 드리는 신성한 봉사입니다.<a class="b" data-bid="406-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/405">+</a> </span></td></tr></tbody></table></div>
+
+<p data-pid="26" data-rel-pid="[68]" id="p26"><span class="parNum" data-pnum="17"><strong><sup>17</sup></strong></span> 우리는 여호와께도 행동을 통해 깊이 감사하는 마음을 표현할 수 있습니다. 그분이 우리에게 주신 모든 것에 대해 진심으로 감사한다면 그분께 보답하고 싶은 마음이 들 것입니다. 그러면 여호와께 무엇을 드릴 수 있습니까? ‘자신의 몸을 산 희생 제물로’ 드릴 수 있습니다. <strong>(</strong><a class="b" data-bid="25-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/24/0"><strong>로마서 12:1</strong></a> <strong>낭독)</strong> 이 구절의 <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/2026601/2/0">연구 노트</a>에서는 이 표현에 대해 이렇게 알려 줍니다. “그리스도인은 자신의 몸 즉 전부를 계속해서 <strong><em>산 희생 제물로</em></strong> 바친다. 그러한 ‘희생 제물’에는 그의 정신과 마음과 힘 즉 그의 모든 신체적, 정신적 기능이 포함된다. 그것은 생활의 모든 부면이 관련된 전적인 헌신이다.” 그러면 구체적으로 여호와께 무엇을 드릴 수 있습니까?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[로마서 12:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v45-12-1-1"><a class="cl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070149/28338"><strong>12</strong> </a>그러므로 형제 여러분, 나는 하느님의 동정심으로 여러분에게 호소합니다. 여러분의 몸을<a class="b" data-bid="403-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/402">+</a> 거룩하고<a class="b" data-bid="404-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/403">+</a> 하느님께서 받아들이실 만한<a class="b" data-bid="405-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/404">+</a> 산 희생 제물로 바치십시오. 그것이 여러분이 이지력으로 드리는 신성한 봉사입니다.<a class="b" data-bid="406-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070149/405">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[연구 노트]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="s5" data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><strong>그러므로:</strong> 바울은 이 편지에서 지금까지 자신이 논한 내용과 이제 하려고 하는 말을 연관시키기 위해 이 표현을 사용한 것 같다. 그는 사실상 “앞서 설명한 것을 근거로, 내가 이제부터 하는 말대로 행할 것을 여러분에게 호소합니다”라고 말한 것이다. 바울은 앞서 유대인과 이방인 모두에게 행위가 아니라 믿음으로 하느님 앞에서 의롭다고 인정받아 그리스도와 함께하는 공동 통치자가 될 수 있는 기회가 열려 있다고 설명했다. (<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/1/0">롬 1:16;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/1/1"> 3:20-24;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/1/2"> 11:13-36</a>) <a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/2/0">12장</a>부터 바울은 그리스도인들에게 감사하는 마음을 갖고, 하느님께 순종하고 자기희생적인 삶을 삶으로 믿음과 감사를 표현하도록 권한다.</div><div class="s5" data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><strong>형제 여러분:</strong> <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1001070729/0/0">롬 1:13 연구 노트</a> 참조.</div><div class="s5" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px"><strong>여러분의 몸을 ··· 바치십시오:</strong> 모세 율법 아래에서 이스라엘 사람들은 동물을 잡아 그 죽은 동물을 희생으로 바쳤다. 그렇게 하고 나면 그 동물을 다시 바칠 수는 없었다. 그와는 대조적으로 그리스도인은 자신의 몸 즉 전부를 계속해서 <strong>산 희생 제물로</strong> 바친다. 그러한 “희생 제물”에는 그의 정신과 마음과 힘 즉 그의 모든 신체적, 정신적 기능이 포함된다. 그것은 생활의 모든 부면이 관련된 전적인 헌신이다. 또한 바울은 그리스도인이 자신을 <strong>거룩하고 하느님께서 받아들이실 만한</strong> 희생 제물로 바쳐야 한다고 덧붙인다. 이 표현은 이스라엘 사람들이 다리를 절거나 결함이 있는 동물과 같이 하느님께서 받아들이시지 않는 동물을 바쳐서는 안 되었다는 사실을 떠올리게 하는 것이었을 수 있다. (<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/3/0">레 22:19, 20;</a><a class="b" data-bid="4-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/3/1"> 신 15:21;</a><a class="b" data-bid="4-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/3/2"> 말 1:8,</a><a class="b" data-bid="4-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/3/3"> 13</a>) 그와 비슷하게, 그리스도인도 하느님께서 받아들이시는 희생을 바치려면 그분이 승인하실 만한 깨끗한 생활을 해야 한다.</div><div class="s5" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px"><strong>이지력으로:</strong> “이지력”이라는 표현은 그리스어 <em>로기코스</em>를 번역한 것이다. 이 단어는 이 문맥에서 “논리적”이거나 “이성적”이거나 “지성 있는” 방식으로 신성한 봉사를 드리는 것을 의미한다. 한 사전에서는 이 단어를 “주의 깊이 생각하는, <em>신중한</em>”으로 정의한다. 그리스도인들은 성경 원칙을 주의 깊이 고려해야 하는 경우가 많다. 그들은 성경 원칙들이 서로 어떤 관련이 있는지, 그리고 자신이 내리고자 하는 결정과 어떻게 관련되는지 이해할 필요가 있다. 그들은 여호와의 승인과 축복을 받게 해 주는 균형 잡힌 결정을 내리기 위해 하느님께서 주신 이지력 즉 사고력을 사용할 수 있다. 이러한 숭배 방식은 그리스도인이 된 많은 유대인들에게 새로운 것이었다. 이전에 그들은 전통에 근거한 많은 규칙에 따라 살았기 때문이다.</div><div class="s5" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px"><strong>신성한 봉사:</strong> 또는 “숭배”. 여기에 사용된 그리스어 <em>라트레이아</em>는 숭배 행위를 가리킨다. <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1001070729/1/0">그리스도인 그리스어 성경</a>에서 이 명사는 모세 율법에 근거한 유대교 숭배 제도와 관련하여 사용되기도 한다. (<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/4/0">롬 9:4;</a><a class="b" data-bid="5-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/4/1"> 히 9:1,</a><a class="b" data-bid="5-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/4/2"> 6</a>) 하지만 여기서 바울은 이 단어를 그리스도인이 드리는 숭배를 가리키는 데 사용한다. 이 단어와 어근이 같은 그리스어 동사 <em>라트류오</em>(“신성한 봉사를 드리다”)는 모세 율법에 따라 숭배를 드리는 것을 가리키는 데 사용되기도 하고 (<a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/5/0">눅 2:37;</a><a class="b" data-bid="6-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/5/1"> 히 8:5;</a><a class="b" data-bid="6-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/5/2"> 9:9</a>) 그리스도인이 숭배를 드리는 것을 가리키는 데 사용되기도 한다. (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/6/0">빌 3:3;</a><a class="b" data-bid="7-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/6/1"> 딤후 1:3;</a><a class="b" data-bid="7-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/6/2"> 히 9:14;</a><a class="b" data-bid="7-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/6/3"> 계 7:15</a>) <a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070729/7/0">롬 1:9</a>에서 바울은 자신이 드리는 신성한 봉사의 중요한 부면이 “하느님의 아들에 관한 좋은 소식과 관련”되어 있다는 점, 다시 말해 이 좋은 소식을 전파하는 일과 관련되어 있다는 점을 밝혔다.</div></td></tr></tbody></table></div>
+<p data-pid="27" data-rel-pid="[68]" id="p27"><span aria-hidden="true" class="pageNum" data-before-text="11" data-no="11" id="page11"></span><span class="parNum" data-pnum="18"><strong><sup>18</sup></strong></span> 우리는 여호와께 깊이 감사하는 마음에서 우러나와 그분께 헌신하고 침례를 받았습니다. 여호와께서는 우리가 헌신하고 침례받은 뒤에도 계속 자신이 가진 가장 좋은 것을 드릴 때 기뻐하십니다. 우리는 그분을 섬기기 위해 시간과 힘과 자산을 사용할 수 있습니다. 예를 들어, 우리는 매일 성경을 읽고 묵상하고, 좋은 소식을 사람들에게 전하고, 정기적으로 집회에 참석하고 해설에 자주 참여하며, 왕국 활동을 재정적으로 지원하기 위해 최선을 다합니다. (<a class="b" data-bid="26-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/25/0">시 1:2, 3;</a><a class="b" data-bid="26-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/25/1"> 고린도 후서 8:4;</a><a class="b" data-bid="26-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/25/2"> 히브리 10:24, 25;</a><a class="b" data-bid="26-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/25/3"> 13:15</a>) 이처럼 온 영혼을 다해 여호와를 섬김으로, 그분께 깊이 감사하고 있음을 분명히 나타낼 수 있습니다.—<a class="b" data-bid="27-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/26/0">골로새 3:23, 24</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 1:2, 3;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-2-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/13941">2 </a>여호와의 법을 좋아하며<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/2">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-2-2">밤낮으로 그분의 법을 낮은 소리로 읽는<a class="fn" data-fnid="1" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/0" id="footnotesource1">*</a><em> (각주: 또는 “묵상하는”.)</em> 사람.<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/3">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-1"> <a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/13942">3 </a>그는 물길들 곁에 심긴 나무,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-2">제철에 열매를 내고</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-3">잎이 시들지 않는 나무와 같으니,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-1-3-4">하는 일마다 성공할 것입니다.<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/4">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[고린도 후서 8:4;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v47-8-4-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070151/29028">4 </a>그들은 기부하는<a class="fn" data-fnid="9" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070151/8" id="footnotesource9">*</a><em> (각주: 또는 “기꺼이 주는”.)</em> 특권을 달라고, 또 거룩한 자들을 위한 구호 봉사에 참여하게 해 달라고 자발적으로 계속 간절히 부탁했습니다.<a class="b" data-bid="179-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070151/178">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[히브리 10:24, 25;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v58-10-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070162/30249">24 </a>그리고 서로 생각해 주어<a class="fn" data-fnid="60" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070162/59" id="footnotesource60">*</a><em> (각주: 또는 “관심을 기울여”.)</em> 사랑과 훌륭한 일을<a class="b" data-bid="254-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/253">+</a> 고무하며,<a class="fn" data-fnid="61" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070162/60" id="footnotesource61">*</a><em> (각주: 또는 “북돋워 주며”.)</em> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v58-10-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070162/30250">25 </a>일부 사람들의 습관처럼 함께 모이는 일을<a class="b" data-bid="255-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/254">+</a> 그만두지 말고, 오히려 서로 격려하며<a class="b" data-bid="256-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/255">+</a> 그날이 다가오는 것을 볼수록 더욱더 그렇게 합시다.<a class="b" data-bid="257-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/256">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[13:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-13-15-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070162/30348">15 </a>그를 통해 항상 하느님께 찬양의 희생을 바칩시다.<a class="b" data-bid="407-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/406">+</a> 그 희생은 우리가 그분의 이름에 대해 공개적 선언을 하여<a class="b" data-bid="408-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/407">+</a> 맺는 입술의 열매입니다.<a class="b" data-bid="409-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/408">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[골로새 3:23, 24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v51-3-23-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29632">23 </a>무슨 일을 하든지 사람을 위해서가 아니라 여호와를 위해 하듯 영혼을 다해<a class="b" data-bid="121-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/120">+</a> 하십시오. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v51-3-24-1"><a class="vl vx vp study" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070155/29633">24 </a>여러분이 여호와로부터 상속 재산을 상으로 받을 것임을<a class="b" data-bid="122-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070155/121">+</a> 알기 때문입니다. 주인이신 그리스도를 섬기십시오. </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="70" id="p70"><strong>19.</strong> 당신이 감사를 잘 표현하는 사람이 되겠다고 결심한 이유는 무엇입니까?</p>
+
+<p data-pid="28" data-rel-pid="[70]" id="p28"><span class="parNum" data-pnum="19"><strong><sup>19</sup></strong></span> 오늘날 많은 사람들은 서로에게 감사를 잘 표현하지 않습니다. 하지만 우리는 이 기사를 통해 감사하는 태도를 갖는 것이 정말 유익하다는 것을 알게 되었습니다. 감사할 줄 알면 더 행복해지고, 지나친 염려에 사로잡히지 않게 되며, 가장 중요한 것으로 여호와와 더 가까워집니다. 여호와께서 과거와 현재에 우리에게 주신 축복들을 묵상하면 그분께 감사하는 마음이 더 깊어집니다. 따라서 우리의 말과 행동으로, 특히 여호와께 계속 감사를 표현하겠다고 결심해야겠습니다. 그렇게 한다면, 여호와께서도 우리에게 고마움을 표현해 주실 것입니다. 그분은 지금 그리고 앞으로도 영원히 헤아릴 수 없이 많은 축복을 우리에게 쏟아부어 주실 것입니다.—<a class="b" data-bid="28-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/27/0">시 106:1;</a><a class="b" data-bid="28-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2026601/27/1"> 히브리 11:6</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[시 106:1;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-1"><a class="cl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070123/15742"><strong>106</strong> </a>야를 찬양하여라!<a class="fn" data-fnid="743" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070123/742" id="footnotesource743">*</a><em> (각주: 또는 “할렐루야!” “야”는 여호와라는 이름의 축약형.)</em></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-2">여호와께 감사드려라.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-3">그분은 선하시다.<a class="b" data-bid="2230-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/2229">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-106-1-4">그분의 충성스러운 사랑은 영원하다.<a class="b" data-bid="2231-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070123/2230">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[히브리 11:6]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-11-6-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070162/30270">6 </a>믿음이 없이는 하느님을 기쁘시게 할 수 없습니다. 하느님께 가까이 가는 사람은 그분이 계시다는 것과 그분이 자신을 진지하게 찾는 사람들에게 상 주시는 분이라는 것을 믿어야 합니다.<a class="b" data-bid="281-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/280">+</a></span></td></tr></tbody></table></div>
+</div>
+<div class="blockTeach dc-ttClassStyle--unset"><aside><div class="boxTtl dc-ttClassStyle--unset du-borderStyle-top--solid du-borderColor--coral-500 du-borderWidth--2 du-margin-top--6 du-margin-children-vertical--6" data-pid="29" id="p29"><h2><strong>복습해 볼까요?</strong></h2></div>
+<div class="boxContent dc-ttClassStyle--unset"><ul><li><p data-pid="30" id="p30">  왜 감사하는 태도를 가져야 할까요?</p>
+
+</li>
+<li><p data-pid="32" id="p32">  어떻게 감사하는 마음을 기를 수 있을까요?</p>
+
+</li>
+<li><p data-pid="34" id="p34">  어떻게 감사를 표현할 수 있을까요?</p>
+
+</li>
+</ul>
+</div>
+</aside></div>
+<div class="du-color--textSubdued" id="tt36">
+<p class="pubRefs" data-pid="36" id="p36"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/2026601/3/0"><strong>노래 139</strong></a> 우리 함께 새로운 세상에 살게 될 때</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[노래 139]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="170" data-no="170" id="page170"></span><strong>139번</strong></p>
+<h1 data-pid="2" id="p2"><strong>우리 함께 새로운 세상에 살게 될 때</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016939/0/0">요한 계시록 21:1-5</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">당신과 나, 우리 모두</p>
+<p class="sz" data-pid="5" id="p5">새로운 세상에 사는 모습</p>
+<p class="sp" data-pid="6" id="p6">그려 보고 느껴 보라,</p>
+<p class="sz" data-pid="7" id="p7">평화롭고 자유로운 곳.</p>
+<p class="sp" data-pid="8" id="p8">악한 자도 없으리라.</p>
+<p class="sz" data-pid="9" id="p9">하느님 통치 다 이루리.</p>
+<p class="sp" data-pid="10" id="p10">이 땅 새롭게 시작하는 때에</p>
+<p class="sz" data-pid="11" id="p11">마음 다하여</p>
+<p class="sz" data-pid="12" id="p12">찬양 노래하리라.</p>
+<div class="chorus"><p class="se" data-pid="13" id="p13">(후렴)</p>
+<p class="sp" data-pid="14" id="p14">“주 여호와여, 감사합니다.</p>
+<p class="sz" data-pid="15" id="p15" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">만물을 새롭게 하셨으니,</p>
+<p class="sp" data-pid="16" id="p16">가슴 벅차올라 노래 부릅니다.</p>
+<p class="sz" data-pid="17" id="p17" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">모든 영광, 찬양, 홀로 받으소서.”</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="18" id="p18"><span aria-hidden="true" class="pageNum" data-before-text="171" data-no="171" id="page171"></span>당신과 나, 함께 누릴</p>
+<p class="sz" data-pid="19" id="p19">새로운 세상을 바라보라.</p>
+<p class="sp" data-pid="20" id="p20">둘러봐도 들어 봐도</p>
+<p class="sz" data-pid="21" id="p21">두려워할 일이 없다네.</p>
+<p class="sp" data-pid="22" id="p22">모든 약속 이뤄졌네.</p>
+<p class="sz" data-pid="23" id="p23">하느님 천막 펼치셨네.</p>
+<p class="sp" data-pid="24" id="p24">이제 죽어 잠든 자 깨우시면</p>
+<p class="sz" data-pid="25" id="p25">그들 목청껏</p>
+<p class="sz" data-pid="26" id="p26">함께 감사하리라.</p>
+<div class="chorus"><p class="se" data-pid="27" id="p27">(후렴)</p>
+<p class="sp" data-pid="28" id="p28">“주 여호와여, 감사합니다.</p>
+<p class="sz" data-pid="29" id="p29" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">만물을 새롭게 하셨으니,</p>
+<p class="sp" data-pid="30" id="p30">가슴 벅차올라 노래 부릅니다.</p>
+<p class="sz" data-pid="31" id="p31" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">모든 영광, 찬양, 홀로 받으소서.”</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="32" id="p32">(<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016939/1/0">시 37:10, 11;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016939/1/1"> 이사야 65:17;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016939/1/2"> 요한 5:28;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102016939/1/3"> 베드로 후서 3:13</a> 참조)</p>
+</div>
+<p class="sb" data-pid="33" id="p33"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<div class="groupFootnote"><div class="fn-ref" data-fnid="1" id="footnote1"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/2026601#footnotesource1">a</a> 이름은 가명입니다.</p></div>
+</div>
+<div class="groupFootnote"><div class="fn-ref" data-fnid="2" id="footnote2"><p data-pid="79" id="p79"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/2026601#footnotesource2">b</a> <strong>삽화 설명:</strong> 존 형제의 경험을 재연한 장면.</p></div>
+<div class="fn-ref" data-fnid="3" id="footnote3"><p data-pid="80" id="p80"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/d/r8/lp-ko/2026601#footnotesource3">c</a> <strong>삽화 설명:</strong> 어느 울적한 날에 한 자매가 자신에게 위로를 주는 성구들과 그 밖에 자신이 누리는 축복들을 생각해 봅니다.</p></div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="파26 10월호 {StartingPageNumber}-{EndingPageNumber}면"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="파26 10월호 {PageNumber}면"/>
+<input id="documentDescription" type="hidden" value="파26 10월호"/>
+<input id="englishSym" type="hidden" value="w"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="w"/>
+<input id="chapNo" type="hidden" value="-1"/>
+<input id="issue" type="hidden" value="202610"/>
+<input id="docId" type="hidden" value="2026601"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=KO&amp;docid=2026601&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="감사를 표현하는 것을 잊지 마십시오"/>
+<input id="parentTitle" type="hidden" value="파수대—여호와의 왕국 선포 (연구용)—2026"/>
+<input id="contentThumbnail" type="hidden" value="/ko/wol/d/r8/lp-ko/2026601/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>

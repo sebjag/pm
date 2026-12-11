@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>A Boy Who Spoke Up for Jehovah</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📖</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub- docId-1102025921 pub-wcg pub- pub-wcg docClass-13 jwac showRuby ml-E ms-ROMAN dir-ltr includeSecondaryNav" data-lang="E" dir="ltr" id="article" lang="en" role="article">
+<div class="scalableui">
+<header>
+<div class="dc-bleedToArticleEdge suppressZoom" id="f1">
+<figure>
+<img alt="" class="suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/512" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/513" style="max-width: min(100%, 700px); height: auto;"/>
+</figure>
+</div>
+<p class="contextTtl dc-bleedToArticleEdge dc-paddingToContentEdge du-letterSpacing--1 du-color--orange-700 du-borderColor--orange-700 du-borderStyle-bottom--solid du-borderWidth--1 du-padding-vertical--2" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="98" data-no="98" id="page98"></span><strong>21</strong> SAMUEL</p>
+<h1 class="du-color--coolGray-600 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="2" id="p2"><strong>A Boy Who Spoke Up for Jehovah</strong></h1>
+</header> <div class="clearfix alternatePresentation clickable noTooltips">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/510" data-alt-type="svg" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/508" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">Printed Edition</div>
+</div>
+<div class="clearfix alternatePresentation clickable noTooltips hidden">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/511" data-alt-type="svg" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/509" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">Printed Edition</div>
+</div>
+<div class="bodyTxt">
+<div id="tt4">
+<p data-pid="3" id="p3">IN A way, Samuel was similar to Jephthah’s daughter and Samson. All three had this in common: Their parents’ actions had an especially profound impact on their lives. Like Jephthah’s daughter, Samuel was devoted to a lifetime of sacred service to Jehovah. (<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/0/0">1 Sam. 2:11</a>) Like Samson, Samuel was a lifelong Nazirite. (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/1/0">Judg. 13:7</a>) And like both of them, Samuel needed courage.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Sam. 2:11]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-2-11-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7251">11 </a>Then El·kaʹnah went to his house in Raʹmah, but the boy became a minister of<a class="fn" data-fnid="23" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/22" id="footnotesource23">*</a><em> (Footnote: Or “was serving.”)</em> Jehovah<a class="b" data-bid="45-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/44">+</a> before Eʹli the priest.</span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Judg. 13:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v7-13-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070111/6891">7 </a>But he said to me, ‘Look! You will conceive and give birth to a son. Now do not drink wine or anything alcoholic, and do not eat anything unclean, because the child will be a Nazʹi·rite of God from birth<a class="fn" data-fnid="102" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070111/101" id="footnotesource102">*</a><em> (Footnote: Lit., “from the womb.”)</em> until the day of his death.’”</span></td></tr></tbody></table></div>
+<p data-pid="4" id="p4">When Samuel was weaned, perhaps at three years of age or a little older, his mother, Hannah, brought him to serve at Jehovah’s tabernacle located at Shiloh, as she had promised Jehovah. But she continued to visit her son regularly, each year bringing him a new garment to wear at the tabernacle. Samuel grew up there, under the care of the elderly high priest, Eli. Perhaps some women at the tabernacle helped to care for the boy.</p>
+<p data-pid="5" id="p5">However, worship at the tabernacle was being polluted, and Eli shared some of the blame. His two sons, Hophni and Phinehas, were wicked men. They were committing immorality with some of the women who served at Jehovah’s sacred house. And they were defiling pure worship in other ways. Evidently, under their orders, the temple attendants bullied the humble worshippers who came there, and they greedily snatched the best parts of the sacrifices before they could be offered to Jehovah. Eli knew what his sons were doing. Still, he merely scolded them feebly​—and they ignored him. Despite this wickedness around him, Samuel grew up in favor with God and men. When the time came for Jehovah to correct the problems at Shiloh, he chose young Samuel to be his spokesman.</p>
+<p data-pid="6" id="p6">Late one night, Samuel awoke to a voice. Jehovah was calling him! But Samuel thought it was Eli, so he ran to ask the high priest what he wanted. Eli, who was old and blind, sent Samuel back to bed, for he had not called the boy. The same thing happened two more times. Finally, Eli realized what was going on, so he told Samuel to go and lie down again. If Jehovah called him again, Samuel was to say: “Speak, Jehovah, for your servant is listening.” Samuel did just as he was told.</p>
+<p data-pid="7" id="p7"><span aria-hidden="true" class="pageNum" data-before-text="99" data-no="99" id="page99"></span>For the fourth time, Jehovah spoke, calling: “Samuel, Samuel!” The boy said: “Speak, for your servant is listening.” Then Jehovah talked to him. He said that he was going to correct the problems at Shiloh and that Eli would be punished for failing to rebuke his sons. His house, including those wicked sons, had been judged. All of this Samuel was to tell Eli!</p>
+<p data-pid="8" id="p8">Samuel lay down again, but the Bible does not say whether he got any more sleep. At dawn, he rose to open the doors to the tabernacle courtyard. Understandably, “Samuel was afraid to tell Eli of the vision.” Eli called the boy to his side and asked what God had told him. Perhaps he sensed that Samuel was fearful, so he added: “Please, do not hide it from me.”</p>
+<div class="stdPullQuote dc-ttClassStyle--unset du-color--orange-700 du-float-desktopOnly--inlineStart du-width-desktopOnly--oneHalf du-margin-inlineStart-mobileOnly--6 du-margin-inlineEnd-desktopOnly--4 du-margin-children-top-desktopOnly--0"><p data-pid="51" id="p51"><strong>Though just a boy, Samuel had to deliver Jehovah’s judgment message to High Priest Eli</strong></p>
+</div>
+<p data-pid="9" id="p9">This was surely a hard moment for Samuel. Did he respect Eli as if he were his own grandfather? In any case, as high priest, Eli was the spiritual leader of the nation! Still, the boy spoke up. In fact, “Samuel told him everything.” Eli thus learned that the disaster was coming soon. Did he finally correct his wicked sons? There is no evidence that he did so.</p>
+<div class="dc-bleedToArticleEdge du-margin-vertical--8 du-margin-vertical-desktopOnly--12" id="f2">
+<figure>
+<img alt="Young Samuel standing near the doors to the tabernacle courtyard, speaking with High Priest Eli." data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/514" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/515" style="max-width: min(100%, 700px); height: auto;"/>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Young Samuel standing near the doors to the tabernacle courtyard, speaking with High Priest Eli.</td></tr></tbody></table></div></figure>
+</div>
+<p data-pid="10" id="p10">Jehovah rewarded Samuel richly for showing such courage. We read: “Jehovah himself was with him.” What is more, God began to speak by means of Samuel, and He “did not let any of all [Samuel’s] words go unfulfilled.” All of Samuel’s words about Eli and his sons eventually came true. In the meantime, Israel looked to Samuel for spiritual guidance. For decades, Samuel served loyally as Jehovah’s prophet and judge. He had learned to show godly courage at a young age, and he kept showing it throughout his long and rewarding life.</p>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="11" id="p11"><strong>Read the Bible account:</strong></h3>
+<ul><li><p data-pid="12" id="p12"> <a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/2/0"><strong>1 Samuel 1:9-11,</strong></a><a class="b" data-bid="3-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/2/1"> <strong>24-28;</strong></a><a class="b" data-bid="3-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/2/2"> <strong>2:12-36;</strong></a><a class="b" data-bid="3-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/2/3"> <strong>3:1-21;</strong></a><a class="b" data-bid="3-5" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/2/4"> <strong>25:1</strong></a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Samuel 1:9-11,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-9-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7221">9 </a>Then Hanʹnah got up after they had finished eating and drinking in Shiʹloh. At the time, Eʹli the priest was sitting on the seat by the doorpost of the temple<a class="fn pr" data-fnid="5" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/4" id="footnotesource5">*</a><em> (Footnote: That is, the tabernacle.)</em><a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/8">+</a> of Jehovah. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7222">10 </a>Hanʹnah was extremely bitter,<a class="fn" data-fnid="6" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/5" id="footnotesource6">*</a><em> (Footnote: Or “bitter of soul.”)</em> and she began to pray to Jehovah<a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/9">+</a> and to weep uncontrollably. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-11-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7223">11 </a>And she made this vow: “O Jehovah of armies, if you look upon the affliction of your servant and remember me and you do not forget your servant and give to your servant a male child,<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/10">+</a> I will give him to Jehovah all the days of his life, and no razor will touch his head.”<a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/11">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[24-28;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-24-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7236">24 </a>As soon as she had weaned him, she took him up to Shiʹloh, along with a three-year-old bull, one eʹphah<a class="fn" data-fnid="13" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/12" id="footnotesource13">*</a><em> (Footnote: About 22 L (20 dry qt). See App. B14.)</em> of flour, and a large jar of wine,<a class="b" data-bid="21-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/20">+</a> and she came to the house of Jehovah in Shiʹloh<a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/21">+</a> and brought the young boy with her. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-25-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7237">25 </a>Then they slaughtered the bull and brought the boy to Eʹli. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-26-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7238">26 </a>With that she said: “Pardon me, my lord! As surely as you live,<a class="fn" data-fnid="14" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/13" id="footnotesource14">*</a><em> (Footnote: Or “By the life of your soul.”)</em> my lord, I am the woman who was standing with you in this place to pray to Jehovah.<a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/22">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-27-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7239">27 </a>It was for this boy that I prayed, and Jehovah granted my petition that I asked of him.<a class="b" data-bid="24-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/23">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-28-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7240">28 </a>I, in turn, now lend him to Jehovah. For all his days, he is lent to Jehovah.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-28-2">And he<a class="fn" data-fnid="15" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/14" id="footnotesource15">*</a><em> (Footnote: Evidently referring to Elkanah.)</em> bowed down there to Jehovah.</span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2:12-36;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-12-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7252">12 </a>Now the sons of Eʹli were wicked men;<a class="b" data-bid="46-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/45">+</a> they had no regard for Jehovah. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-13-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7253">13 </a>This is what they did with the due right of the priests from the people:<a class="b" data-bid="47-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/46">+</a> Whenever any man was offering a sacrifice, an attendant of the priest came with a three-pronged fork in his hand when the meat was boiling, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-14-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7254">14 </a>and he would thrust it into the basin, the two-handled cooking pot, the cauldron, or the one-handled cooking pot. Whatever the fork brought up, the priest would take for himself. That is what they would do in Shiʹloh to all the Israelites coming there. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-15-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7255">15 </a>Also, even before the man sacrificing could make the fat smoke,<a class="b" data-bid="48-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/47">+</a> an attendant of the priest would come and say to him: “Give the priest meat to roast. He will not take boiled meat from you, only raw meat.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-16-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7256">16 </a>When the man would say to him: “Let them first be sure to make the fat smoke,<a class="b" data-bid="49-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/48">+</a> then take for yourself whatever you desire,”<a class="fn" data-fnid="24" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/23" id="footnotesource24">*</a><em> (Footnote: Or “your soul craves.”)</em> he would say: “No, give it to me now; if not, I will take it by force!” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-17-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7257">17 </a>Thus the sin of the attendants came to be very great before Jehovah,<a class="b" data-bid="50-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/49">+</a> for the men treated the offering of Jehovah with disrespect.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-18-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7258">18 </a>Now Samuel was ministering<a class="b" data-bid="51-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/50">+</a> before Jehovah, wearing<a class="fn" data-fnid="25" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/24" id="footnotesource25">*</a><em> (Footnote: Lit., “girded with.”)</em> a linen ephʹod,<a class="b" data-bid="52-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/51">+</a> though he was just a boy. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-19-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7259">19 </a>Also, his mother would make for him a little sleeveless coat, and she brought it up to him year after year when she came up with her husband to offer the yearly sacrifice.<a class="b" data-bid="53-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/52">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-20-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7260">20 </a>And Eʹli blessed El·kaʹnah and his wife and said: “May Jehovah grant you a child from this wife in place of the one who was lent to Jehovah.”<a class="b" data-bid="54-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/53">+</a> And they went back home. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-21-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7261">21 </a>Jehovah turned his attention to Hanʹnah, so that she could conceive;<a class="b" data-bid="55-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/54">+</a> and she gave birth to three more sons and two daughters. And the boy Samuel continued growing up before Jehovah.<a class="b" data-bid="56-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/55">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-22-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7262">22 </a>Now Eʹli was very old, but he had heard about everything that his sons were doing<a class="b" data-bid="57-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/56">+</a> to all Israel and how they would lie down with the women who served at the entrance of the tent of meeting.<a class="b" data-bid="58-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/57">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-23-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7263">23 </a>He used to say to them: “Why do you keep doing things like these? For the things I am hearing about you from all the people are bad. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-24-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7264">24 </a>No, my sons, the report that I hear circulating among the people of Jehovah is not good. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-25-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7265">25 </a>If a man should sin against another man, someone may appeal to Jehovah for him;<a class="fn" data-fnid="26" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/25" id="footnotesource26">*</a><em> (Footnote: Or possibly, “God will arbitrate for him.”)</em> but if a man should sin against Jehovah,<a class="b" data-bid="59-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/58">+</a> who can pray for him?” But they refused to listen to their father, for Jehovah had determined to put them to death.<a class="b" data-bid="60-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/59">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-26-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7266">26 </a>Meanwhile, the boy Samuel kept growing in stature and in favor both with Jehovah and with the people.<a class="b" data-bid="61-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/60">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-27-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7267">27 </a>A man of God came to Eʹli and said to him: “This is what Jehovah says: ‘Did I not plainly reveal myself to your father’s house while they were in Egypt as slaves to the house of Pharʹaoh?<a class="b" data-bid="62-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/61">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-28-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7268">28 </a>And he was chosen out of all the tribes of Israel<a class="b" data-bid="63-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/62">+</a> to serve as my priest and to go up on my altar<a class="b" data-bid="64-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/63">+</a> to make sacrifices, to offer incense,<a class="fn" data-fnid="27" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/26" id="footnotesource27">*</a><em> (Footnote: Or possibly, “to make sacrificial smoke billow up.”)</em> and to bear an ephʹod before me; and I gave to the house of your forefather all the offerings made by fire of the Israelites.<a class="fn pr" data-fnid="28" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/27" id="footnotesource28">*</a><em> (Footnote: Lit., “sons of Israel.”)</em><a class="b" data-bid="65-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/64">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-29-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7269">29 </a>Why do you men scorn<a class="fn" data-fnid="29" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/28" id="footnotesource29">*</a><em> (Footnote: Lit., “kick at.”)</em> my sacrifice and my offering that I have commanded in my place of dwelling?<a class="b" data-bid="66-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/65">+</a> Why do you keep honoring your sons more than me by fattening yourselves from the best portions of every offering of my people Israel?<a class="b" data-bid="67-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/66">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-30-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7270">30 </a>“‘That is why the word of Jehovah the God of Israel is: “I did indeed say that your house and the house of your forefather would always walk before me.”<a class="b" data-bid="68-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/67">+</a> But now Jehovah declares: “It is unthinkable, on my part, because those honoring me I will honor,<a class="b" data-bid="69-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/68">+</a> but those despising me will be treated with contempt.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-31-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7271">31 </a>Look! Days are coming when I will cut off your strength<a class="fn" data-fnid="30" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/29" id="footnotesource30">*</a><em> (Footnote: Lit., “arm.”)</em> and that of your father’s house, so that no man in your house will live to old age.<a class="b" data-bid="70-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/69">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-32-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7272">32 </a>And you will look upon a rival in my dwelling amid all the good that is done to Israel,<a class="b" data-bid="71-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/70">+</a> and never again will there be an old man in your house. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-33-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7273">33 </a>The man of yours whom I do not cut off from serving at my altar will cause your eyes to fail and will bring you grief,<a class="fn" data-fnid="31" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/30" id="footnotesource31">*</a><em> (Footnote: Or “will cause your soul to pine away.”)</em> but the greater number of your house will die by the sword of men.<a class="b" data-bid="72-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/71">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-34-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7274">34 </a>And what happens to your two sons, Hophʹni and Phinʹe·has, will be the sign for you: On one day both of them will die.<a class="b" data-bid="73-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/72">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-35-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7275">35 </a>Then I will raise up for myself a faithful priest.<a class="b" data-bid="74-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/73">+</a> He will act in harmony with what is my heart’s desire;<a class="fn" data-fnid="32" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/31" id="footnotesource32">*</a><em> (Footnote: Or “is in my heart and in my soul.”)</em> and I will build for him a lasting house, and he will walk before my anointed one always. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-36-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7276">36 </a>Anyone who remains in your house will come and bow down to him for the payment of money and a loaf of bread, and will say: “Assign me, please, to one of the priestly offices to eat a piece of bread.”’”<a class="b" data-bid="75-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/74">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[3:1-21;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7277"><strong>3</strong> </a>Meanwhile, the boy Samuel was ministering<a class="b" data-bid="76-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/75">+</a> to Jehovah before Eʹli, but word from Jehovah had become rare in those days; visions<a class="b" data-bid="77-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/76">+</a> were not widespread.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-2-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7278">2 </a>One day Eʹli was lying down in his usual place, and his eyes had grown dim; he was not able to see.<a class="b" data-bid="78-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/77">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-3-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7279">3 </a>The lamp of God<a class="b" data-bid="79-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/78">+</a> had not yet been extinguished, and Samuel was lying in the temple<a class="fn pr" data-fnid="33" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/32" id="footnotesource33">*</a><em> (Footnote: That is, the tabernacle.)</em><a class="b" data-bid="80-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/79">+</a> of Jehovah, where the Ark of God was. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-4-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7280">4 </a>Jehovah then called Samuel. He answered: “Here I am.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-5-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7281">5 </a>He ran to Eʹli and said: “Here I am, for you called me.” But he said: “I did not call. Lie down again.” So he went and lay down. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-6-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7282">6 </a>Jehovah called once again: “Samuel!” At this Samuel got up and went to Eʹli and said: “Here I am, for you called me.” But he said: “I did not call, my son. Lie down again.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7283">7 </a>(Now Samuel had not yet come to know Jehovah, and the word of Jehovah had not yet been revealed to him.)<a class="b" data-bid="81-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/80">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7284">8 </a>So Jehovah called again, a third time: “Samuel!” At that he got up and went to Eʹli and said: “Here I am, for you called me.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-2">Eʹli then realized that it was Jehovah who was calling the boy. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-9-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7285">9 </a>So Eʹli said to Samuel: “Go, lie down, and if he calls you, you should say, ‘Speak, Jehovah, for your servant is listening.’” And Samuel went and lay down in his place.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7286">10 </a>Jehovah came and stood there, and he called as at the other times: “Samuel, Samuel!” At this Samuel said: “Speak, for your servant is listening.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-11-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7287">11 </a>Jehovah said to Samuel: “Look! I am doing something in Israel that will make both ears of anyone who hears about it tingle.<a class="b" data-bid="82-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/81">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-12-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7288">12 </a>On that day I will carry out toward Eʹli all that I said about his house, from start to finish.<a class="b" data-bid="83-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/82">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-13-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7289">13 </a>You must tell him that I am bringing a lasting judgment on his house for the error that he has known about,<a class="b" data-bid="84-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/83">+</a> for his sons are cursing God,<a class="b" data-bid="85-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/84">+</a> but he has not rebuked them.<a class="b" data-bid="86-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/85">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-14-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7290">14 </a>That is why I have sworn to the house of Eʹli that the error of the house of Eʹli will never be atoned for by sacrifices or by offerings.”<a class="b" data-bid="87-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/86">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-15-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7291">15 </a>Samuel lay down until the morning; then he opened the doors of Jehovah’s house. Samuel was afraid to tell Eʹli of the vision. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-16-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7292">16 </a>But Eʹli called for Samuel: “Samuel, my son!” At this he said: “Here I am.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-17-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7293">17 </a>He asked: “What message did he speak to you? Please, do not hide it from me. May God do so to you and add to it if you hide from me a single word of all that he said to you.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-18-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7294">18 </a>So Samuel told him everything, and he did not hide anything from him. Eʹli said: “It is Jehovah. Let him do what is good in his eyes.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-19-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7295">19 </a>Samuel continued growing up, and Jehovah himself was with him<a class="b" data-bid="88-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/87">+</a> and did not let any of all his words go unfulfilled.<a class="fn" data-fnid="34" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070113/33" id="footnotesource34">*</a><em> (Footnote: Lit., “fall to the earth.”)</em> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-20-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7296">20 </a>All Israel from Dan to Beʹer-sheʹba became aware that Samuel had been confirmed as Jehovah’s prophet. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-21-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7297">21 </a>And Jehovah continued to appear in Shiʹloh, for Jehovah revealed himself to Samuel in Shiʹloh by the word of Jehovah.<a class="b" data-bid="89-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/88">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[25:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-25-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7862"><strong>25</strong> </a>In time Samuel<a class="b" data-bid="708-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/707">+</a> died; and all Israel gathered together to mourn for him and to bury him at his house in Raʹmah.<a class="b" data-bid="709-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/708">+</a> Then David rose and went down to the wilderness of Paʹran.</span></td></tr></tbody></table></div>
+</li>
+<li><p data-pid="13" id="p13"> <a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/3/0"><strong>Hebrews 11:32</strong></a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Hebrews 11:32]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-11-32-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070162/30296">32 </a>And what more will I say? For time will fail me if I go on to relate about Gidʹe·on,<a class="b" data-bid="341-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/340">+</a> Baʹrak,<a class="b" data-bid="342-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/341">+</a> Samson,<a class="b" data-bid="343-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/342">+</a> Jephʹthah,<a class="b" data-bid="344-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/343">+</a> David,<a class="b" data-bid="345-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/344">+</a> as well as Samuel<a class="b" data-bid="346-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070162/345">+</a> and the other prophets. </span></td></tr></tbody></table></div>
+</li>
+</ul>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="14" id="p14"><strong>For discussion:</strong></h3>
+<p data-pid="15" id="p15"><strong>In what ways did Samuel show courage?</strong></p>
+
+</div>
+<div id="tt14">
+<h2 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--2" data-pid="17" id="p17"><span aria-hidden="true" class="pageNum" data-before-text="100" data-no="100" id="page100"></span><strong>Dig Deeper</strong></h2>
+<ol class="du-listStyleType--source"><li><p data-pid="18" id="p18"><span class="txtSrcBullet"><strong>1.</strong> </span><strong>Describe Shiloh, the site of Jehovah’s tabernacle.</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/0/0"><em>w92</em> 11/1 8-9</a>) <span class="du-color--orange-700"><strong>A</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[w92 11/1 8-9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="st" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="8" data-no="8" id="page8"></span><strong>Scenes From the Promised Land</strong></div><div class="st" data-pid="2" id="p2" style="margin-top: 0; margin-bottom: 8px"><strong>Going to Shiloh​—Good Children and Bad</strong></div><div class="sb" data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">WHEN you think of cities, towns, or areas of the Promised Land, do certain notable men and women come to your mind? Probably so, for most Biblical accounts involve adults. But what of the children back then? Do you imagine them in the scenes?</div><div class="sb" data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px">The view above can help us to focus on accounts involving youths, some of whom were fine examples for Christians and others of whom were warning examples. The rounded hill in the center is evidently the site of Shiloh.<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1992802/0" id="footnotesource1">a</a><em> (Footnote: For a larger picture, see the 1992 Calendar of Jehovah’s Witnesses.)</em></div><div class="sb" data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px">You likely recall that when Israel entered the Promised Land, they first located God’s tabernacle at Gilgal near Jericho. (<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/0/0">Joshua 4:19</a>) But when the land was being divided, this sacred tent​—the focus of Israel’s worship—​was moved here to Shiloh. (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/1/0">Joshua 18:1</a>) This was about 20 miles <strong>[30 km]</strong> north of Jerusalem in the mountainous region of Ephraim. Men and women from all over Israel made their way to Shiloh; large masses could gather in the valley south of where the tabernacle likely stood. (<a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/2/0">Joshua 22:12</a>) Can you picture children coming here?</div><div class="sb" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px">Some did. The most notable example that we should know of was young Samuel. His parents, Elkanah and Hannah, lived in a town over the hills to the west. Each year they traveled here, perhaps bringing along some children by Elkanah’s other wife. Finally Jehovah blessed Hannah with a son, who was named Samuel. In time his parents brought him to live at Shiloh so that he could serve at the tabernacle with high priest Eli.​—<a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/3/0">1 Samuel 1:1–2:11</a>.</div><div class="sb" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px">The boy had chores to do at God’s house, and he must have had many opportunities to hike in the nearby hills. (<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/4/0">1 Samuel 3:1,</a><a class="b" data-bid="5-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/4/1"> 15</a>) Some of them were terraced and full of olive trees, as seen in the picture on page 9. Note the small stone watchtower. Isolated farmers or shepherds could keep watch from such a watchtower, but you can imagine young Samuel climbing up for a look too. (Compare <a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/5/0">2 Chronicles 20:24</a>.) This would be a fine vantage point from which to watch for wild animals.</div><div class="sb" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px">Back then, there were more trees than now, even forests where wild animals roamed. (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/6/0">Joshua 17:15,</a><a class="b" data-bid="7-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/6/1"> 18</a>) We see this from an incident that <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>happened when Elisha had become God’s main prophet. Elisha was traveling up from Jericho toward Bethel, so he was in this area, some ten miles <strong>[16 km]</strong> south of Shiloh. What reception would he receive from the people of Bethel, which had become a center for the worship of a golden calf? (<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/7/0">1 Kings 12:27-33;</a><a class="b" data-bid="8-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/7/1"> 2 Kings 10:29</a>) Evidently the adults were antagonistic toward Jehovah’s prophet, and their attitude seems to have rubbed off on their offspring.</div><div class="sb" data-pid="9" id="p9" style="margin-top: 0; margin-bottom: 8px"><a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/8/0">Second Kings 2:23, 24</a> tells us that a band of youths jeered God’s prophet: “Go up, you baldhead! Go up, you baldhead!” In response, Elisha “called down evil upon them in the name of Jehovah. Then two she-bears came out from the woods and went tearing to pieces forty-two children of their number.” Such Syrian brown bears could be ferocious when surprised or when their cubs seemed threatened. (<a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/9/0">2 Samuel 17:8;</a><a class="b" data-bid="10-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/9/1"> Proverbs 17:12;</a><a class="b" data-bid="10-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/9/2"> 28:15</a>) God used them to execute divine justice against those who grossly despised his representative and thus despised Jehovah himself.</div><div class="sb" data-pid="10" id="p10" style="margin-top: 0; margin-bottom: 8px">That a child might meet such wildlife in the hills around Shiloh should help us to appreciate more the faith that Samuel’s parents showed in bringing him to serve at the tabernacle.</div><div class="sb" data-pid="11" id="p11" style="margin-top: 0; margin-bottom: 8px">Another true worshiper had earlier shown similar faith and devotion​—Judge Jephthah. He resided in the hill country of Gilead on the east side of the Jordan. Zealous for Jehovah against the enemy Ammonites, Jephthah vowed that the first of his house coming out to meet him would be sacrificed to Jehovah. His virgin daughter proved to be that one. So he brought his only child to God’s sanctuary at Shiloh, where she lived and served faithfully for years.​—<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/10/0">Judges 11:30-40</a>.</div><div class="sb" data-pid="12" id="p12" style="margin-top: 0; margin-bottom: 8px">The faithful devotion that Samuel and Jephthah’s daughter manifested in the area of Shiloh certainly is a fine contrast to the negative example of the 42 delinquents who mocked Jehovah’s prophet in this same region.​—Compare <a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/11/0">1 Corinthians 10:6,</a><a class="b" data-bid="12-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1992802/11/1"> 11</a>.</div><div class="sf" data-pid="13" id="p13" style="margin-top: 0; margin-bottom: 8px"><strong>[Footnotes]</strong></div><div data-pid="14" id="p14" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/0/0#footnotesource1">a</a> For a larger picture, see the <em>1992 Calendar of Jehovah’s Witnesses.</em></div><div class="se" data-pid="15" id="p15" style="margin-top: 0; margin-bottom: 8px"><strong>[Picture Credit Line on page 8]</strong></div><div class="sc" data-pid="16" id="p16" style="margin-top: 0; margin-bottom: 8px">Pictorial Archive (Near Eastern History) Est.</div><div class="se" data-pid="17" id="p17" style="margin-top: 0; margin-bottom: 8px"><strong>[Picture Credit Line on page 9]</strong></div><div class="sc" data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px">Pictorial Archive (Near Eastern History) Est.</div><div class="se" data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><strong>[Picture Credit Line on page 9]</strong></div><div class="sc" data-pid="20" id="p20" style="margin-top: 0; margin-bottom: 8px">Safari Zoo, Ramat-Gan, Tel Aviv</div><div class="sb" data-pid="21" id="p21" style="margin-top: 0; margin-bottom: 8px"></div></td></tr></tbody></table></div>
+
+<div class="south_center" id="f3">
+<figure>
+<img alt="" class="south_center" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/516" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/517" style="max-width: min(100%, 700px); height: auto;"/>
+<p class="imgCredit" data-pid="55" id="p55">Todd Bolen/​BiblePlaces.com</p>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="53" id="p53"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>A</strong></span><span class="dc-screenReaderText"><strong>:</strong> </span>Site of ancient Shiloh</p>
+</figcaption>
+</figure>
+</div>
+</li>
+<li><p data-pid="20" id="p20"><span class="txtSrcBullet"><strong>2.</strong> </span><strong>What was life like for Samuel at the tabernacle?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/1/0"><em>ia</em> 60-62 ¶9-13</a>) <span class="du-color--orange-700"><strong>B</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[ia 60-62 ¶9-13]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="12" data-rel-pid="[48]" id="p12" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> We can picture the boy growing bigger and exploring the hills around Shiloh. As he gazed down on the town and the valley <span aria-hidden="true" class="pageNum" data-before-text="61" data-no="61" id="page61"></span>that spread out below it on one side, his heart likely swelled with joy and pride when he caught sight of Jehovah’s tabernacle. That tabernacle was a sacred place indeed.<a class="fn" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102013253/1" id="footnotesource2">b</a><em> (Footnote: The sanctuary was a rectangular structure, basically a great tent on a wooden framework. However, it was made of the finest of materials​—sealskins, beautifully embroidered cloths, and costly woods plated with silver and gold. The sanctuary sat within a rectangular courtyard that included an impressive altar for sacrifices. Over time, other chambers evidently were erected at the sides of the tabernacle for the use of the priests. Samuel, it seems, slept in such a chamber.)</em> Built nearly 400 years earlier under the direction of Moses himself, it was the one center for the pure worship of Jehovah in all the world.</div><div class="sb" data-pid="13" data-rel-pid="[48]" id="p13" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> Young Samuel grew to love the tabernacle. In the account he later wrote, we read: “Samuel was ministering before Jehovah, as a boy, having a linen ephod girded on.” (<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102013253/4/0">1 Sam. 2:18</a>) That simple sleeveless garment evidently indicated that Samuel assisted the priests at the tabernacle. Although not of the priestly class, Samuel had duties that included opening the doors to the tabernacle courtyard in the morning and attending to elderly Eli. As much as he enjoyed the privileges, though, in time his innocent heart became troubled. Something was terribly wrong at Jehovah’s house.</div><h2 data-pid="14" id="p14"><strong>Staying Pure in the Face of Corruption</strong></h2><div class="sb" data-pid="15" data-rel-pid="[49]" id="p15" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> At a young age, Samuel witnessed genuine wickedness and corruption. Eli had two sons, named Hophni and Phinehas. Samuel’s account reads: “The sons of Eli were good-for-nothing men; they did not acknowledge Jehovah.” (<a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102013253/5/0">1 Sam. 2:12</a>) The two thoughts in this verse go hand in hand. Hophni and Phinehas were “good-for-nothing men”​—literally “sons of worthlessness”—​because they had no regard for Jehovah. They thought nothing of his righteous standards and requirements. From that one failing sprang all their other sins.</div><div class="sb" data-pid="16" data-rel-pid="[49]" id="p16" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="12"><strong><sup>12</sup></strong></span> God’s Law was specific about the priests’ duties and the way that they were to offer sacrifices at his tabernacle. For good reason! Those sacrifices represented God’s provisions to forgive sins so that people could be clean in his eyes, eligible for his blessing and guidance. But Hophni and <span aria-hidden="true" class="pageNum" data-before-text="62" data-no="62" id="page62"></span>Phinehas led their fellow priests to treat the offerings with great disrespect.<a class="fn" data-fnid="3" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102013253/2" id="footnotesource3">c</a><em> (Footnote: The account provides two examples of disrespect. For one thing, the Law specified which pieces of a sacrificial offering were to go to the priests to eat. (Deut. 18:3) But at the tabernacle, the wicked priests had set up a very different practice. They would have their attendants simply jab a great fork into the cauldron where the meat was boiling, taking whatever choice morsel came out! For another thing, when people brought their sacrifices to be burned at the altar, the wicked priests would have an attendant bully the offerer, demanding the raw meat even before the fat of the sacrifice was offered to Jehovah.​—Lev. 3:3-5; 1 Sam. 2:13-17.)</em></div><div class="sb" data-pid="17" data-rel-pid="[50]" id="p17" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> Imagine young Samuel watching, wide-eyed, as such gross abuses went on uncorrected. How many people did he see​—including poor, humble, downtrodden folk—​approaching that sacred tabernacle in hopes of finding some spiritual comfort and strength, only to leave disappointed, hurt, or humiliated? And how did he feel when he learned that Hophni and Phinehas also disregarded Jehovah’s laws on sexual morality, as they had relations with some of the women who were serving there at the tabernacle? (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102013253/6/0">1 Sam. 2:22</a>) Perhaps he looked hopefully to Eli to do something about it.</div></td></tr></tbody></table></div>
+
+<div class="south_center" id="f4">
+<figure>
+<img alt="Young Samuel opening the doors to the tabernacle courtyard." class="south_center" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/518" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/519" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="57" id="p57"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>B</strong></span></p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Young Samuel opening the doors to the tabernacle courtyard.</td></tr></tbody></table></div></figure>
+</div>
+</li>
+<li><p data-pid="22" id="p22"><span class="txtSrcBullet"><strong>3.</strong> </span><strong>In what sense had young Samuel “not yet come to know Jehovah”?</strong> (<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/4/0">1 Sam. 3:7</a>; <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/2/0"><em>w02</em> 12/15 8 ¶5-6</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Sam. 3:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7283">7 </a>(Now Samuel had not yet come to know Jehovah, and the word of Jehovah had not yet been revealed to him.)<a class="b" data-bid="81-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/80">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[w02 12/15 8 ¶5-6]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="8" data-rel-pid="[36]" id="p8" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="5"><sup>5</sup></span> According to <a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2002923/6/0">John 17:3</a>, Jesus said: “This means everlasting life, their taking in knowledge of you, the only true God, and of the one whom you sent forth, Jesus Christ.” Many translations of this verse differ slightly from the <em>New World Translation.</em> Instead of saying “taking in knowledge” of God, they simply render the verb “to know” God or “knowing” God. However, a number of scholars note that the sense of the word used in the original Greek involves something more​—a continuous process, one that may even lead to intimate acquaintance with another.</div><div class="sb" data-pid="9" data-rel-pid="[36]" id="p9" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="6"><sup>6</sup></span> Coming to know God intimately was not a new idea in Jesus’ day. In the Hebrew Scriptures, for example, we read that when Samuel was a boy, he “had not yet come to know Jehovah.” (<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2002923/7/0">1 Samuel 3:7</a>) Did this mean that Samuel knew very little about his God? No. His parents and the priests would surely have <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>taught him much. However, the Hebrew word used in that verse can, according to one scholar, be “used for the most intimate acquaintance.” Samuel had not yet come to know Jehovah intimately, as he would later when serving as Jehovah’s spokesman. As Samuel continued growing up, he truly came to know Jehovah, gaining a close personal relationship with him.​—<a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2002923/8/0">1 Samuel 3:19, 20</a>.</div></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="24" id="p24"><span class="txtSrcBullet"><strong>4.</strong> </span><strong>How was the prophecy regarding Eli’s family fulfilled?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/3/0"><em>it</em> “Eli, I” ¶5-7</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[it “Eli, I” ¶5-7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="5"></span>In the course of time a prophet of God comes with a dire message of warning: The power and influence of the house of Eli is to be chopped off, so that there will not come to be an old man in his house. His corrupt sons are appointed to die in one day. (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/6/0">1Sa 2:27-36</a>) Through none other than the young boy Samuel, Jehovah reaffirms the adverse judgment upon the house of Eli. (<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/7/0">1Sa 3:11-14</a>) Samuel is afraid to relate the message, but does so at Eli’s request. Eli then meekly submits, saying: “It is Jehovah. What is good in his eyes let him do.”​—<a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/8/0">1Sa 3:15-18</a>.</div><div class="sb" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="6"></span><strong>Jehovah Judges His House.</strong> Retribution comes according to God’s word. Israel loses about 4,000 men in battle with the Philistines. The Israelites decide to get the Ark from Shiloh and to bring it into the camp, thinking that this will result in deliverance from their enemies. But the Philistines step up their battle efforts. Thirty thousand Israelites are slain. The Ark is captured. <span aria-hidden="true" class="pageNum" data-before-text="707" data-no="707" id="page707"></span>Hophni and Phinehas, who are there with the Ark, die. A man from Benjamin hurries from the battle lines to bring the report to Eli. Blind and feeble, 98-year-old Eli is sitting on a seat by the roadside, his heart atremble concerning the Ark. Upon hearing that the Ark has been captured, Eli falls over backward and dies of a broken neck.​—<a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/9/0">1Sa 4:2-18</a>.</div><div class="sb" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="7"></span>Further retribution against the house of Eli came at the hands of King Saul, who ruthlessly ordered the murder of the priests of Nob, the descendants of Eli through Phinehas’ son Ahitub. (<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/10/0">1Sa 14:3;</a><a class="b" data-bid="11-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/10/1"> 22:11,</a><a class="b" data-bid="11-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/10/2"> 18</a>) Only Abiathar, a son of Ahimelech, escaped the massacre and continued serving as priest throughout David’s reign. (<a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/11/0">1Sa 22:20;</a><a class="b" data-bid="12-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/11/1"> 2Sa 19:11</a>) However, Abiathar was removed as priest by Solomon for having offered help to the rebellious conspirator Adonijah. (<a class="b" data-bid="13-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/12/0">1Ki 1:7;</a><a class="b" data-bid="13-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/12/1"> 2:26, 27</a>) Thus the judgment of Jehovah on Eli’s house was fulfilled, and his descendants were ousted from the high-priestly office for all time.​—<a class="b" data-bid="14-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1200001290/13/0">1Sa 3:13, 14</a>.</div></td></tr></tbody></table></div>
+
+</li>
+</ol>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="26" id="p26"><span aria-hidden="true" class="pageNum" data-before-text="101" data-no="101" id="page101"></span><strong>Reflect on the Lessons</strong></h2>
+<ul><li><p data-pid="27" id="p27">  What can a young person learn from Samuel about the importance of being . . .</p>
+<ul><li><p data-pid="28" id="p28">  eager to obey? (<a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/5/0">1 Sam. 3:5</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Sam. 3:5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-5-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7281">5 </a>He ran to Eʹli and said: “Here I am, for you called me.” But he said: “I did not call. Lie down again.” So he went and lay down. </span></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="30" id="p30">  polite and respectful? (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/6/0">1 Sam. 3:6-10</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Sam. 3:6-10]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-6-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7282">6 </a>Jehovah called once again: “Samuel!” At this Samuel got up and went to Eʹli and said: “Here I am, for you called me.” But he said: “I did not call, my son. Lie down again.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7283">7 </a>(Now Samuel had not yet come to know Jehovah, and the word of Jehovah had not yet been revealed to him.)<a class="b" data-bid="81-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070113/80">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7284">8 </a>So Jehovah called again, a third time: “Samuel!” At that he got up and went to Eʹli and said: “Here I am, for you called me.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-2">Eʹli then realized that it was Jehovah who was calling the boy. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-9-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7285">9 </a>So Eʹli said to Samuel: “Go, lie down, and if he calls you, you should say, ‘Speak, Jehovah, for your servant is listening.’” And Samuel went and lay down in his place.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7286">10 </a>Jehovah came and stood there, and he called as at the other times: “Samuel, Samuel!” At this Samuel said: “Speak, for your servant is listening.” </span></div></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="32" id="p32">  dependable? (<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025921/7/0">1 Sam. 3:15</a>) <span class="du-color--orange-700"><strong>C</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Sam. 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-15-1"><a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070113/7291">15 </a>Samuel lay down until the morning; then he opened the doors of Jehovah’s house. Samuel was afraid to tell Eʹli of the vision. </span></td></tr></tbody></table></div>
+
+<div class="south_center" id="f5">
+<figure>
+<img alt="A teenage brother taking inventory of cleaning supplies at the Kingdom Hall. In the lobby, a brother restocks literature and a sister vacuums the floor." class="south_center" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/520" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/521" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="59" id="p59"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>C</strong></span></p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">A teenage brother taking inventory of cleaning supplies at the Kingdom Hall. In the lobby, a brother restocks literature and a sister vacuums the floor.</td></tr></tbody></table></div></figure>
+</div>
+</li>
+</ul>
+</li>
+<li><p data-pid="34" id="p34">  When might a young person need to speak up, and how can the example of Samuel help him?</p>
+
+</li>
+<li><p data-pid="36" id="p36">  In what other ways might you imitate the courage of Samuel?</p>
+
+</li>
+</ul>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="38" id="p38"><strong>Meditate on the Bigger Picture</strong></h2>
+<ul><li><p data-pid="39" id="p39">  What does this account teach me about Jehovah?</p>
+
+</li>
+<li><p data-pid="41" id="p41">  How does the account tie in with Jehovah’s purposes?</p>
+
+</li>
+<li><p data-pid="43" id="p43">  What would I like to ask Samuel in the resurrection?</p>
+
+</li>
+</ul>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--warmGray-50 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--4 du-padding-bottom--8" id="tt90">
+<h2 class="du-color--orange-700 du-margin-top--0" data-pid="45" id="p45"><strong>Learn More</strong></h2>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt92">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f6">
+<figure>
+<a class="dc-iconOverlay--play" data-video="webpubvid://?pub=jwb&amp;issue=202005&amp;track=3" href="https://www.jw.org/finder?lank=pub-jwb_202005_3_VIDEO&amp;wtlocale=E"><img alt="" class="suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/522" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/523" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt93">
+<p data-pid="46" id="p46">When might young people and adults need courage to stand up for what is right?</p>
+<p data-pid="47" id="p47"><a data-video="webpubvid://?pub=jwb&amp;issue=202005&amp;track=3&amp;langwritten=E" href="https://www.jw.org/finder?lank=pub-jwb_202005_3_VIDEO&amp;wtlocale=E"><strong><em>Learn From Them​—Samuel</em> (4:53)</strong></a></p>
+</div>
+</div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Video Transcript] Learn From Them—Samuel (video duration: 4:53)</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px">Samuel was only my age when Jehovah spoke to him. He respected Eli, but he had to stand up for what was right. I never thought that I’d have to do something similar. I loved my brother, and I always wanted to be like him. But those pictures of him partying with kids from school showed he was living a double life. I didn’t want to get him in trouble. But I knew I had to say something.</div><div style="margin-top: 0; margin-bottom: 8px">I told him he had to tell Mom and Dad. He warned me not to tell. But Samuel was courageous and “did not hide anything,” and “Jehovah himself was with him.” I couldn’t hide this. Talking to my parents wasn’t easy, but I knew it was the right thing to do. Of course, we were proud of Danny. But . . . . . . at the time, we were a little distracted. Maybe, somehow it was all just a misunderstanding.</div><div style="margin-top: 0; margin-bottom: 8px"><em>[2:50]</em></div><div style="margin-top: 0; margin-bottom: 8px">We needed to know what was going on. We just wanted to help him. We couldn’t help but blame ourselves for what was happening. Then we thought back to Samuel’s example. Samuel, you need to listen to us. You’re getting old, Samuel, and your sons are not like you. They cheat, and they take bribes. They bend Jehovah’s rules any way they please. Even faithful Samuel had sons who deviated from Jehovah’s standards.</div><div style="margin-top: 0; margin-bottom: 8px">We wanted to help our son. Just as Samuel didn’t alter his course and Jehovah stood by him, we knew that if we did things His way, He’d stand by us.</div></td></tr></tbody></table></div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Video Transcript] Learn From Them—Samuel (video duration: 4:53)</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px">Samuel was only my age when Jehovah spoke to him. He respected Eli, but he had to stand up for what was right. I never thought that I’d have to do something similar. I loved my brother, and I always wanted to be like him. But those pictures of him partying with kids from school showed he was living a double life. I didn’t want to get him in trouble. But I knew I had to say something.</div><div style="margin-top: 0; margin-bottom: 8px">I told him he had to tell Mom and Dad. He warned me not to tell. But Samuel was courageous and “did not hide anything,” and “Jehovah himself was with him.” I couldn’t hide this. Talking to my parents wasn’t easy, but I knew it was the right thing to do. Of course, we were proud of Danny. But . . . . . . at the time, we were a little distracted. Maybe, somehow it was all just a misunderstanding.</div><div style="margin-top: 0; margin-bottom: 8px"><em>[2:50]</em></div><div style="margin-top: 0; margin-bottom: 8px">We needed to know what was going on. We just wanted to help him. We couldn’t help but blame ourselves for what was happening. Then we thought back to Samuel’s example. Samuel, you need to listen to us. You’re getting old, Samuel, and your sons are not like you. They cheat, and they take bribes. They bend Jehovah’s rules any way they please. Even faithful Samuel had sons who deviated from Jehovah’s standards.</div><div style="margin-top: 0; margin-bottom: 8px">We wanted to help our son. Just as Samuel didn’t alter his course and Jehovah stood by him, we knew that if we did things His way, He’d stand by us.</div></td></tr></tbody></table></div>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt95">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f7">
+<figure>
+<a href="https://www.jw.org/finder?wtlocale=E&amp;docid=502016134"><img alt="" class="suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/524" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/525" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt96">
+<p data-pid="48" id="p48">Even when people around him disrespected God, young Samuel made the right choice.</p>
+<p data-pid="49" id="p49"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025921/4/0"><strong>“Samuel Chooses to Serve Jehovah”</strong> (<em>ijwis</em> article 15)</a></p>
+</div>
+</div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[“Samuel Chooses to Serve Jehovah” (ijwis article 15)]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="featureTtl" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><strong>ILLUSTRATED BIBLE STORIES</strong></div><h1 data-pid="2" id="p2"><span aria-hidden="true" class="pageNum" data-before-text="15" data-no="15" id="page15"></span><strong>Samuel Chooses to Serve Jehovah</strong></h1><div data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="1"></span>When people around him disrespected God, what did young Samuel do?</div><div data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="2"></span>Read the illustrated story online or from a printed PDF.</div><div data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><a data-online-link="https://www.jw.org/finder?wtlocale=E&amp;docid=502016134" href="https://wol.jw.org/wol/webpubdl?docid=502016134&amp;lang=E&amp;track=1">Download</a></div></td></tr></tbody></table></div>
+</div>
+</div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="Walk Courageously With God p. {StartingPageNumber}-{EndingPageNumber}"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="Walk Courageously With God p. {PageNumber}"/>
+<input id="documentDescription" type="hidden" value="Walk Courageously With God"/>
+<input id="englishSym" type="hidden" value="wcg"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="wcg"/>
+<input id="chapNo" type="hidden" value="21"/>
+<input id="issue" type="hidden" value=""/>
+<input id="docId" type="hidden" value="1102025921"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=E&amp;docid=1102025921&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="A Boy Who Spoke Up for Jehovah"/>
+<input id="parentTitle" type="hidden" value="Walk Courageously With God"/>
+<input id="contentThumbnail" type="hidden" value="/en/wol/d/r1/lp-e/1102025921/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
