@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>Treasure Your Share in Modern-Day Miracles — Watchtower ONLINE LIBRARY</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📰</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub-w docId-2026602 pub-w26 pub-w pub-w26 docClass-40 jwac showRuby ml-E ms-ROMAN dir-ltr includeSecondaryNav" data-lang="E" dir="ltr" id="article" lang="en" role="article">
+<div class="scalableui">
+<header>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--cyan-600 du-padding-vertical--2" id="tt2">
+<p class="contextTtl du-color--white" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="12" data-no="12" id="page12"></span><strong>DECEMBER 14-20, 2026</strong></p>
+</div>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt4">
+<p class="pubRefs" data-pid="2" id="p2"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/0/0"><strong>SONG 143</strong></a> Keep Working, Watching, and Waiting</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[SONG 143]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="175" data-no="175" id="page175"></span><strong>SONG 143</strong></p>
+<h1 data-pid="2" id="p2"><strong>Keep Working, Watching, and Waiting</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016943/0/0">Romans 8:20-25</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">The God of times and of seasons,</p>
+<p class="sz" data-pid="5" id="p5">Whose name alone is Jehovah—</p>
+<p class="sp" data-pid="6" id="p6">The time for his vindication</p>
+<p class="sz" data-pid="7" id="p7">Is near by signs we can see.</p>
+<div class="chorus"><p class="se" data-pid="8" id="p8">(CHORUS)</p>
+<p class="sp" data-pid="9" id="p9">Keep on working and watching and waiting,</p>
+<p class="sz" data-pid="10" id="p10" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">Joyfully anticipating,</p>
+<p class="sp" data-pid="11" id="p11">Life as God meant it to be.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="12" id="p12">The time has long been appointed;</p>
+<p class="sz" data-pid="13" id="p13">His Son is ready to conquer,</p>
+<p class="sp" data-pid="14" id="p14">Defeating all who oppose him.</p>
+<p class="sz" data-pid="15" id="p15">His sword will bring victory.</p>
+<div class="chorus"><p class="se" data-pid="16" id="p16">(CHORUS)</p>
+<p class="sp" data-pid="17" id="p17">Keep on working and watching and waiting,</p>
+<p class="sz" data-pid="18" id="p18" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">Joyfully anticipating,</p>
+<p class="sp" data-pid="19" id="p19">Life as God meant it to be.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="20" id="p20">Though all creation is groaning,</p>
+<p class="sz" data-pid="21" id="p21">In faith we’re eagerly waiting.</p>
+<p class="sp" data-pid="22" id="p22">Jehovah’s day is approaching,</p>
+<p class="sz" data-pid="23" id="p23">The time for setting us free.</p>
+<div class="chorus"><p class="se" data-pid="24" id="p24">(CHORUS)</p>
+<p class="sp" data-pid="25" id="p25">Keep on working and watching and waiting,</p>
+<p class="sz" data-pid="26" id="p26" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">Joyfully anticipating,</p>
+<p class="sp" data-pid="27" id="p27">Life as God meant it to be.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="28" id="p28">(See also <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016943/1/0">Matt. 25:13;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016943/1/1"> Luke 12:36</a>.)</p>
+</div>
+<p class="sb" data-pid="29" id="p29"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<h1 class="du-color--coolGray-700 du-margin-top--8" data-pid="3" id="p3"><strong>Treasure Your Share in Modern-Day Miracles</strong></h1>
+</header>
+<div class="du-color--textSubdued du-margin-vertical--8" id="tt8">
+<p class="themeScrp" data-pid="4" id="p4"><em>“By this all will know that you are my disciples.”</em>​—<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/0/0">JOHN 13:35</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[JOHN 13:35]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v43-13-35-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070147/26757">35 </a>By this all will know that you are my disciples—if you have love among yourselves.”<a class="b" data-bid="543-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/542">+</a></span></td></tr></tbody></table></div>
+</div>
+<div class="du-color--textSubdued du-borderStyle-inlineStart--solid du-borderWidth--2 du-borderColor--cyan-600 du-margin-vertical--8 du-margin-children--0 du-padding-inlineStart--4 du-padding-vertical--1" id="tt10">
+<p class="pubRefs" data-pid="5" id="p5"><strong>FOCUS</strong></p>
+<p class="pubRefs" data-pid="6" id="p6">To help us appreciate our privilege of sharing in three modern-day miracles.</p>
+</div>
+<div class="bodyTxt">
+<p class="qu" data-pid="40" id="p40"><strong>1-2.</strong> (a) What are some miracles that are recorded in the Bible? (b) What is a miracle, and what part can we play? (<a class="b" data-bid="36-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/35/0">1 Corinthians 3:9</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Corinthians 3:9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v46-3-9-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28511">9 </a>For we are God’s fellow workers.<a class="b" data-bid="71-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/70">+</a> You are God’s field under cultivation, God’s building.<a class="b" data-bid="72-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/71">+</a></span></td></tr></tbody></table></div>
+
+<p data-pid="7" data-rel-pid="[40]" id="p7"><span class="parNum" data-pnum="1"></span>IMAGINE how thrilling it would have been to stand on the shore of the Red Sea and watch as Jehovah divided its waters, providing his people with a path of escape from the Egyptian army. And just think of the joy you would have had to see Jesus cure the sick and even raise the dead! These are just some of the miracles recorded in the Bible. Any righteous-hearted person who witnessed such miracles would have had no doubt that God was behind those events. (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/1/0">Matt. 15:31</a>) But those amazing events occurred a long time ago. Are miracles happening today? Yes! Why can we say that?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 15:31]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-15-31-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23780">31 </a>So the crowd felt amazement as they saw the speechless speaking and the maimed being made sound and the lame walking and the blind seeing, and they glorified the God of Israel.<a class="b" data-bid="569-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/568">+</a></span></td></tr></tbody></table></div>
+<p data-pid="8" data-rel-pid="[40]" id="p8"><span class="parNum" data-pnum="2"><strong><sup>2</sup></strong></span> A miracle can be defined as something that is beyond the ability of man to accomplish or even to understand fully. It is something that Jehovah brings about by his power. In this article, we will examine three miracles that Jehovah is accomplishing within his organization today. We can call them miracles because only Jehovah is able to cause them to happen. In each case, we will see how we can be “fellow workers” with Jehovah as he performs these miracles.​—<strong>Read</strong> <a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/2/0"><strong>1 Corinthians 3:9</strong></a><strong>.</strong></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Corinthians 3:9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v46-3-9-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28511">9 </a>For we are God’s fellow workers.<a class="b" data-bid="71-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/70">+</a> You are God’s field under cultivation, God’s building.<a class="b" data-bid="72-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/71">+</a></span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="9" id="p9"><strong>MIRACULOUS GROWTH</strong></h2>
+<p class="qu" data-pid="42" id="p42"> <strong>3.</strong> Why can it be said that Jehovah’s people have become “a mighty nation”? (<a class="b" data-bid="37-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/36/0">Isaiah 60:22</a>) (See also picture.)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Isaiah 60:22]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070127/18959">22 </a>The little one will become a thousand</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-2">And the small one a mighty nation.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-3">I myself, Jehovah, will speed it up in its own time.”</span></div></td></tr></tbody></table></div>
+
+<p data-pid="10" data-rel-pid="[42]" id="p10"><span class="parNum" data-pnum="3"><strong><sup>3</sup></strong></span> Long ago, the prophet Isaiah foretold the increase <span aria-hidden="true" class="pageNum" data-before-text="13" data-no="13" id="page13"></span>that God’s servants would experience in our day. <strong>(Read</strong> <a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/3/0"><strong>Isaiah 60:22</strong></a><strong>.)</strong> Has that prophecy been fulfilled? Consider: In 1914, those serving Jehovah were about 5,000. But since that year, “the small one” has grown to over nine million Kingdom evangelizers. That number is larger than the population of more than 130 countries! Never before have so many individuals come to know and love Jehovah, and they can be found in 240 lands around the globe. While Jehovah’s people are still a minority compared with other religious groups, there can be no denying that the growth foretold in God’s Word has occurred. “The small one” has indeed become “a mighty nation.”</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Isaiah 60:22]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070127/18959">22 </a>The little one will become a thousand</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-2">And the small one a mighty nation.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-60-22-3">I myself, Jehovah, will speed it up in its own time.”</span></div></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f1">
+<figure>
+<img alt="Collage: A graph with images, illustrating the growth in the number of Jehovah’s Witnesses from about 5,000 in 1914 to over 9,000,000 in 2026. 1. In 1914, brothers and sisters stand outside a venue where the “Photo-Drama of Creation” is being shown. 2. A packed crowd of people at an international convention watch an episode of “The Good News According to Jesus.” 3. A brother and a sister participate in cart witnessing. 4. A sister gets baptized. 5. A diverse group of sisters smile for a photo at the 2017 “Don’t Give Up!” convention." data-img-small-src="/en/wol/mp/r1/lp-e/w26/2026/597" src="https://wol.jw.org/en/wol/mp/r1/lp-e/w26/2026/598" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="77" id="p77">Since 1914, Jehovah’s worshippers have experienced miraculous growth (See paragraph 3)</p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Collage: A graph with images, illustrating the growth in the number of Jehovah’s Witnesses from about 5,000 in 1914 to over 9,000,000 in 2026. 1. In 1914, brothers and sisters stand outside a venue where the “Photo-Drama of Creation” is being shown. 2. A packed crowd of people at an international convention watch an episode of “The Good News According to Jesus.” 3. A brother and a sister participate in cart witnessing. 4. A sister gets baptized. 5. A diverse group of sisters smile for a photo at the 2017 “Don’t Give Up!” convention.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--cyan-600 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="44" id="p44"> <strong>4.</strong> Why is this growth in numbers significant?</p>
+
+<p data-pid="11" data-rel-pid="[44]" id="p11"><span class="parNum" data-pnum="4"><strong><sup>4</sup></strong></span> Unlike many other religious organizations, we do not inflate our numbers by means of infant baptism. Neither have we increased our numbers by relaxing our adherence to God’s moral standards. On the contrary, we have studied the Bible and then brought our life into harmony with its teachings. For many of us, that meant making significant changes in our thinking and in our conduct. (<a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/4/0">1 Cor. 6:9-11</a>) After making such changes, we qualified as Kingdom publishers and began inviting others to join us in true worship. In time, we dedicated ourselves to Jehovah​—promising to do his will, come what may—​and we got baptized.​—<a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/5/0">Matt. 28:19, 20</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Cor. 6:9-11]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v46-6-9-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28568">9 </a>Or do you not know that unrighteous people will not inherit God’s Kingdom?<a class="b" data-bid="135-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/134">+</a> Do not be misled.<a class="fn" data-fnid="14" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070150/13" id="footnotesource14">*</a><em> (Footnote: Or “Do not be deceived.”)</em> Those who are sexually immoral,<a class="b" data-bid="136-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/135">+</a> idolaters,<a class="b" data-bid="137-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/136">+</a> adulterers,<a class="b" data-bid="138-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/137">+</a> men who submit to homosexual acts,<a class="b" data-bid="139-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/138">+</a> men who practice homosexuality,<a class="b" data-bid="140-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/139">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v46-6-10-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28569">10 </a>thieves, greedy people,<a class="b" data-bid="141-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/140">+</a> drunkards,<a class="b" data-bid="142-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/141">+</a> revilers, and extortioners<a class="b" data-bid="143-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/142">+</a> will not inherit God’s Kingdom.<a class="b" data-bid="144-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/143">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v46-6-11-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28570">11 </a>And yet that is what some of you were.<a class="b" data-bid="145-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/144">+</a> But you have been washed clean;<a class="b" data-bid="146-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/145">+</a> you have been sanctified;<a class="b" data-bid="147-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/146">+</a> you have been declared righteous<a class="b" data-bid="148-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/147">+</a> in the name of the Lord Jesus Christ and with the spirit of our God.<a class="b" data-bid="149-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/148">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 28:19, 20]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-28-19-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24330">19 </a>Go, therefore, and make disciples of people of all the nations,<a class="b" data-bid="1068-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1067">+</a> baptizing them<a class="b" data-bid="1069-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1068">+</a> in the name of the Father and of the Son and of the holy spirit, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-28-20-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24331">20 </a>teaching them to observe all the things I have commanded you.<a class="b" data-bid="1070-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1069">+</a> And look! I am with you all the days until the conclusion of the system of things.”<a class="b" data-bid="1071-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1070">+</a></span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="46" id="p46"> <strong>5.</strong> What did Jesus tell his followers to expect?</p>
+
+<p data-pid="12" data-rel-pid="[46]" id="p12"><span class="parNum" data-pnum="5"><strong><sup>5</sup></strong></span> <strong><em>Our growth is miraculous because it is only possible with Jehovah’s backing.</em></strong> Jesus indicated that it would not be easy to become his disciple. He said: “If anyone wants to come after me, let him disown himself and pick up his torture stake and keep following me.” (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/6/0">Matt. 16:24</a>) <span aria-hidden="true" class="pageNum" data-before-text="14" data-no="14" id="page14"></span>This means that his followers would have to be willing to suffer or even die for their faith in Jesus. For example, Jesus foretold that his followers would stand trial before governors and kings. (<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/7/0">Matt. 10:17, 18</a>) He also warned of opposition from powerful religious authorities. (<a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/8/0">John 16:2</a>) Jesus said that in some cases, pure worship would cause division even within families.​—<a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/9/0">Matt. 10:34-36</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 16:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-16-24-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23812">24 </a>Then Jesus said to his disciples: “If anyone wants to come after me, let him disown himself and pick up his torture stake and keep following me.<a class="b" data-bid="599-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/598">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 10:17, 18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-10-17-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23550">17 </a>Be on your guard against men, for they will hand you over to local courts<a class="b" data-bid="362-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/361">+</a> and they will scourge you<a class="b" data-bid="363-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/362">+</a> in their synagogues.<a class="b" data-bid="364-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/363">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-10-18-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23551">18 </a>And you will be brought before governors and kings<a class="b" data-bid="365-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/364">+</a> for my sake, for a witness to them and the nations.<a class="b" data-bid="366-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/365">+</a> </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[John 16:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v43-16-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070147/26820">2 </a>Men will expel you from the synagogue.<a class="b" data-bid="613-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/612">+</a> In fact, the hour is coming when everyone who kills you<a class="b" data-bid="614-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/613">+</a> will think he has offered a sacred service to God. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 10:34-36]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-10-34-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23567">34 </a>Do not think I came to bring peace to the earth; I came to bring, not peace, but a sword.<a class="b" data-bid="386-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/385">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-10-35-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23568">35 </a>For I came to cause division, with a man against his father, and a daughter against her mother, and a daughter-in-law against her mother-in-law.<a class="b" data-bid="387-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/386">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v40-10-36-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23569">36 </a>Indeed, a man’s enemies will be those of his own household. </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="48" id="p48"> <strong>6.</strong> Why could opposers not overthrow the first-century Christians?</p>
+
+<p data-pid="13" data-rel-pid="[48]" id="p13"><span class="parNum" data-pnum="6"><strong><sup>6</sup></strong></span> True to Jesus’ words, Christians in the first century experienced severe opposition. Shortly after Jesus returned to heaven, Jewish religious leaders tried to stop the work of his disciples. The apostles were arrested and brought before the Sanhedrin, the Jewish high court. Those religious leaders wanted to “do away with” the apostles; however, a Pharisee named Gamaliel cautioned them: “Do not meddle with these men, but let them alone. For if this scheme or this work is from men, it will be overthrown; but if it is from God, you will not be able to overthrow them. Otherwise, you may even be found fighters against God himself.” (<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/10/0">Acts 5:33, 34,</a><a class="b" data-bid="11-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/10/1"> 38, 39</a>) Gamaliel may not have realized how true his words were. After the apostles were released, the religious leaders continued to fight against them. But those faithful disciples could not be overthrown; instead, Christianity flourished! (<a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/11/0">Acts 6:7</a>) The reason? God was helping his people endure and grow despite the opposition.​—<a class="b" data-bid="13-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/12/0">Acts 1:8</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 5:33, 34,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-5-33-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27184">33 </a>When they heard this, they were infuriated and wanted to do away with them.<a class="b" data-bid="169-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/168">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-5-34-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27185">34 </a>But a Pharisee named Ga·maʹli·el<a class="b" data-bid="170-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/169">+</a> rose in the Sanʹhe·drin; he was a Law teacher esteemed by all the people, and he gave the command to put the men outside for a little while. </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[38, 39]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-5-38-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27189">38 </a>So under the present circumstances, I say to you, do not meddle with these men, but let them alone. For if this scheme or this work is from men, it will be overthrown; </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-5-39-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27190">39 </a>but if it is from God, you will not be able to overthrow them.<a class="b" data-bid="171-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/170">+</a> Otherwise, you may even be found fighters against God himself.”<a class="b" data-bid="172-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/171">+</a> </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 6:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-6-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27200">7 </a>Consequently, the word of God continued to spread,<a class="b" data-bid="186-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/185">+</a> and the number of the disciples kept multiplying very much<a class="b" data-bid="187-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/186">+</a> in Jerusalem; and a large crowd of priests began to be obedient to the faith.<a class="b" data-bid="188-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/187">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 1:8]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-1-8-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27023">8 </a>But you will receive power when the holy spirit comes upon you,<a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/10">+</a> and you will be witnesses<a class="b" data-bid="12-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/11">+</a> of me in Jerusalem,<a class="b" data-bid="13-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/12">+</a> in all Ju·deʹa and Sa·marʹi·a,<a class="b" data-bid="14-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/13">+</a> and to the most distant part of the earth.”<a class="b" data-bid="15-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/14">+</a> </span></td></tr></tbody></table></div>
+<p class="qu" data-pid="50" id="p50"> <strong>7.</strong> How are Jesus’ disciples today following the example of the first-century Christians? (See also the box “<a class="it" href="https://wol.jw.org/en/wol/d/r1/lp-e/2026602#h=73-76:0">Growth Despite Persecution</a>.”)</p>
+
+<p data-pid="14" data-rel-pid="[50]" id="p14"><span class="parNum" data-pnum="7"><strong><sup>7</sup></strong></span> Today thousands are flocking to the truth even though they are being rejected, disowned, or persecuted by family members, workmates, and others. Why do these new disciples choose to “pick up [their] torture stake”? (<a class="b" data-bid="14-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/13/0">Matt. 16:24</a>) They do so because they love Jehovah and trust in his promise to care for them. In return, Jehovah gives them “the power beyond what is normal” to endure. (<a class="b" data-bid="15-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/14/0">2 Cor. 4:7-9</a>) If they face opposition from family members, they share the sentiments of the psalmist who said: “Even if my own father and mother <span aria-hidden="true" class="pageNum" data-before-text="15" data-no="15" id="page15"></span>abandon me, Jehovah himself will take me in.” (<a class="b" data-bid="16-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/15/0">Ps. 27:10</a>) The fact that so many become disciples of Jesus despite the hardship involved is nothing short of miraculous.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 16:24]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-16-24-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/23812">24 </a>Then Jesus said to his disciples: “If anyone wants to come after me, let him disown himself and pick up his torture stake and keep following me.<a class="b" data-bid="599-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/598">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Cor. 4:7-9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/28958">7 </a>However, we have this treasure<a class="b" data-bid="85-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/84">+</a> in earthen vessels,<a class="b" data-bid="86-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/85">+</a> so that the power beyond what is normal may be God’s and not from us.<a class="b" data-bid="87-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/86">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-4-8-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/28959">8 </a>We are hard-pressed in every way,<a class="b" data-bid="88-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/87">+</a> but not cramped beyond movement; we are perplexed, but not absolutely with no way out;<a class="fn pr" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070151/1" id="footnotesource2">*</a><em> (Footnote: Or possibly, “but not left in despair.”)</em><a class="b" data-bid="89-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/88">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-4-9-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/28960">9 </a>we are persecuted, but not abandoned;<a class="b" data-bid="90-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/89">+</a> we are knocked down, but not destroyed.<a class="b" data-bid="91-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/90">+</a> </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 27:10]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-27-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14319">10 </a>Even if my own father and mother abandon me,<a class="b" data-bid="485-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/484">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-27-10-2">Jehovah himself will take me in.<a class="b" data-bid="486-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/485">+</a></span></div></td></tr></tbody></table></div>
+<table class="box-supplement-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; background-color: #f1f1f1; border-top: 10px solid #4a6da7; border-left: 0px solid #dee2e6; border-right: 0px solid #dee2e6; border-bottom: 0px solid #dee2e6; border-radius: 0px;"><thead><tr><th style="background-color: #f1f1f1; padding: 15px 33px 8px; font-size: 1.75em; text-align: left; border-bottom: 0px solid #dee2e6; font-weight: bold; border-top-left-radius: 0px; border-top-right-radius: 0px;"><h2 style="color: #375255 !important; margin: 0 !important; padding: 0 !important; font-size: 1em !important"><strong style="color: #375255 !important; margin: 0 !important; padding: 0 !important; font-size: 1em !important">Growth Despite Persecution</strong></h2></th></tr></thead><tbody><tr><td style="padding: 15px 33px 30px; font-size: 1.2em; line-height: 1.5; color: #212529; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px;"><p data-pid="74" id="p74">Jehovah’s Witnesses experienced miraculous growth during World War II despite being persecuted. One Nazi officer commented: “The more you persecute the Witnesses the more they grow.”</p>
+<p data-pid="75" id="p75">Consider what happened in the Netherlands during that period. The <em>1986 Yearbook</em> reported: “Despite arrests, imprisonments, deportations to concentration camps, and death at the hand of the enemy, the number of Kingdom publishers increased by 115 percent in two years, reaching a new high of 1,379 in 1943. . . . Jehovah was blessing his servants with growth even under the most trying circumstances.”</p>
+</td></tr></tbody></table>
+<p class="qu" data-pid="52" id="p52"> <strong>8.</strong> What share do we have in the miracle of growth?</p>
+
+<p data-pid="15" data-rel-pid="[52]" id="p15"><span class="parNum" data-pnum="8"><strong><sup>8</sup></strong></span> Each time we engage in any form of the ministry, we are working alongside Jehovah and Jesus in the miracle of growth. We have their support. Jesus gives us the assurance: “I am with you all the days until the conclusion of the system of things.” (<a class="b" data-bid="17-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/16/0">Matt. 28:20</a>) Furthermore, we are assisted by the angels as we preach.​—<a class="b" data-bid="18-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/17/0">Rev. 14:6, 7</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 28:20]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-28-20-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24331">20 </a>teaching them to observe all the things I have commanded you.<a class="b" data-bid="1070-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1069">+</a> And look! I am with you all the days until the conclusion of the system of things.”<a class="b" data-bid="1071-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/1070">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Rev. 14:6, 7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v66-14-6-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070170/31024">6 </a>And I saw another angel flying in midheaven,<a class="fn" data-fnid="68" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070170/67" id="footnotesource68">*</a><em> (Footnote: Or “in midair; overhead.”)</em> and he had everlasting good news to declare to those who dwell on the earth, to every nation and tribe and tongue<a class="fn" data-fnid="69" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070170/68" id="footnotesource69">*</a><em> (Footnote: Or “language.”)</em> and people.<a class="b" data-bid="379-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/378">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v66-14-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070170/31025">7 </a>He was saying in a loud voice: “Fear God and give him glory, because the hour of judgment by him has arrived,<a class="b" data-bid="380-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/379">+</a> so worship the One who made the heaven and the earth and the sea<a class="b" data-bid="381-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/380">+</a> and the springs<a class="fn" data-fnid="70" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070170/69" id="footnotesource70">*</a><em> (Footnote: Or “fountains.”)</em> of water.”</span></div></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="16" id="p16"><strong>MIRACULOUS UNITY</strong></h2>
+<p class="qu" data-pid="54" id="p54"><strong>9-10.</strong> How is <a class="b" data-bid="38-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/37/0">Micah 2:12</a> being fulfilled today?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Micah 2:12]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070137/22723">12 </a>I will certainly gather all of you, O Jacob;</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-2">I will surely collect the remaining ones of Israel together.<a class="b" data-bid="38-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/37">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-3">In unity I will place them, like sheep in the pen,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-4">Like a flock in its pasture;<a class="b" data-bid="39-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/38">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-5">It will be noisy with people.’<a class="b" data-bid="40-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/39">+</a></span></div></td></tr></tbody></table></div>
+
+<p data-pid="17" data-rel-pid="[54]" id="p17"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> The prophet Micah foretold another miracle we see in our time​—the remarkable unity of God’s people. Under inspiration, Micah described men and women whom Jehovah would gather and who would dwell together in unity. <strong>(Read</strong> <a class="b" data-bid="19-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/18/0"><strong>Micah 2:12</strong></a><strong>.)</strong> In fulfillment of that prophecy, God’s people today live in harmony despite any differences they may have in personality or background. They agree with the psalmist David, who wrote: “Look! How good and how pleasant it is for brothers to dwell together in unity!”​—<a class="b" data-bid="20-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/19/0">Ps. 133:1</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Micah 2:12]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070137/22723">12 </a>I will certainly gather all of you, O Jacob;</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-2">I will surely collect the remaining ones of Israel together.<a class="b" data-bid="38-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/37">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-3">In unity I will place them, like sheep in the pen,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-4">Like a flock in its pasture;<a class="b" data-bid="39-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/38">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v33-2-12-5">It will be noisy with people.’<a class="b" data-bid="40-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070137/39">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Ps. 133:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-1"><a class="cl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/16277"><strong>133</strong> </a>Look! How good and how pleasant it is</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-133-1-2">For brothers to dwell together in unity!<a class="b" data-bid="2805-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/2804">+</a></span></div></td></tr></tbody></table></div>
+<p data-pid="18" data-rel-pid="[54]" id="p18"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> Today our unity is evident in many ways. For example, wherever we live, we share the same spiritual program at meetings, assemblies, and conventions. Witnesses from different backgrounds and nationalities work side by side on building projects and in Bethel facilities across the globe. Our bond is close. We are not divided by culture, economic status, or political beliefs. Think about it: Our loving family is there for us wherever we go​—ready to offer spiritual and practical help. Never before in history have so many people from so many lands and cultures been united in thought and in conduct.</p>
+<p class="qu" data-pid="56" id="p56"><strong>11.</strong> Why can our unity be called a miracle?</p>
+
+<p data-pid="19" data-rel-pid="[56]" id="p19"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> <strong><em>Our unity is miraculous because it is in striking contrast to the world’s widespread disunity.</em></strong> Across the globe, people are deeply divided. The news is filled with reports about fights, riots, protests, rebellions, and wars​—painting a grim picture of division and strife. As foretold in the Bible, people are “disloyal, . . . not open to any agreement, slanderers, without self-control, fierce, without love of goodness, betrayers, headstrong, puffed up with pride.” (<a class="b" data-bid="21-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/20/0">2 Tim. 3:2-4</a>) Despite the fact that “the whole world is lying in the power of the wicked one” and his demons, we continue to thrive as a united people. (<a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/21/0">1 John 5:19;</a><a class="b" data-bid="22-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/21/1"> Rev. 12:9</a>) Truly, that is miraculous!</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Tim. 3:2-4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29947">2 </a>For men will be lovers of themselves, lovers of money, boastful, haughty, blasphemers, disobedient to parents, unthankful, disloyal, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-3-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29948">3 </a>having no natural affection, not open to any agreement, slanderers, without self-control, fierce, without love of goodness, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-4-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29949">4 </a>betrayers, headstrong, puffed up with pride, lovers of pleasures rather than lovers of God, </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 John 5:19;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v62-5-19-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070166/30735">19 </a>We know that we originate with God, but the whole world is lying in the power of the wicked one.<a class="b" data-bid="160-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070166/159">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Rev. 12:9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v66-12-9-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070170/30992">9 </a>So down the great dragon<a class="b" data-bid="319-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/318">+</a> was hurled, the original serpent,<a class="b" data-bid="320-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/319">+</a> the one called Devil<a class="b" data-bid="321-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/320">+</a> and Satan,<a class="b" data-bid="322-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/321">+</a> who is misleading the entire inhabited earth;<a class="b" data-bid="323-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/322">+</a> he was hurled down to the earth,<a class="b" data-bid="324-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070170/323">+</a> and his angels were hurled down with him. </span></td></tr></tbody></table></div>
+<p class="qu" data-pid="58" id="p58"><strong>12.</strong> How can we contribute to the bond of unity among God’s people?</p>
+
+<p data-pid="20" data-rel-pid="[58]" id="p20"><span class="parNum" data-pnum="12"><strong><sup>12</sup></strong></span> We can contribute to the bond of unity in Jehovah’s organization. How? By carefully listening to and applying what Jehovah teaches us. The teachings of his Word help us to show patience, to extend forgiveness, to avoid arguments, and to be kind to others. (<a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/22/0">Eph. 4:2,</a><a class="b" data-bid="23-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/22/1"> 31, 32</a>) Each time we overlook a flaw in a fellow believer, each time we control the urge to gossip, and each time we extend forgiveness​—we are working along with Jehovah as he accomplishes a modern-day miracle within his organization.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eph. 4:2,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v49-4-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29366">2 </a>with all humility<a class="b" data-bid="88-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/87">+</a> and mildness,<a class="b" data-bid="89-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/88">+</a> with patience,<a class="b" data-bid="90-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/89">+</a> putting up with one another in love,<a class="b" data-bid="91-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/90">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[31, 32]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v49-4-31-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29395">31 </a>Put away from yourselves every kind of malicious bitterness,<a class="b" data-bid="133-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/132">+</a> anger, wrath, screaming, and abusive speech,<a class="b" data-bid="134-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/133">+</a> as well as everything injurious.<a class="b" data-bid="135-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/134">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v49-4-32-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070153/29396">32 </a>But become kind to one another, tenderly compassionate,<a class="b" data-bid="136-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/135">+</a> freely forgiving one another just as God also by Christ freely forgave you.<a class="b" data-bid="137-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070153/136">+</a></span></div></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="21" id="p21"><span aria-hidden="true" class="pageNum" data-before-text="16" data-no="16" id="page16"></span><strong>MIRACULOUS LOVE</strong></h2>
+<p class="qu" data-pid="60" id="p60"><strong>13.</strong> In what ways did first-century Christians show love for one another? (<a class="b" data-bid="39-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/38/0">John 13:35</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[John 13:35]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v43-13-35-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070147/26757">35 </a>By this all will know that you are my disciples—if you have love among yourselves.”<a class="b" data-bid="543-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/542">+</a></span></td></tr></tbody></table></div>
+
+<p data-pid="22" data-rel-pid="[60]" id="p22"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> Jesus said that his followers would be identified by their love for one another. <strong>(Read</strong> <a class="b" data-bid="24-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/23/0"><strong>John 13:35</strong></a><strong>.)</strong> Such love was central in the lives of first-century Christians. For example, they shared their belongings with those in need. (<a class="b" data-bid="25-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/24/0">Acts 2:44, 45</a>) They supported those who were persecuted. (<a class="b" data-bid="26-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/25/0">Acts 12:5</a>) They cared for orphans and widows. (<a class="b" data-bid="27-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/26/0">Jas. 1:27</a>) And despite their own poverty, they sent relief aid to other Christians. (<a class="b" data-bid="28-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/27/0">2 Cor. 8:1-4</a>) Second-century writer Tertullian quoted what others said about the early Christians: “See . . . how they love one another [and] how they are ready even to die for one another.”</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[John 13:35]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v43-13-35-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070147/26757">35 </a>By this all will know that you are my disciples—if you have love among yourselves.”<a class="b" data-bid="543-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/542">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 2:44, 45]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-2-44-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27085">44 </a>All those who became believers were together and had everything in common, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v44-2-45-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27086">45 </a>and they were selling their possessions<a class="b" data-bid="76-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/75">+</a> and properties and distributing the proceeds to all, according to what each one needed.<a class="b" data-bid="77-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/76">+</a> </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Acts 12:5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v44-12-5-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070148/27434">5 </a>So Peter was being kept in the prison, but the congregation was intensely praying to God for him.<a class="b" data-bid="398-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070148/397">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Jas. 1:27]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v59-1-27-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070163/30385">27 </a>The form of worship that is clean and undefiled from the standpoint of our God and Father is this: to look after orphans<a class="b" data-bid="36-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/35">+</a> and widows<a class="b" data-bid="37-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/36">+</a> in their tribulation,<a class="b" data-bid="38-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/37">+</a> and to keep oneself without spot from the world.<a class="b" data-bid="39-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070163/38">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Cor. 8:1-4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-8-1-1"><a class="cl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/29025"><strong>8</strong> </a>Now we want you to know, brothers, about the undeserved kindness of God that has been granted to the congregations of Mac·e·doʹni·a.<a class="b" data-bid="176-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/175">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-8-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/29026">2 </a>During a great test under affliction, their abundance of joy and their deep poverty made the riches of their generosity abound. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-8-3-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/29027">3 </a>For it was according to their means,<a class="b" data-bid="177-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/176">+</a> yes, I testify, it was even beyond their means,<a class="b" data-bid="178-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/177">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v47-8-4-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070151/29028">4 </a>while they on their own initiative kept earnestly begging us for the privilege of kindly giving, to have a share in the relief ministry for the holy ones.<a class="b" data-bid="179-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070151/178">+</a> </span></div></td></tr></tbody></table></div>
+<p class="qu" data-pid="62" id="p62"><strong>14.</strong> In what ways do God’s people show love today? (See also pictures.)</p>
+
+<p data-pid="23" data-rel-pid="[62]" id="p23"><span class="parNum" data-pnum="14"><strong><sup>14</sup></strong></span> Like first-century Christians, God’s people today have strong love for one another. We extend our love even to those outside the congregation through our preaching work. To support that work, we contribute financially. No one begs or coerces us to do so; nor are we required to tithe. Love also moves us to help our brothers and sisters in times of need.<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026602/0" id="footnotesource1">a</a> In addition to providing material support, we support one another spiritually and emotionally. This is in harmony with the apostle Paul’s admonition: “Speak consolingly to those who are depressed, support the weak, be patient toward all.” (<a class="b" data-bid="29-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/28/0">1 Thess. 5:14</a>) Jehovah has brought us into a worldwide family of brothers and sisters who show genuine love for one another and for neighbor.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Footnote a]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/en/wol/fn/r1/lp-e/2026602/0#footnotesource1">a</a> For example, see on jw.org the article “<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/2/0">Disaster Relief in 2023​—‘We See Firsthand Jehovah’s Love.’</a>”</p></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Thess. 5:14]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v52-5-14-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070156/29727">14 </a>On the other hand, we urge you, brothers, to warn the disorderly,<a class="b" data-bid="89-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/88">+</a> speak consolingly to those who are depressed,<a class="b" data-bid="90-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/89">+</a> support the weak, be patient toward all.<a class="b" data-bid="91-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070156/90">+</a> </span></td></tr></tbody></table></div>
+<div class="du-margin-top--8" id="f2">
+<figure>
+<img alt="Collage: Brothers and sisters showing love. 1. In the door-to-door ministry, a couple offer a “Watchtower” magazine to a householder. 2. A father helps his son put money into a contribution box at the Kingdom Hall. 3. A brother gives a case of bottled water to a sister in need." data-img-small-src="/en/wol/mp/r1/lp-e/w26/2026/599" src="https://wol.jw.org/en/wol/mp/r1/lp-e/w26/2026/600" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="83" id="p83">God’s people show genuine love for neighbor and for one another (See paragraph 14)</p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">Collage: Brothers and sisters showing love. 1. In the door-to-door ministry, a couple offer a “Watchtower” magazine to a householder. 2. A father helps his son put money into a contribution box at the Kingdom Hall. 3. A brother gives a case of bottled water to a sister in need.</td></tr></tbody></table></div></figure>
+</div>
+<hr class="du-width--oneQuarter du-borderColor--cyan-600 du-borderWidth--2 du-margin-top--0 du-margin-bottom--8"/>
+<p class="qu" data-pid="64" id="p64"><strong>15.</strong> Why can our love for one another be called a miracle?</p>
+
+<p data-pid="24" data-rel-pid="[64]" id="p24"><span class="parNum" data-pnum="15"><strong><sup>15</sup></strong></span> <strong><em>The love shown by God’s people is a miracle because it thrives in a selfish world.</em></strong> The apostle Paul wrote that in our day, people would be “lovers of themselves, lovers of money, [and] lovers of pleasures.” They would not love God, and they would have “no natural affection,” not even for their own family. (<a class="b" data-bid="30-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/29/0">2 Tim. 3:2-4</a>) Jesus foretold that people would betray one another and hate one another. He added that “the <span aria-hidden="true" class="pageNum" data-before-text="17" data-no="17" id="page17"></span>love of the greater number [would] grow cold.” (<a class="b" data-bid="31-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/30/0">Matt. 24:10,</a><a class="b" data-bid="31-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/30/1"> 12</a>) Have you not found this to be true as you observe the state of this world? The love that thrives among Jehovah’s people is a result of his power. Truly, a modern-day miracle!</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Tim. 3:2-4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-2-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29947">2 </a>For men will be lovers of themselves, lovers of money, boastful, haughty, blasphemers, disobedient to parents, unthankful, disloyal, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-3-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29948">3 </a>having no natural affection, not open to any agreement, slanderers, without self-control, fierce, without love of goodness, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v55-3-4-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070159/29949">4 </a>betrayers, headstrong, puffed up with pride, lovers of pleasures rather than lovers of God, </span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Matt. 24:10,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-24-10-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24083">10 </a>Then, too, many will be stumbled and will betray one another and will hate one another. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[12]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v40-24-12-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070144/24085">12 </a>and because of the increasing of lawlessness, the love of the greater number will grow cold.<a class="b" data-bid="842-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070144/841">+</a> </span></td></tr></tbody></table></div>
+<p class="qu" data-pid="66" id="p66"><strong>16.</strong> In what ways can we show love to one another?</p>
+
+<p data-pid="25" data-rel-pid="[66]" id="p25"><span class="parNum" data-pnum="16"><strong><sup>16</sup></strong></span> We show love when we sincerely express appreciation to others for their good example and when we work to maintain peace with them. (<a class="b" data-bid="32-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/31/0">Mark 9:50</a>) By consistently demonstrating love in both words and actions, we reflect the quality that identifies God’s people. By showing love, we are indeed working along with Jehovah as he accomplishes a modern-day miracle within his organization.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Mark 9:50]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v41-9-50-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070145/24704">50 </a>Salt is fine, but if the salt ever loses its saltiness, with what will you season it?<a class="b" data-bid="316-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070145/315">+</a> Have salt in yourselves,<a class="b" data-bid="317-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070145/316">+</a> and keep peace with one another.”<a class="b" data-bid="318-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070145/317">+</a></span></td></tr></tbody></table></div>
+<h2 class="du-color--coolGray-700 du-textAlign--center" data-pid="26" id="p26"><strong>TREASURE YOUR SHARE</strong></h2>
+<p class="qu" data-pid="68" id="p68"><strong>17.</strong> What proves to you that Jehovah is performing miracles today?</p>
+
+<p data-pid="27" data-rel-pid="[68]" id="p27"><span class="parNum" data-pnum="17"><strong><sup>17</sup></strong></span> The growth, unity, and love that we experience in our organization prove that Jehovah is performing miracles in our time. In the face of widespread opposition, our numbers have increased. In a world that is splintered on many levels, we are united. And though we live in a loveless world, our love for God and for one another identifies us as true disciples of Christ. (<a class="b" data-bid="33-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/32/0">John 13:34</a>) We are not passive bystanders; “we are God’s fellow workers.”​—<a class="b" data-bid="34-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/33/0">1 Cor. 3:9</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[John 13:34]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v43-13-34-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070147/26756">34 </a>I am giving you a new commandment, that you love one another; just as I have loved you,<a class="b" data-bid="541-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/540">+</a> you also love one another.<a class="b" data-bid="542-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070147/541">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[1 Cor. 3:9]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v46-3-9-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070150/28511">9 </a>For we are God’s fellow workers.<a class="b" data-bid="71-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/70">+</a> You are God’s field under cultivation, God’s building.<a class="b" data-bid="72-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070150/71">+</a></span></td></tr></tbody></table></div>
+<p class="qu" data-pid="70" id="p70"><strong>18.</strong> In view of the miraculous work that Jehovah is doing, what determination should we have?</p>
+
+<p data-pid="28" data-rel-pid="[70]" id="p28"><span class="parNum" data-pnum="18"><strong><sup>18</sup></strong></span> Who would have thought that there would be a time when people from all lands of the earth would enjoy growth, unity, and love in such a troubled world? Yet, that is exactly what we see today! These miraculous achievements strengthen our confidence in the fulfillment of all that Jehovah has promised for the future. (<a class="b" data-bid="35-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2026602/34/0">2 Pet. 3:13</a>) Always treasure your privilege to have a share in God’s modern-day miracles.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2 Pet. 3:13]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v61-3-13-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070165/30627">13 </a>But there are new heavens and a new earth that we are awaiting according to his promise,<a class="b" data-bid="81-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070165/80">+</a> and in these righteousness is to dwell.<a class="b" data-bid="82-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070165/81">+</a></span></td></tr></tbody></table></div>
+</div>
+<div class="blockTeach dc-ttClassStyle--unset"><aside><div class="boxTtl dc-ttClassStyle--unset du-borderStyle-top--solid du-borderColor--cyan-600 du-borderWidth--2 du-margin-top--6 du-margin-children-vertical--6" data-pid="29" id="p29"><h2><strong>HOW CAN WE CONTRIBUTE TO THE MIRACLE OF . . .</strong></h2></div>
+<div class="boxContent dc-ttClassStyle--unset"><ul><li><p data-pid="30" id="p30">  growth?</p>
+
+</li>
+<li><p data-pid="32" id="p32">  unity?</p>
+
+</li>
+<li><p data-pid="34" id="p34">  love?</p>
+
+</li>
+</ul>
+</div>
+</aside></div>
+<div class="du-color--textSubdued" id="tt37">
+<p class="pubRefs" data-pid="36" id="p36"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/1/0"><strong>SONG 154</strong></a> Unfailing Love</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[SONG 154]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><strong>SONG 154</strong></p>
+<h1 data-pid="2" id="p2"><strong>Unfailing Love</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102022954/0/0">1 Corinthians 13:8</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">Look around us now;</p>
+<p class="sz" data-pid="5" id="p5">See the love on each face—</p>
+<p class="sp" data-pid="6" id="p6">Out there in the world, hard to find.</p>
+<p class="sp" data-pid="7" id="p7">All these faithful friends</p>
+<p class="sz" data-pid="8" id="p8">With the love they all show,</p>
+<p class="sp" data-pid="9" id="p9">Glad to leave that old world behind.</p>
+<div class="chorus"><p class="se" data-pid="10" id="p10">(PRE-CHORUS)</p>
+<p class="sp" data-pid="11" id="p11">Love never fails; that’s promised.</p>
+<p class="sz" data-pid="12" id="p12" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">It always will endure.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="13" id="p13">(CHORUS)</p>
+<p class="sp" data-pid="14" id="p14">Love—unfailing love—</p>
+<p class="sz" data-pid="15" id="p15" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="16" id="p16">That’s what he is.</p>
+<p class="sp" data-pid="17" id="p17">Love—unfailing love—</p>
+<p class="sz" data-pid="18" id="p18" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="19" id="p19">And the love here today,</p>
+<p class="sz" data-pid="20" id="p20" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay—</p>
+<p class="sp" data-pid="21" id="p21">Unfailing love.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="22" id="p22">Though sometimes it seems</p>
+<p class="sz" data-pid="23" id="p23">Like the cares of this life</p>
+<p class="sp" data-pid="24" id="p24">Weigh us down and feel hard to bear,</p>
+<p class="sp" data-pid="25" id="p25">Giving brings us joy</p>
+<p class="sz" data-pid="26" id="p26">When we share faith and hope,</p>
+<p class="sp" data-pid="27" id="p27">Comforted by God’s loving care.</p>
+<div class="chorus"><p class="se" data-pid="28" id="p28">(PRE-CHORUS)</p>
+<p class="sp" data-pid="29" id="p29">Love will remain; that’s promised.</p>
+<p class="sz" data-pid="30" id="p30" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">It always will endure.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="31" id="p31">(CHORUS)</p>
+<p class="sp" data-pid="32" id="p32">Love—unfailing love—</p>
+<p class="sz" data-pid="33" id="p33" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="34" id="p34">That’s what he is.</p>
+<p class="sp" data-pid="35" id="p35">Love—unfailing love—</p>
+<p class="sz" data-pid="36" id="p36" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="37" id="p37">And the love here today,</p>
+<p class="sz" data-pid="38" id="p38" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="39" id="p39">(CHORUS)</p>
+<p class="sp" data-pid="40" id="p40">Love—unfailing love—</p>
+<p class="sz" data-pid="41" id="p41" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="42" id="p42">That’s what he is.</p>
+<p class="sp" data-pid="43" id="p43">Love—unfailing love—</p>
+<p class="sz" data-pid="44" id="p44" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="45" id="p45">And the love here today,</p>
+<p class="sz" data-pid="46" id="p46" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay—</p>
+<p class="sp" data-pid="47" id="p47">Unfailing love,</p>
+<p class="sp" data-pid="48" id="p48">Unfailing love,</p>
+<p class="sp" data-pid="49" id="p49">Unfailing love.</p>
+</div>
+</li>
+</ol>
+</div>
+<p class="sb" data-pid="50" id="p50"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<div class="groupFootnote"><div class="fn-ref" data-fnid="1" id="footnote1"><p data-pid="38" id="p38"><a class="fn-symbol" href="https://wol.jw.org/en/wol/d/r1/lp-e/2026602#footnotesource1">a</a> For example, see on jw.org the article “<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/2/0">Disaster Relief in 2023​—‘We See Firsthand Jehovah’s Love.’</a>”</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Disaster Relief in 2023​—‘We See Firsthand Jehovah’s Love.’]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="se" data-pid="36" id="p36" style="margin-top: 0; margin-bottom: 8px">Left: Relief workers in Chile helped restore a couple’s home after devastating wildfires. Right: Two sisters in Nigeria received relief supplies after their region was beset by life-threatening flooding</div><div class="featureTtl" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><strong>HOW YOUR DONATIONS ARE USED</strong></div><h1 data-pid="2" id="p2"><span aria-hidden="true" class="pageNum" data-before-text="29" data-no="29" id="page29"></span><strong>Disaster Relief in 2023—⁠“We See Firsthand Jehovah’s Love”</strong></h1><div class="sa" data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">JANUARY 26, 2024</div><div class="sb" data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="1"></span>The Bible foretold that “nation [would] rise against nation” and there would be disasters during “the conclusion of the system of things.” (<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/502500106/0/0">Matthew 24:3,</a><a class="b" data-bid="1-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/502500106/0/1"> 7</a>) We have seen these prophetic words being fulfilled during the 2023 service year.<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/502500106/0" id="footnotesource1">a</a><em> (Footnote: The 2023 service year began on September 1, 2022, and ended on August 31, 2023.)</em> But amid armed conflicts and natural disasters in nearly 100 lands, Jehovah’s Witnesses have reflected Jehovah’s love. How?</div><div class="sb" data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="2"></span>During the 2023 service year, our brothers were affected by more than 200 natural or man-made disasters. In total, legal entities used by Jehovah’s Witnesses spent over ten million dollars<a class="fn" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/502500106/1" id="footnotesource2">b</a><em> (Footnote: All dollar amounts in this article refer to U.S. dollars.)</em> from funds donated to the worldwide work to provide disaster relief. This is in addition to the personal funds that many brothers and sisters have used in their local volunteer efforts. Consider how your donated funds were used to help victims of just two of the many disasters that affected our brothers.</div><h2 data-pid="6" id="p6"><strong>“True Love Really Exists”</strong></h2><div class="sb" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="3"></span>Some regions of Nigeria typically experience seasonal flooding. However, the October 2022 floods were the worst the country had experienced in ten years. More than 676,000 hectares (1,670,432 acres) of farmland were destroyed, and over two million people were displaced. The Nigeria branch quickly appointed Disaster Relief Committees to organize relief efforts and provide spiritual assistance.</div><div class="se" data-pid="37" id="p37" style="margin-top: 0; margin-bottom: 8px">Brothers in Nigeria crossed washed-out roads and high rivers to deliver relief supplies</div><h2 data-pid="8" id="p8"><strong>Effect on Our Brothers and Sisters</strong></h2><ul><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="9" id="p9"><span class="parNum" data-pnum="4"></span>  7,505 publishers were displaced</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="10" id="p10"><span class="parNum" data-pnum="5"></span>  860 homes were damaged or destroyed</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="11" id="p11"><span class="parNum" data-pnum="6"></span>  90 Kingdom Halls and one Assembly Hall were flooded</p>
+</li></ul><h2 data-pid="12" id="p12"><strong>Use of Donated Funds</strong></h2><div class="sb" data-pid="13" id="p13" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="7"></span>Over $250,000 was spent on disaster relief, which included:</div><ul><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="14" id="p14"><span class="parNum" data-pnum="8"></span>  Food items such as rice, beans, and noodles</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="15" id="p15"><span class="parNum" data-pnum="9"></span>  Home supplies such as mattresses and mosquito nets</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="16" id="p16"><span class="parNum" data-pnum="10"></span>  Repair or reconstruction of damaged homes</p>
+</li></ul><div class="sb" data-pid="17" id="p17" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="11"></span>How did our brothers ensure that donated funds were used wisely? One way was by carefully evaluating each building to ascertain whether it could be repaired. If a building had to be completely replaced, it was built using a simple design that is customary in the local area.</div><div class="sb" data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="12"></span>Our brothers and sisters who received help are very grateful. One sister said: “The flood disorganized our lives because all of our farms were destroyed and we became homeless. We were relieved when the brothers and sisters came that very day to help us and to provide safe accommodation. Great relief came when we received food items sent from the branch office. We were speechless as we saw firsthand the fulfillment of <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/502500106/1/0">John 13:34, 35</a> in our lives. . . . True love really exists. I and my entire family, from the bottom of our hearts, say a big thank you to [the] brothers for coming to our aid just in time.”</div><div class="sb" data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="13"></span>Others in the community noticed our relief work. A community chief in Sabagreia, Bayelsa State, commented: “There are many organizations or churches in the world, but it is only Jehovah’s Witnesses that have done something like this. . . . [Your] organization is one of the best in the world.”</div><h2 data-pid="20" id="p20"><strong>“We See Firsthand Jehovah’s Love”</strong></h2><div class="sb" data-pid="21" id="p21" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="14"></span>During February 2023, over 400 fires caused major destruction in Chile. More than 430,000 hectares (1,062,553 acres) of land, along with critical parts of Chile’s infrastructure, were destroyed. Approximately 8,000 people were evacuated. Soon after the disaster struck, the branch office started to organize relief efforts.</div><div class="se" data-pid="38" id="p38" style="margin-top: 0; margin-bottom: 8px">In Chile, relief workers replaced a family’s home that could not be repaired</div><h2 data-pid="22" id="p22"><strong>Effect on Our Brothers and Sisters</strong></h2><ul><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="23" id="p23"><span class="parNum" data-pnum="15"></span>  222 publishers had to be evacuated</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="24" id="p24"><span class="parNum" data-pnum="16"></span>  20 homes were destroyed</p>
+</li></ul><h2 data-pid="25" id="p25"><strong>Use of Donated Funds</strong></h2><div class="sb" data-pid="26" id="p26" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="17"></span>Over $200,000 was spent on disaster relief, which included:</div><ul><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="27" id="p27"><span class="parNum" data-pnum="18"></span>  Food and water</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="28" id="p28"><span class="parNum" data-pnum="19"></span>  Fuel, cleaning supplies, and medicines</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p class="su" data-pid="29" id="p29"><span class="parNum" data-pnum="20"></span>  Reconstruction of damaged homes</p>
+</li></ul><div class="sb" data-pid="30" id="p30" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="21"></span>One family was shocked to find that everything they had was destroyed, including their home and business. This left the family without employment. During the first few days, it was traumatic for the family to see the empty lot where their house had previously stood. But as the reconstruction progressed, they were slowly able to overcome their fear. Seeing the outpouring of love and affection from the volunteers helped them to cope. The family was so moved by this experience that they joined the volunteers and helped rebuild another brother’s home.</div><div class="sb" data-pid="31" id="p31" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="22"></span>Many of our brothers and sisters were touched by the relief work. One brother said: “Jehovah’s arrangement of Disaster Relief Committees is truly marvelous. The day after the tragedy, they were already on-site providing basic items. It is moving to read about disaster relief in other parts of the world. But when it happens to you, it is very different. You appreciate the organization more; how the brothers imitate Jehovah’s qualities; and how concerned they are that we have what we need materially, spiritually, and emotionally. We see firsthand Jehovah’s love in action.”</div><div class="sb" data-pid="32" id="p32" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="23"></span>As this system concludes, we will continue to see an increase in disasters. (<a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/502500106/2/0">Luke 21:10, 11</a>) Nevertheless, by means of the Christian congregation, we also see that our loving King, Christ Jesus, is with us “all the days until the conclusion of the system of things.” (<a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/502500106/3/0">Matthew 28:20</a>) Your generous donations to the worldwide work, via <a href="https://donate.jw.org/">donate.jw.org</a> and other means, along with your contributions of time and energy, show your support of the Kingdom and its loving King. Thank you for your continued generosity.</div><div data-pid="34" id="p34" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/2/0#footnotesource1">a</a> The 2023 service year began on September 1, 2022, and ended on August 31, 2023.</div><div data-pid="35" id="p35" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/2026602/2/0#footnotesource2">b</a> All dollar amounts in this article refer to U.S. dollars.</div></td></tr></tbody></table></div></div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="w26 October p. {StartingPageNumber}-{EndingPageNumber}"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="w26 October p. {PageNumber}"/>
+<input id="documentDescription" type="hidden" value="w26 October"/>
+<input id="englishSym" type="hidden" value="w"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="w"/>
+<input id="chapNo" type="hidden" value="-1"/>
+<input id="issue" type="hidden" value="202610"/>
+<input id="docId" type="hidden" value="2026602"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=E&amp;docid=2026602&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="Treasure Your Share in Modern-Day Miracles"/>
+<input id="parentTitle" type="hidden" value="The Watchtower Announcing Jehovah’s Kingdom (Study)—2026"/>
+<input id="contentThumbnail" type="hidden" value="/en/wol/d/r1/lp-e/2026602/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>

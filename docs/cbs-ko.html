@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>여호와의 말씀을 용기 있게 전한 소년</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📖</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+894de4a6eba76bf97927253f95f582449947a96e.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+d00a791fdbb951906e95f1428ae322e41ea9da95.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub- docId-1102025921 pub-wcg pub- pub-wcg docClass-13 jwac showRuby ml-KO ms-KOREAN dir-ltr includeSecondaryNav" data-lang="KO" dir="ltr" id="article" lang="ko" role="article">
+<div class="scalableui">
+<header>
+<div class="dc-bleedToArticleEdge suppressZoom" id="f1">
+<figure>
+<img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/512" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/513" style="max-width: min(100%, 700px); height: auto;"/>
+</figure>
+</div>
+<p class="contextTtl dc-bleedToArticleEdge dc-paddingToContentEdge du-letterSpacing--1 du-color--orange-700 du-borderColor--orange-700 du-borderStyle-bottom--solid du-borderWidth--1 du-padding-vertical--2" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="98" data-no="98" id="page98"></span><strong>21</strong> 사무엘</p>
+<h1 class="du-color--coolGray-600 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="2" id="p2"><strong>여호와의 말씀을 용기 있게 전한 소년</strong></h1>
+</header> <div class="clearfix alternatePresentation clickable noTooltips">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/510" data-alt-type="svg" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/508" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">인쇄판</div>
+</div>
+<div class="clearfix alternatePresentation clickable noTooltips hidden">
+<div class="thumbnail">
+<img class="lightbox" data-alt-src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/511" data-alt-type="svg" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/509" style="max-width: min(100%, 700px); height: auto;"/>
+</div>
+<div class="title">인쇄판</div>
+</div>
+<div class="bodyTxt">
+<div id="tt4">
+<p data-pid="3" id="p3">사무엘은 입다의 딸 그리고 삼손과 비슷한 면이 많았습니다. 세 사람 모두 부모의 행동으로 인해 삶이 큰 영향을 받았습니다. 사무엘은 입다의 딸처럼 평생 여호와께 신성한 봉사를 드렸고, 삼손처럼 생애 전체에 걸쳐 나실인으로 살았습니다. (<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/0/0">사무엘상 2:11;</a><a class="b" data-bid="1-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/0/1"> 사사 13:7</a>) 또한 사무엘도 그들과 마찬가지로 용기를 내야 했습니다.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 2:11;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-2-11-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7251">11 </a>그 후에 엘가나는 라마에 있는 집으로 돌아갔고, 아이는 제사장 엘리 앞에서 여호와의 봉사자가 되었다.<a class="fn pr" data-fnid="24" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/23" id="footnotesource24">*</a><em> (각주: 또는 “여호와를 섬기고 있었다.”)</em><a class="b" data-bid="45-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/44">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사사 13:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v7-13-7-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070111/6891">7 </a>그런데 그가 나에게 ‘당신은 수태하여 아들을 낳게 될 것입니다. 그러니 포도주나 다른 술을 마시지 말고, 부정한 것은 어떤 것도 먹지 마십시오. 그 아이는 태어날 때부터<a class="fn" data-fnid="101" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070111/100" id="footnotesource101">*</a><em> (각주: 직역하면 “태에서부터”.)</em> 죽는 날까지 하느님의 나실인이 될 것이기 때문입니다’ 하고 말했습니다.”</span></td></tr></tbody></table></div>
+<p data-pid="4" id="p4">사무엘의 어머니 한나는 사무엘이 젖을 떼자 그를 실로에 있는 장막으로 데려갔습니다. 여호와께 약속한 대로 사무엘이 그곳에서 여호와를 섬기게 하기 위해서였습니다. 그때 사무엘은 적어도 세 살은 되었을 것입니다. 하지만 한나는 1년에 한 번씩 장막에 있는 아들을 만나러 갔으며, 그때마다 새 옷을 가져다주었습니다. 사무엘은 연로한 대제사장 엘리의 돌봄을 받으며 장막에서 자랐습니다. 아마도 장막에서 일하는 여자들도 어린 사무엘을 보살펴 주었을 것입니다.</p>
+<p data-pid="5" id="p5">한편, 당시 여호와의 장막에서는 매우 나쁜 일들이 벌어지고 있었습니다. 그렇게 된 데에는 엘리에게도 책임이 있었습니다. 엘리의 아들들인 홉니와 비느하스는 악한 자들이었습니다. 그들은 여호와의 장막에서 섬기는 여자들과 성적 부도덕을 저지르고 있었습니다. 또한 그들은 다른 방법으로도 순결한 숭배를 더럽히고 있었습니다. 사람들이 제물을 바치러 오면 제사장의 종들은 탐욕스럽게도 여호와께 바쳐야 할 제물의 가장 좋은 부분을 빼앗아 갔는데, 아마도 홉니와 비느하스의 지시에 따라 그렇게 했을 것입니다. 엘리도 아들들의 나쁜 행동을 알고 있었습니다. 하지만 그는 가볍게 타이르기만 했고, 아들들은 그의 말을 듣지 않았습니다. 이러한 나쁜 환경 가운데에서도 사무엘은 하느님과 사람들의 호의를 얻으며 자랐습니다. 여호와께서는 이러한 문제들을 바로잡을 때가 되자 어린 사무엘을 자신의 대변자로 선택하셨습니다.</p>
+<p data-pid="6" id="p6">어느 날 사무엘은 잠을 자다가 한밤중에 어떤 목소리를 듣고 깨어났습니다. 여호와께서 그를 부르신 것입니다! 하지만 사무엘은 대제사장 엘리가 자신을 부르는 것이라고 생각하고는 그에게 달려가 무슨 일인지 물었습니다. 나이가 많아 눈이 어두워진 엘리는 자신이 사무엘을 부른 것이 아니었기 때문에 다시 가서 자라고 말했습니다. 그런 일이 두 번 더 있었습니다. 그러자 엘리는 여호와께서 사무엘을 부르고 계신다는 것을 알아차렸습니다. 그래서 사무엘에게 가서 누우라고 하면서 여호와께서 다시 부르시면 “여호와여, 말씀하십시오. 주의 종이 듣고 있습니다”라고 말하라고 했습니다. 사무엘은 엘리의 말대로 했습니다.</p>
+<p data-pid="7" id="p7"><span aria-hidden="true" class="pageNum" data-before-text="99" data-no="99" id="page99"></span>이제 여호와께서 네 번째로 “사무엘아, 사무엘아!” 하고 부르셨습니다. 그러자 사무엘은 “말씀하십시오. 주의 종이 듣고 있습니다” 하고 대답했습니다. 여호와께서는 자신이 실로에서 일어나고 있는 문제들을 바로잡을 것이며, 엘리가 아들들을 꾸짖지 않았기 때문에 벌을 받게 될 것이라고 말씀하셨습니다. 엘리의 악한 아들들을 포함해 그의 집안이 결국 심판을 받게 된 것입니다. 사무엘은 이 모든 소식을 엘리에게 전해야 했습니다!</p>
+<p data-pid="8" id="p8">사무엘은 다시 자리에 누웠지만 그가 또 잠이 들었는지는 성경에서 알려 주지 않습니다. 사무엘은 아침에 일어나 장막 뜰의 문을 열었습니다. “사무엘은 그 환상을 엘리에게 알리기가 두려웠는데” 그것은 이해할 만한 일이었습니다. 엘리는 사무엘을 불러 하느님께서 무슨 말씀을 하셨는지 물었습니다. 그리고 “부디 나에게 숨기지 마라” 하고 말했는데 사무엘이 겁을 내고 있는 것을 눈치챘던 것 같습니다.</p>
+<div class="stdPullQuote dc-ttClassStyle--unset du-color--orange-700 du-float-desktopOnly--inlineStart du-width-desktopOnly--oneHalf du-margin-inlineStart-mobileOnly--6 du-margin-inlineEnd-desktopOnly--4 du-margin-children-top-desktopOnly--0"><p data-pid="51" id="p51"><strong>사무엘은 어린 소년이었지만 대제사장 엘리에게 여호와의 심판의 소식을 전해야 했습니다</strong></p>
+</div>
+<p data-pid="9" id="p9">사무엘은 자신이 들은 소식을 엘리에게 알리기가 힘들었을 것입니다. 사무엘은 엘리를 자신의 할아버지처럼 여기며 존경했을지 모릅니다. 게다가 엘리는 이스라엘의 대제사장이었습니다! 하지만 사무엘은 용기를 내어 “엘리에게 모든 것을 말했습니다.” 그렇게 해서 엘리는 자신의 집안에 끔찍한 일이 곧 닥칠 것이라는 점을 알게 되었습니다. 그 소식을 듣고 엘리는 악한 아들들을 바로잡아 주었습니까? 그가 그렇게 했다는 성경 기록은 없습니다.</p>
+<div class="dc-bleedToArticleEdge du-margin-vertical--8 du-margin-vertical-desktopOnly--12" id="f2">
+<figure>
+<img alt="어린 사무엘이 장막 뜰의 문 근처에 서서 대제사장 엘리에게 이야기하고 있습니다." data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/514" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/515" style="max-width: min(100%, 700px); height: auto;"/>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">어린 사무엘이 장막 뜰의 문 근처에 서서 대제사장 엘리에게 이야기하고 있습니다.</td></tr></tbody></table></div></figure>
+</div>
+<p data-pid="10" id="p10">여호와께서는 그러한 용기를 나타낸 사무엘을 크게 축복해 주셨습니다. 성경에서는 “여호와께서 그와 함께 계셨다”고 알려 줍니다. 그뿐만 아니라 하느님께서는 사무엘을 통해 말씀하기 시작하셨고, “그의 모든 말이 하나도 어긋나지 않고 다 이루어지게 하셨습니다.” 사무엘이 엘리와 그의 아들들에 관해 한 모든 말은 결국 성취되었습니다. 그리고 이스라엘 백성은 사무엘에게 인도를 구했습니다. 수십 년 동안 사무엘은 여호와의 예언자와 재판관으로 충성스럽게 일했습니다. 그는 어렸을 때 여호와의 도움으로 용기를 나타낼 수 있었고, 평생에 걸쳐 그러한 용기를 나타내며 충실하게 여호와를 섬겼습니다.</p>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="11" id="p11"><strong>성경 기록을 읽어 보십시오</strong></h3>
+<ul><li><p data-pid="12" id="p12"> <a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/1/0"><strong>사무엘상 1:9-11,</strong></a><a class="b" data-bid="2-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/1/1"> <strong>24-28;</strong></a><a class="b" data-bid="2-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/1/2"> <strong>2:12-36;</strong></a><a class="b" data-bid="2-4" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/1/3"> <strong>3:1-21;</strong></a><a class="b" data-bid="2-5" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/1/4"> <strong>25:1</strong></a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 1:9-11,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-9-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7221">9 </a>그들이 실로에서 먹고 마신 후에 한나가 일어섰다. 그때에 제사장 엘리는 여호와의 성전<a class="fn pr" data-fnid="6" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/5" id="footnotesource6">*</a><em> (각주: 장막을 가리킴.)</em><a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/8">+</a> 문기둥 옆의 자리에 앉아 있었다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-10-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7222">10 </a>한나는 몹시 비통하여,<a class="fn" data-fnid="7" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/6" id="footnotesource7">*</a><em> (각주: 또는 “영혼이 비통하여”.)</em> 여호와께 기도하며<a class="b" data-bid="10-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/9">+</a> 걷잡을 수 없이 울기 시작했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-11-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7223">11 </a>그리고 이렇게 서원했다. “만군의 여호와여, 이 종의 괴로움을 보시고 저를 기억해 주신다면, 이 종을 잊지 않으시고 이 종에게 사내아이를 주신다면,<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/10">+</a> 그 아이를 한평생 여호와께 드리고 그의 머리에 면도칼을 대지 않겠습니다.”<a class="b" data-bid="12-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/11">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[24-28;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7236">24 </a>아이가 젖을 떼자마자 한나는 3년 된 수소 한 마리와 가루 1에바<a class="fn" data-fnid="14" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/13" id="footnotesource14">*</a><em> (각주: 약 22리터. 부록 나14 참조.)</em>와 포도주가 든 큰 항아리 하나를 가지고서,<a class="b" data-bid="21-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/20">+</a> 아이를 실로로 데리고 올라갔다. 한나는 실로에 있는 여호와의 집으로<a class="b" data-bid="22-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/21">+</a> 그 어린아이를 데려갔다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7237">25 </a>그들은 수소를 잡고 나서 아이를 엘리에게 데리고 갔다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-26-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7238">26 </a>한나가 말했다. “실례합니다, 내 주여! 당신이 살아 계신 것이 틀림없듯이,<a class="fn" data-fnid="15" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/14" id="footnotesource15">*</a><em> (각주: 또는 “당신 영혼의 생명을 두고 말하는데”.)</em> 제가 바로 이곳에서 당신 곁에 서서 여호와께 기도하던 그 여자입니다,<a class="b" data-bid="23-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/22">+</a> 내 주여. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-27-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7239">27 </a>제가 기도한 것은 이 아이 때문이었는데, 여호와께서 제가 드린 청을 들어주셨습니다.<a class="b" data-bid="24-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/23">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-28-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7240">28 </a>이제 제가 이 아이를 여호와께 빌려 드립니다. 이 아이를 그의 평생 동안 여호와께 빌려 드립니다.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-1-28-2">그리고 그<a class="fn" data-fnid="16" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/15" id="footnotesource16">*</a><em> (각주: 엘가나를 가리키는 듯함.)</em>는 거기서 여호와께 몸을 굽혔다.</span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[2:12-36;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-12-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7252">12 </a>그런데 엘리의 아들들은 악한 자들로,<a class="b" data-bid="46-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/45">+</a> 여호와에 대한 존중심이 없었다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-13-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7253">13 </a>제사장들이 백성에게서 받는 정당한 몫과<a class="b" data-bid="47-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/46">+</a> 관련해서 그들은 이렇게 했다. 사람들이 희생 제물을 바치면, 그 고기를 삶는 동안 제사장의 수종이 세 발 갈고리를 손에 들고 와서, </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-14-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7254">14 </a>넓적한 그릇이나 양손 냄비나 큰 솥이나 한손 냄비에 찔러 넣었으며, 갈고리에 걸려 올라오는 것은 무엇이든 제사장이 가졌다. 그들은 실로에 오는 모든 이스라엘 사람들에게 그렇게 했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-15-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7255">15 </a>또한 희생을 바치는 사람이 기름을 살라 연기를 올리기도 전에,<a class="b" data-bid="48-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/47">+</a> 제사장의 수종이 그에게 와서 “제사장에게 구워 드릴 고기를 주시오. 그분은 삶은 고기가 아니라 생고기만 받으시오” 하고 말했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-16-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7256">16 </a>그 사람이 수종에게 “먼저 기름을 살라 연기를 올린 다음<a class="b" data-bid="49-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/48">+</a> 당신이 원하는 대로<a class="fn" data-fnid="25" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/24" id="footnotesource25">*</a><em> (각주: 또는 “당신의 영혼이 갈망하는 대로”.)</em> 가져가시오” 하면, 수종은 “아니오. 지금 당장 주시오. 그러지 않으면 강제로 빼앗아 가겠소!” 하고 말했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-17-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7257">17 </a>그리하여 여호와 앞에서 수종들의 죄가 매우 커졌다.<a class="b" data-bid="50-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/49">+</a> 그 사람들이 여호와의 제물을 불경스럽게 대했기 때문이다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-18-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7258">18 </a>한편 사무엘은 아직 어렸지만 아마포 에봇을 입고<a class="fn pr" data-fnid="26" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/25" id="footnotesource26">*</a><em> (각주: 직역하면 “동여매고”.)</em><a class="b" data-bid="51-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/50">+</a> 여호와 앞에서 섬기고 있었다.<a class="b" data-bid="52-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/51">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-19-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7259">19 </a>그의 어머니는 해마다 연례 희생을 바치러 남편과 함께 올라올 때면<a class="b" data-bid="53-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/52">+</a> 그를 위해 소매 없는 작은 겉옷을 만들어 가져다주곤 했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-20-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7260">20 </a>엘리는 엘가나와 그의 아내를 축복하며 말했다. “여호와께 빌려 드린 자를 대신하여,<a class="b" data-bid="54-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/53">+</a> 여호와께서 이 부인을 통해 그대에게 자식을 주시기를 바라오.” 그런 다음 그들은 집으로 돌아갔다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-21-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7261">21 </a>여호와께서 한나에게 주의를 돌리시므로, 그가 임신하여<a class="b" data-bid="55-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/54">+</a> 아들 셋과 딸 둘을 더 낳았다. 소년 사무엘은 여호와 앞에서 자랐다.<a class="b" data-bid="56-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/55">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-22-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7262">22 </a>이제 엘리는 매우 늙었다. 그는 자기 아들들이 온 이스라엘에 저지르는 모든 일과<a class="b" data-bid="57-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/56">+</a> 그들이 만남의 천막 입구에서 섬기는 여자들과 동침한다는 말을 들었다.<a class="b" data-bid="58-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/57">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-23-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7263">23 </a>그래서 아들들에게 이렇게 말하곤 했다. “어째서 이런 일을 하고 있느냐? 내가 모든 백성에게서 너희가 저지르는 악한 일을 듣고 있다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-24-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7264">24 </a>내 아들들아, 안 된다. 여호와의 백성 가운데서 들리는 소문이 좋지 않구나. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-25-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7265">25 </a>사람이 사람에게 죄를 지으면 누군가가 그를 위해 여호와께 호소할 수 있지만,<a class="fn" data-fnid="27" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/26" id="footnotesource27">*</a><em> (각주: 달리 번역하면 “하느님께서 그를 위해 중재해 주시겠지만”.)</em> 사람이 여호와께 죄를 지으면<a class="b" data-bid="59-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/58">+</a> 누가 그를 위해 기도해 줄 수 있겠느냐?” 그러나 그들이 아버지의 말을 들으려 하지 않았으니, 여호와께서 그들을 죽이기로 작정하셨기 때문이다.<a class="b" data-bid="60-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/59">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-26-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7266">26 </a>한편 소년 사무엘은 점점 자라면서 여호와와 사람들에게 더욱 호의를 얻게 되었다.<a class="b" data-bid="61-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/60">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-27-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7267">27 </a>하느님의 사람이 엘리에게 와서 말했다. “여호와께서 이렇게 말씀하십니다. ‘네 아버지의 집이 이집트에서 파라오의 집의 노예로 있을 때에 내가 나 자신을 그들에게 분명히 나타내 보이지 않았느냐?<a class="b" data-bid="62-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/61">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-28-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7268">28 </a>그리고 이스라엘의 모든 지파 중에서 그를 택하여,<a class="b" data-bid="63-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/62">+</a> 내 제사장으로 섬기고 내 제단에 올라가<a class="b" data-bid="64-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/63">+</a> 희생 제물과 향을 바치며<a class="fn" data-fnid="28" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/27" id="footnotesource28">*</a><em> (각주: 달리 번역하면 “희생의 연기를 휘돌아 올라가게 하고”.)</em> 내 앞에서 에봇을 입게 했다. 나는 이스라엘 사람들<a class="fn" data-fnid="29" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/28" id="footnotesource29">*</a><em> (각주: 직역하면 “이스라엘의 아들들”.)</em>의 화제물을 모두 네 조상의 집에 주었다.<a class="b" data-bid="65-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/64">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-29-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7269">29 </a>그런데 너희는 어째서 내가 나의 처소에서<a class="b" data-bid="66-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/65">+</a> 바치라고 명령한 나의 희생과 제물을 우습게 여기느냐?<a class="fn" data-fnid="30" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/29" id="footnotesource30">*</a><em> (각주: 직역하면 “발길질을 하느냐?”)</em> 어째서 너는 네 아들들을 나보다 더 존중히 여겨 내 백성 이스라엘의 모든 제물 중에서 제일 좋은 몫으로 너희를 살찌게 하느냐?<a class="b" data-bid="67-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/66">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-30-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7270">30 </a>그러므로 이스라엘의 하느님 여호와가 말한다. “내가 진실로 말하기를 네 집과 네 조상의 집은 항상 내 앞에서 걸을 것이라고 했다.”<a class="b" data-bid="68-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/67">+</a> 그러나 이제 여호와가 선언한다. “그것은 나로서는 생각할 수 없는 일이다. 나를 존중히 여기는 자들을 내가 존중히 여길 것이며,<a class="b" data-bid="69-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/68">+</a> 나를 업신여기는 자들은 멸시를 당할 것이다.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-31-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7271">31 </a>내가 네 힘<a class="fn" data-fnid="31" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/30" id="footnotesource31">*</a><em> (각주: 직역하면 “팔”.)</em>과 네 아버지의 집의 힘을 꺾어 버릴 날이 올 것이니, 네 집에는 장수하는 자가 없을 것이다.<a class="b" data-bid="70-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/69">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-32-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7272">32 </a>이스라엘에 모든 선한 일이 행해질 때에도 너는 내 처소에서 경쟁자를 볼 것이다.<a class="b" data-bid="71-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/70">+</a> 네 집에 다시는 노인이 없을 것이다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-33-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7273">33 </a>내가 네게 속한 자 중 하나를 내 제단에서 끊어 버리지 않고 계속 섬기게 할 것인데, 그가 네 눈을 어둡게 하고 너를 슬프게 할<a class="fn" data-fnid="32" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/31" id="footnotesource32">*</a><em> (각주: 또는 “네 영혼을 쇠하게 할”.)</em> 것이다. 네 집안사람들 대다수는 사람의 칼에 죽을 것이다.<a class="b" data-bid="72-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/71">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-34-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7274">34 </a>너의 두 아들 홉니와 비느하스에게 일어나는 일이 너에게 표징이 될 것이니, 둘 다 한날에 죽을 것이다.<a class="b" data-bid="73-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/72">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-35-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7275">35 </a>내가 나를 위해 충실한 제사장을 일으킬 것이니,<a class="b" data-bid="74-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/73">+</a> 그는 내 마음이 바라는 것<a class="fn" data-fnid="33" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/32" id="footnotesource33">*</a><em> (각주: 또는 “내 마음과 영혼에 있는 것”.)</em>과 일치하게 행할 것이다. 내가 그를 위해 오래 지속될 집을 세울 것이며, 그는 항상 내 기름부음받은 자 앞에서 걸을 것이다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-2-36-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7276">36 </a>네 집에 남은 자는 누구든지 품삯이나 빵 한 덩이를 얻으려고 그에게 와서 몸을 굽힐 것이며, “부디 저에게 제사직 한 자리를 맡겨 빵 한 조각이라도 먹게 해 주십시오”라고 말할 것이다.’”<a class="b" data-bid="75-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/74">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[3:1-21;]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-1-1"><a class="cl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7277"><strong>3</strong> </a>소년 사무엘은 엘리 앞에서 여호와를 섬기고 있었다.<a class="b" data-bid="76-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/75">+</a> 그 당시에는 여호와로부터 오는 말씀이 드물었고, 환상이<a class="b" data-bid="77-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/76">+</a> 자주 나타나지 않았다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-2-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7278">2 </a>어느 날 엘리가 자기 처소에 누워 있었다. 그는 이미 눈이 어두워져 볼 수가 없었다.<a class="b" data-bid="78-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/77">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-3-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7279">3 </a>하느님의 등불은<a class="b" data-bid="79-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/78">+</a> 아직 꺼지지 않았고, 사무엘은 하느님의 궤가 있는 여호와의 성전<a class="fn" data-fnid="34" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/33" id="footnotesource34">*</a><em> (각주: 장막을 가리킴.)</em>에 누워 있었다.<a class="b" data-bid="80-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/79">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-4-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7280">4 </a>그때에 여호와께서 사무엘을 부르셨다. 사무엘은 “예” 하고 대답하고는 </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-5-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7281">5 </a>엘리에게 달려가서 “저를 부르셔서 왔습니다” 하고 말했다. 그러나 엘리는 “나는 부르지 않았다. 가서 누워라” 하고 말했다. 그래서 그가 가서 누웠다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-6-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7282">6 </a>여호와께서 다시 “사무엘아!” 하고 부르셨다. 그러자 사무엘이 일어나 엘리에게 가서 “저를 부르셔서 왔습니다” 하고 말했다. 그러나 엘리는 “내 아들아, 나는 부르지 않았다. 다시 가서 누워라” 하고 말했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7283">7 </a>(사무엘은 아직 여호와를 알지 못했고, 여호와의 말씀이 그에게 계시된 적이 없었다.)<a class="b" data-bid="81-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/80">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7284">8 </a>여호와께서 세 번째로 “사무엘아!” 하고 부르셨다. 그러자 그가 일어나 엘리에게 가서 “저를 부르셔서 왔습니다” 하고 말했다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-2">그제야 엘리는 여호와께서 소년을 부르고 계시다는 것을 알아차렸다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-9-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7285">9 </a>그래서 엘리가 사무엘에게 말했다. “가서 누워 있어라. 그분이 너를 부르시거든 ‘여호와여, 말씀하십시오. 주의 종이 듣고 있습니다’라고 말해야 한다.” 사무엘은 가서 자기 처소에 누웠다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-10-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7286">10 </a>여호와께서 오셔서 거기에 서시고 전과 같이 “사무엘아, 사무엘아!” 하고 부르셨다. 그러자 사무엘이 “말씀하십시오. 주의 종이 듣고 있습니다” 하고 말했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-11-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7287">11 </a>여호와께서 사무엘에게 말씀하셨다. “자, 내가 이스라엘에 어떤 일을 행할 것이니, 그 일에 관해 듣는 사람마다 두 귀가 먹먹해질 것이다.<a class="b" data-bid="82-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/81">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-12-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7288">12 </a>그날에 내가 엘리의 집에 관해 말한 모든 것을 처음부터 끝까지 그에게 행할 것이다.<a class="b" data-bid="83-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/82">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-13-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7289">13 </a>너는 그가 알고 있는 잘못<a class="b" data-bid="84-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/83">+</a> 때문에 내가 그의 집에 한없이 지속되는 심판을 내릴 것이라고 그에게 말해 주어야 한다. 그의 아들들이 하느님을 저주하는데도<a class="b" data-bid="85-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/84">+</a> 그가 꾸짖지 않았기 때문이다.<a class="b" data-bid="86-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/85">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-14-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7290">14 </a>그래서 내가 엘리의 집에 맹세하기를, 엘리의 집의 잘못은 희생이나 제물로도 결코 속죄받지 못할 것이라고 했다.”<a class="b" data-bid="87-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/86">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-15-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7291">15 </a>사무엘은 아침까지 누워 있다가 여호와의 집의 문을 열었다. 사무엘은 그 환상을 엘리에게 알리기가 두려웠다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-16-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7292">16 </a>엘리가 “내 아들 사무엘아!” 하고 부르자, 사무엘이 “예, 제가 여기 있습니다” 하고 대답했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-17-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7293">17 </a>엘리가 물었다. “그분이 너에게 무슨 말씀을 하셨느냐? 부디 나에게 숨기지 마라. 하느님께서 너에게 하신 모든 말씀 가운데 한마디라도 나에게 숨기면, 그분이 너에게 벌을 내리고 또 내리시기를 바란다.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-18-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7294">18 </a>그래서 사무엘은 엘리에게 모든 것을 말하고 아무것도 숨기지 않았다. 엘리가 말했다. “이는 여호와이시다. 그분이 자신의 눈에 선한 일을 하시기 바란다.”</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-19-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7295">19 </a>사무엘은 계속 자랐으며, 여호와께서는 그와 함께 계셔서<a class="b" data-bid="88-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/87">+</a> 그의 모든 말이 하나도 어긋나지 않고 다 이루어지게<a class="fn" data-fnid="35" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1001070113/34" id="footnotesource35">*</a><em> (각주: 직역하면 “땅에 떨어지지 않게”.)</em> 하셨다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-20-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7296">20 </a>단에서부터 브엘세바까지 온 이스라엘은 사무엘이 여호와의 예언자로 정해졌음을 알게 되었다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-21-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7297">21 </a>여호와께서는 실로에서 계속 나타나셨는데, 여호와께서 실로에서 여호와의 말씀으로 사무엘에게 자신을 나타내셨던 것이다.<a class="b" data-bid="89-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/88">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[25:1]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-25-1-1"><a class="cl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7862"><strong>25</strong> </a>얼마 후에 사무엘이<a class="b" data-bid="708-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/707">+</a> 죽었다. 온 이스라엘이 함께 모여 그를 위해 애곡하고 라마에<a class="b" data-bid="709-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/708">+</a> 있는 그의 집에 장사 지냈다. 그리고 다윗은 일어나 바란 광야로 내려갔다.</span></td></tr></tbody></table></div>
+</li>
+<li><p data-pid="13" id="p13"> <a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/2/0"><strong>히브리서 11:32</strong></a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[히브리서 11:32]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v58-11-32-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070162/30296">32 </a>내가 무슨 말을 더 하겠습니까? 기드온,<a class="b" data-bid="324-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/323">+</a> 바락,<a class="b" data-bid="325-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/324">+</a> 삼손,<a class="b" data-bid="326-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/325">+</a> 입다,<a class="b" data-bid="327-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/326">+</a> 다윗,<a class="b" data-bid="328-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/327">+</a> 그리고 사무엘과<a class="b" data-bid="329-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070162/328">+</a> 그 밖의 예언자들에 관해 말하려면 시간이 부족할 것입니다. </span></td></tr></tbody></table></div>
+</li>
+</ul>
+<h3 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="14" id="p14"><strong>토의해 보십시오</strong></h3>
+<p data-pid="15" id="p15"><strong>사무엘은 어떻게 용기를 나타냈습니까?</strong></p>
+
+</div>
+<div id="tt14">
+<h2 class="du-color--orange-700 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--2" data-pid="17" id="p17"><span aria-hidden="true" class="pageNum" data-before-text="100" data-no="100" id="page100"></span><strong>더 깊이 알아보기</strong></h2>
+<ol class="du-listStyleType--source"><li><p data-pid="18" id="p18"><span class="txtSrcBullet"><strong>1.</strong> </span><strong>여호와의 장막이 있던 곳인 실로에 대해 설명해 보십시오.</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/0/0">「파92」 11/1 8-9면</a>) <span class="du-color--orange-700"><strong>삽화 가</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「파92」 11/1 8-9면]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="st" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="8" data-no="8" id="page8"></span><strong>약속의 땅의 경관</strong></div><div class="st" data-pid="2" id="p2" style="margin-top: 0; margin-bottom: 8px"><strong>실로를 방문함—착한 어린이와 나쁜 어린이</strong></div><div class="sb" data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">약속의 땅의 도시, 읍, 지역들을 생각하게 되면, 몇몇 유명한 남녀들이 떠오르는가? 아마 그럴 것이다. 대부분의 성서 기록들이 성인들과 관련되어 있기 때문이다. 그러나 당시의 어린이들은 어떠했는가? 어린이를 떠올려 보았는가?</div><div class="sb" data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px">위의 전경은 그리스도인들에게 훌륭한 본이 되는 청소년 그리고 경고의 본이 되는 청소년과 관련된 기록들에 초점을 맞추는 데 도움이 될 수 있다. 중앙에 있는 완만한 언덕이 실로가 있던 장소였을 것이다.<a class="fn" data-fnid="1" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1992802/0" id="footnotesource1">a</a><em> (Footnote: 더 큰 사진은 「1992 여호와의 증인의 달력」 참조.)</em></div><div class="sb" data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px">이스라엘이 약속의 땅에 들어갔을 때, 하나님의 성막을 처음에는 여리고 부근의 길갈에 세웠던 것을 아마 기억할 것이다. (<a class="b" data-bid="1-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/0/0">여호수아 4:19</a>) 그러나 땅을 분배하는 동안, 이 성막—이스라엘의 숭배의 중심—은 이 곳 실로로 옮겨졌다. (<a class="b" data-bid="2-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/1/0">여호수아 18:1</a>) 에브라임 산지에 있는 이 곳은 예루살렘에서 북쪽으로 약 30킬로미터 떨어진 곳이었다. 이스라엘 각처에서 남녀들이 실로로 왔다. 커다란 무리가 성막이 서 있었을 장소의 남쪽 골짜기에 모일 수 있었다. (<a class="b" data-bid="3-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/2/0">여호수아 22:12</a>) 이 곳으로 오고 있는 어린이들을 머리 속으로 그려볼 수 있는가?</div><div class="sb" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px">일부 어린이들은 이 곳에 왔다. 우리가 알아야 할 가장 두드러진 본은 어린 사무엘이었다. 사무엘의 부모인 엘가나와 한나는 서쪽 구릉 지대 너머에 있는 한 읍에 살고 있었다. 해마다 그들은 이 곳으로 여행하였는데, 아마 엘가나의 다른 아내의 자녀들도 데리고 왔을 것이다. 마침내 여호와께서 한나에게 아들을 주셨으며, 사무엘이라고 이름 지었다. 때가 되자 사무엘의 부모는 사무엘이 실로에 살면서 대제사장 엘리와 함께 성막에서 봉사할 수 있도록 사무엘을 실로로 데리고 왔다.—<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/3/0">사무엘 상 1:1-2:11</a>.</div><div class="sb" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px">소년 사무엘은 하나님의 집에서 허드렛일을 하였으며, 부근의 언덕들에 걸어 올라갈 기회가 많았을 것임에 틀림없다. (<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/4/0">사무엘 상 3:1,</a><a class="b" data-bid="5-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/4/1"> 15</a>) 일부 언덕들은 9면의 사진에서 볼 수 있는 바와 같이, 계단식으로 되어 있고 감람나무가 무성하였다. 돌로 세운 작은 파수대를 유의해 보라. 외떨어진 농부와 목자들은 이러한 파수대에서 망을 볼 수 있었다. 하지만 역시 살펴보기 위해 기어오르는 어린 사무엘의 모습을 상상해 볼 수 있다. (비교 <a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/5/0">역대 하 20:24</a>) 이러한 파수대는 들짐승들을 살필 수 있는 매우 유리한 위치였을 것이다.</div><div class="sb" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px">그 당시에는 지금보다 나무가 더 많았으며, <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>심지어 들짐승들이 돌아다니는 삼림도 있었다. (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/6/0">여호수아 17:15,</a><a class="b" data-bid="7-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/6/1"> 18</a>) 엘리사가 하나님의 주요 예언자가 되었을 때 있었던 사건으로부터 그 점을 알 수 있다. 엘리사는 여리고에서 벧엘을 향해 올라가고 있었으며, 따라서 그는 실로에서 남쪽으로 약 16킬로미터 떨어져 있는 지역인 벧엘에 있게 되었다. 금송아지 숭배의 중심지가 되었던 벧엘 지역의 사람들로부터 그는 어떤 대우를 받았을 것인가? (<a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/7/0">열왕 상 12:27-33;</a><a class="b" data-bid="8-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/7/1"> 열왕 하 10:29</a>) 분명히 어른들은 여호와의 예언자에 대해 적대적인 태도를 나타냈을 것이며, 그들의 태도를 자손들이 본받은 것 같다.</div><div class="sb" data-pid="9" id="p9" style="margin-top: 0; margin-bottom: 8px"><a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/8/0">열왕기 하 2:23, 24</a>은 한 무리의 아이들이 하나님의 예언자에 대해 “대머리여 올라가라 대머리여 올라가라” 하고 조롱하였음을 알려 준다. 그러자, 엘리사가 “여호와의 이름으로 저주하매 곧 수풀에서 암콤 둘이 나와서 아이들 중에 사십 이명을 찢었더라.” 그러한 시리아 갈색곰은 놀랐을 때나 새끼가 위험하다고 여길 때 사나워질 수 있었다. (<a class="b" data-bid="10-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/9/0">사무엘 하 17:8;</a><a class="b" data-bid="10-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/9/1"> 잠언 17:12;</a><a class="b" data-bid="10-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/9/2"> 28:15</a>) 하나님께서는 자신의 대표자를 야비하게 경멸함으로써 여호와 자신을 경멸한 어린이들에게 그 짐승들을 사용하시어 하나님의 공의를 시행하셨다.</div><div class="sb" data-pid="10" id="p10" style="margin-top: 0; margin-bottom: 8px">실로 주위에 있는 그러한 언덕들에서 어린이가 야생 동물을 만날 수 있다는 사실은, 성막에서 봉사하도록 사무엘을 데리고 온 일에서 사무엘의 부모가 나타낸 믿음을 더 잘 인식하는 데 도움이 될 것이다.</div><div class="sb" data-pid="11" id="p11" style="margin-top: 0; margin-bottom: 8px">그보다 앞서 그와 비슷한 믿음과 정성을 나타낸 참 숭배자가 있었는데, 그는 사사 입다였다. 입다는 요단 강 동편에 있는 길르앗의 언덕이 많은 시골에서 살고 있었다. 원수인 암몬 사람들을 치고자 하는, 여호와를 위한 열심에서, 입다는 자기 집에서 맨 처음 그를 맞으러 나오는 사람을 여호와께 바치겠다고 서원하였다. 입다의 처녀 딸이 바로 그 사람이 되고 말았다. 따라서 입다는 실로에 있는 하나님의 성소로 자신의 외동딸을 데리고 갔으며, 입다의 딸은 그 곳에서 살면서 여러 해 동안 충실하게 봉사하였다.—<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/10/0">사사 11:30-40</a>.</div><div class="sb" data-pid="12" id="p12" style="margin-top: 0; margin-bottom: 8px">사무엘과 입다의 딸이 실로 지역에서 나타낸 충실한 정성과 이 동일한 지역에서 여호와의 예언자를 조롱한 42명의 비행 청소년의 부정적인 본은 확실히 좋은 대조가 된다.—비교 <a class="b" data-bid="12-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/11/0">고린도 전 10:6,</a><a class="b" data-bid="12-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1992802/11/1"> 11</a>.</div><div class="sf" data-pid="13" id="p13" style="margin-top: 0; margin-bottom: 8px"><strong>[각주]</strong></div><div data-pid="14" id="p14" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/0/0#footnotesource1">a</a> 더 큰 사진은 「1992 여호와의 증인의 달력」 참조.</div><div class="se" data-pid="15" id="p15" style="margin-top: 0; margin-bottom: 8px"><strong>[8면 사진 자료 제공]</strong></div><div class="sc" data-pid="16" id="p16" style="margin-top: 0; margin-bottom: 8px">Pictorial Archive (Near Eastern History) Est.</div><div class="se" data-pid="17" id="p17" style="margin-top: 0; margin-bottom: 8px"><strong>[9면 사진 자료 제공]</strong></div><div class="sc" data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px">Pictorial Archive (Near Eastern History) Est.</div><div class="se" data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><strong>[9면 사진 자료 제공]</strong></div><div class="sc" data-pid="20" id="p20" style="margin-top: 0; margin-bottom: 8px">Safari Zoo, Ramat-Gan, Tel Aviv</div><div class="sb" data-pid="21" id="p21" style="margin-top: 0; margin-bottom: 8px"></div></td></tr></tbody></table></div>
+
+<div class="south_center" id="f3">
+<figure>
+<img alt="" class="south_center" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/516" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/517" style="max-width: min(100%, 700px); height: auto;"/>
+<p class="imgCredit" data-pid="55" id="p55">Todd Bolen/BiblePlaces.com</p>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="53" id="p53"><span class="dc-screenReaderText"><strong>삽화</strong></span> <span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>가</strong></span><span class="dc-screenReaderText"><strong>:</strong></span> 고대에 실로가 있던 곳</p>
+</figcaption>
+</figure>
+</div>
+</li>
+<li><p data-pid="20" id="p20"><span class="txtSrcBullet"><strong>2.</strong> </span><strong>사무엘은 장막에서 어떻게 생활했습니까?</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/1/0">「믿본」 60-62면 9-13항</a>) <span class="du-color--orange-700"><strong>삽화 나</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「믿본」 60-62면 9-13항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="12" data-rel-pid="[48]" id="p12" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="9"><strong><sup>9</sup></strong></span> 점점 성장해 가는 소년 사무엘이 실로 주변 언덕들을 다니는 모습을 상상해 <span aria-hidden="true" class="pageNum" data-before-text="61" data-no="61" id="page61"></span>보십시오. 높은 언덕에서 마을과 그 아래 펼쳐진 골짜기를 내려다보다가 여호와의 장막을 보았을 때 그는 기쁨과 자부심으로 가슴이 부풀어 오르지 않았겠습니까? 이 장막은 참으로 신성한 곳이었습니다.<a class="fn" data-fnid="2" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1102013253/1" id="footnotesource2">b</a><em> (Footnote: 장막은 직사각형 구조물로서 사실상 나무틀로 된 큰 천막이었다. 하지만 바다표범 가죽, 아름답게 수놓은 천, 금과 은을 입힌 값비싼 목재와 같은 최상의 자재로 지어졌다. 장막은 직사각형 뜰 안에 있었고, 그 뜰에는 인상적인 희생 제단도 있었다. 시간이 흐르면서 장막 주위에 제사장들이 사용할 방들도 생겼던 것 같다. 사무엘이 잠을 잔 곳도 그런 방들 중 하나였을 것이다.)</em> 거의 400년 전에 모세의 지도 아래 지어진 이 장막은 세상에 하나밖에 없는 것으로, 여호와께 드리는 순결한 숭배의 중심지였습니다.</div><div class="sb" data-pid="13" data-rel-pid="[48]" id="p13" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="10"><strong><sup>10</sup></strong></span> 어린 사무엘은 장막을 사랑하게 되었습니다. 사무엘은 후에 이런 기록을 남겼습니다. “사무엘은 소년으로서 아마포 에봇을 두르고 여호와 앞에서 섬기고 있었다.” (<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102013253/4/0">사무엘 첫째 2:18</a>) 사무엘이 그 소매 없는 수수한 옷을 두르고 있었다는 것은 장막에서 제사장을 돕는 일을 한다는 표시였을 것입니다. 그는 제사장 반열은 아니었지만 아침마다 장막 뜰 문을 여는 것과 연로한 엘리를 시중드는 것과 같은 일을 했습니다. 사무엘은 그러한 일을 특권으로 여기며 즐겁게 수행했습니다. 하지만 시간이 흐르면서 그의 순수한 마음은 혼란스러워졌습니다. 여호와의 집에서 몹시 그릇된 일이 벌어지고 있었던 것입니다.</div><h2 data-pid="14" id="p14"><strong>주위 사람들의 타락한 행동에 물들지 않다</strong></h2><div class="sb" data-pid="15" data-rel-pid="[49]" id="p15" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="11"><strong><sup>11</sup></strong></span> 사무엘은 어린 나이에 극도로 악하고 타락한 상황을 보게 되었습니다. 엘리에게는 아들이 둘 있었는데, 그들의 이름은 홉니와 비느하스였습니다. 사무엘의 기록은 이러합니다. “엘리의 아들들은 쓸모없는 사람들이었다. 그들은 여호와를 인정하지 않았다.” (<a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102013253/5/0">사무엘 첫째 2:12</a>) 이 구절에서 언급하는 두 가지 점은 서로 밀접한 관련이 있습니다. 홉니와 비느하스는 여호와를 존중하지 않았기 때문에 “쓸모없는 사람들”(직역하면 “무가치함의 아들들”)이 된 것입니다. 그들은 그분의 의로운 표준과 요구 조건을 완전히 무시했습니다. 바로 그 잘못 때문에 온갖 죄를 저지르게 된 것입니다.</div><div class="sb" data-pid="16" data-rel-pid="[49]" id="p16" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="12"><strong><sup>12</sup></strong></span> 하느님이 주신 율법에는 제사장의 임무와 장막에서 희생을 바치는 방법이 구체적으로 명시되어 있었습니다. 그것은 당연한 규정이었습니다! 그러한 희생은 죄를 용서하기 위한 하느님의 마련을 상징했습니다. 그 희생 덕분에 사람들은 하느님이 보시기에 깨끗해져서 그분의 축복과 인도를 받을 수 있었습니다. 그러나 홉니와 <span aria-hidden="true" class="pageNum" data-before-text="62" data-no="62" id="page62"></span>비느하스는 다른 제사장들까지도 그러한 제물을 매우 불경스럽게 대하게 만들었습니다.<a class="fn" data-fnid="3" href="https://wol.jw.org/ko/wol/fn/r8/lp-ko/1102013253/2" id="footnotesource3">c</a><em> (Footnote: 성서에는 그들이 저지른 두 가지 불경스러운 행동이 나온다. 우선, 율법에서는 희생 제물 가운데 제사장이 어느 부위를 받게 되어 있는지를 규정했다. (신명 18:3) 하지만 장막에서 그 악한 제사장들은 매우 다른 관례를 만들었다. 수종들로 하여금 고기를 삶고 있는 가마솥에 커다란 갈고리를 찔러 넣어 걸려 나오는 좋은 고기는 무엇이든 가져오게 했던 것이다! 둘째로, 악한 제사장들은 사람들이 제단에서 불살라 바치려고 희생 제물을 가져왔을 때 수종을 시켜 그들에게 날고기를 달라고 요구하며 협박했다. 심지어 사람들이 제물의 기름을 여호와께 바치기 전에 그렇게 했다.—레위 3:3-5; 사무엘 첫째 2:13-17.)</em></div><div class="sb" data-pid="17" data-rel-pid="[50]" id="p17" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> 그런 심각한 잘못이 행해질 때마다 어린 사무엘이 놀란 눈으로 쳐다보는 모습을 상상해 보십시오. 사무엘은 가난하고 비천하고 천대받는 이들을 포함하여 수많은 사람이 영적인 위로와 힘을 얻으려고 신성한 장막에 왔다가 실망과 상처와 수치심을 안고 돌아가는 것을 보지 않았겠습니까? 또한 홉니와 비느하스가 성도덕에 관한 여호와의 법을 무시하고 장막에서 봉사하는 일부 여자와 관계를 가졌다는 것을 알게 되었을 때 어떤 느낌이 들었겠습니까? (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102013253/6/0">사무엘 첫째 2:22</a>) 아마 사무엘은 엘리가 뭔가 조처를 취해 주기를 기대했을 것입니다.</div></td></tr></tbody></table></div>
+
+<div class="south_center" id="f4">
+<figure>
+<img alt="어린 사무엘이 장막 뜰의 문을 열고 있습니다." class="south_center" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/518" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/519" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="57" id="p57"><span class="dc-screenReaderText"><strong>삽화</strong></span> <span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>나</strong></span></p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">어린 사무엘이 장막 뜰의 문을 열고 있습니다.</td></tr></tbody></table></div></figure>
+</div>
+</li>
+<li><p data-pid="22" id="p22"><span class="txtSrcBullet"><strong>3.</strong> </span><strong>어린 사무엘은 어떤 의미에서 “아직 여호와를 알지 못했”습니까?</strong> (<a class="b" data-bid="4-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/3/0">사무엘상 3:7</a>; <a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/2/0">「파02」 12/15 8면 5-6항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 3:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7283">7 </a>(사무엘은 아직 여호와를 알지 못했고, 여호와의 말씀이 그에게 계시된 적이 없었다.)<a class="b" data-bid="81-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/80">+</a> </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「파02」 12/15 8면 5-6항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="8" data-rel-pid="[36]" id="p8" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="5"><sup>5</sup></span> <a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2002923/6/0">요한 17:3</a>에 의하면, 예수께서는 이렇게 말씀하셨습니다. “이것은 영원한 생명을 의미합니다. 곧 오직 한 분의 참 하느님이신 당신과 당신이 보내신 자 <strong>예수 그리스도</strong>에 관한 지식을 섭취하는 것입니다.” 많은 번역판들은 이 구절을 「신세계역」과는 약간 다르게 번역합니다. 그러한 번역판들은 하느님에 관한 ‘지식을 섭취하다’라는 표현 대신에 단지 ‘알다’라는 동사를 사용하여 하느님을 ‘알고’ 혹은 ‘아는’ 등으로 번역합니다. 하지만 많은 학자들은 이 표현에 해당하는 원래 그리스어 단어에는 더 깊은 의미가 내포되어 있다고 지적합니다. 다시 말해서, 계속되는 과정, 어떤 사람이 다른 누군가를 친밀하게 잘 알게 되도록 할 수도 있는 과정이라는 의미가 내포되어 있다고 합니다.</div><div class="sb" data-pid="9" data-rel-pid="[36]" id="p9" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="6"><sup>6</sup></span> 하느님을 친밀하게 알게 된다는 것이 예수 당시에는 새로운 개념이 아니었습니다. 예를 들어, 히브리어 성경에는 사무엘이 아이였을 때 그가 “아직 <strong>여호와</strong>를 알지 못”하였다는 말이 나옵니다. (<a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2002923/7/0">사무엘 첫째 3:7</a>) 이 말은 사무엘이 하느님에 대해 아는 것이 거의 없었다는 의미입니까? 아닙니다. 사무엘의 부모와 제사장들은 분명히 사무엘에게 많은 것을 가르쳤을 것입니다. 하지만, 한 학자에 의하면, 이 구절에서 사용된 히브리어 단어는 “매우 친밀하게 잘 아는 것을 가리키는 데 사용”할 수 있습니다. <span aria-hidden="true" class="pageNum" data-before-text="9" data-no="9" id="page9"></span>그 당시는 사무엘이 후에 여호와의 대변자로 섬길 때만큼 여호와를 친밀하게 알게 되기 전이었던 것입니다. 사무엘은 계속 성장해 가면서, 참으로 여호와를 알게 되었고 그분과 개인적으로 친밀한 관계를 맺게 되었습니다.—<a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/2002923/8/0">사무엘 첫째 3:19, 20</a>.</div></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="24" id="p24"><span class="txtSrcBullet"><strong>4.</strong> </span><strong>엘리의 집안에 대한 예언은 어떻게 성취되었습니까?</strong> (<a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/3/0">「통」 “엘리, I” 5-7항</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[「통」 “엘리, I” 5-7항]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="5"></span>세월이 어느 정도 흐른 뒤에 하느님의 한 예언자가 무서운 경고의 소식을 가지고 온다. 엘리의 집의 힘과 영향력이 잘려 나가서 그의 집에 노인이 없게 될 것이라는 소식이다. 그의 타락한 아들들은 한날에 죽을 것으로 정해진다. (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/6/0">삼첫 2:27-36</a>) 다름 아닌 어린 소년 사무엘을 통해서, 여호와께서는 엘리의 집에 대한 불리한 심판을 재확언하신다. (<a class="b" data-bid="8-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/7/0">삼첫 3:11-14</a>) 사무엘은 그 소식을 알리기를 두려워하지만, 엘리의 요청을 받고 알린다. 그러자 엘리는 순순히 수긍하면서 이렇게 말한다. “이는 <strong>여호와</strong>이시다. 그분의 눈에 선한 일을 하시기 바란다.”—<a class="b" data-bid="9-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/8/0">삼첫 3:15-18</a>.</div><div class="sb" data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="6"></span><strong>여호와께서 엘리의 집을 심판하시다</strong> 하느님의 말씀대로 징벌이 닥친다. 이스라엘은 블레셋 사람들과의 전쟁에서 4000명가량의 병사를 잃게 된다. 이스라엘 사람들은 실로에서 계약의 궤를 옮겨서 진영 안으로 가져오기로 결정하는데, 그렇게 하면 그들의 적들에게서 구출될 것이라고 생각하기 때문이다. 그러나 블레셋 사람들은 전투에 박차를 가한다. 이스라엘 사람들 삼만 명이 살육을 당한다. 계약의 궤를 빼앗긴다. 그곳에 궤와 함께 있던 홉니와 비느하스도 죽는다. 한 베냐민 사람이 전투 대열에서 달려 나와 엘리에게 보고를 한다. 눈이 멀고 몸이 쇠약한 98세 된 엘리는 길가의 자리에 앉아 있는데, 계약의 궤 때문에 그의 마음이 떨리고 있다. 궤를 빼앗겼다는 말을 듣고, 엘리는 뒤로 넘어져서 목이 부러져 죽는다.—<a class="b" data-bid="10-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/9/0">삼첫 4:2-18</a>.</div><div class="sb" data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="7"></span>엘리의 집에 대한 부가적인 징벌은 사울 왕의 손을 통해 닥쳤는데, 그는 무자비하게 놉의 제사장들 즉 비느하스의 아들 아히둡 계통의 엘리의 자손들을 살육하라고 명령하였다. (<a class="b" data-bid="11-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/10/0">삼첫 14:3;</a><a class="b" data-bid="11-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/10/1"> 22:11,</a><a class="b" data-bid="11-3" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/10/2"> 18</a>) 아히멜렉의 아들 아비아달만 그 대살육을 살아남아 다윗 통치 기간 전체에 걸쳐 제사장으로 계속 섬겼다. (<a class="b" data-bid="12-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/11/0">삼첫 22:20;</a><a class="b" data-bid="12-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/11/1"> 삼둘 19:11</a>) 하지만 아비아달도 반역 음모를 꾸민 아도니야에게 도움을 베풀었기 때문에 솔로몬에 의해 제사장 <span aria-hidden="true" class="pageNum" data-before-text="213" data-no="213" id="page213"></span>직분을 박탈당하였다. (<a class="b" data-bid="13-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/12/0">왕첫 1:7;</a><a class="b" data-bid="13-2" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/12/1"> 2:26, 27</a>) 그리하여 엘리의 집에 대한 여호와의 심판이 집행되었으며, 엘리의 자손은 대제사장 직분에서 영구적으로 축출되었다.—<a class="b" data-bid="14-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1200001290/13/0">삼첫 3:13, 14</a>.</div></td></tr></tbody></table></div>
+
+</li>
+</ol>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="26" id="p26"><span aria-hidden="true" class="pageNum" data-before-text="101" data-no="101" id="page101"></span><strong>교훈점 적용하기</strong></h2>
+<ul><li><p data-pid="27" id="p27">  청소년들은 다음과 같은 면에서 어떻게 사무엘을 본받을 수 있습니까?</p>
+<ul><li><p data-pid="28" id="p28">  순종하는 면 (<a class="b" data-bid="5-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/4/0">사무엘상 3:5</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 3:5]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-5-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7281">5 </a>엘리에게 달려가서 “저를 부르셔서 왔습니다” 하고 말했다. 그러나 엘리는 “나는 부르지 않았다. 가서 누워라” 하고 말했다. 그래서 그가 가서 누웠다. </span></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="30" id="p30">  예의와 존중심을 나타내는 면 (<a class="b" data-bid="6-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/5/0">사무엘상 3:6-10</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 3:6-10]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-6-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7282">6 </a>여호와께서 다시 “사무엘아!” 하고 부르셨다. 그러자 사무엘이 일어나 엘리에게 가서 “저를 부르셔서 왔습니다” 하고 말했다. 그러나 엘리는 “내 아들아, 나는 부르지 않았다. 다시 가서 누워라” 하고 말했다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-7-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7283">7 </a>(사무엘은 아직 여호와를 알지 못했고, 여호와의 말씀이 그에게 계시된 적이 없었다.)<a class="b" data-bid="81-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1001070113/80">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7284">8 </a>여호와께서 세 번째로 “사무엘아!” 하고 부르셨다. 그러자 그가 일어나 엘리에게 가서 “저를 부르셔서 왔습니다” 하고 말했다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-8-2">그제야 엘리는 여호와께서 소년을 부르고 계시다는 것을 알아차렸다. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-9-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7285">9 </a>그래서 엘리가 사무엘에게 말했다. “가서 누워 있어라. 그분이 너를 부르시거든 ‘여호와여, 말씀하십시오. 주의 종이 듣고 있습니다’라고 말해야 한다.” 사무엘은 가서 자기 처소에 누웠다.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v9-3-10-1"><a class="vl vx vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7286">10 </a>여호와께서 오셔서 거기에 서시고 전과 같이 “사무엘아, 사무엘아!” 하고 부르셨다. 그러자 사무엘이 “말씀하십시오. 주의 종이 듣고 있습니다” 하고 말했다. </span></div></td></tr></tbody></table></div>
+
+</li>
+<li><p data-pid="32" id="p32">  책임감 있게 행동하는 면 (<a class="b" data-bid="7-1" href="https://wol.jw.org/ko/wol/bc/r8/lp-ko/1102025921/6/0">사무엘상 3:15</a>) <span class="du-color--orange-700"><strong>삽화 다</strong></span></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[사무엘상 3:15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v9-3-15-1"><a class="vl vp" href="https://wol.jw.org/ko/wol/dx/r8/lp-ko/1001070113/7291">15 </a>사무엘은 아침까지 누워 있다가 여호와의 집의 문을 열었다. 사무엘은 그 환상을 엘리에게 알리기가 두려웠다. </span></td></tr></tbody></table></div>
+
+<div class="south_center" id="f5">
+<figure>
+<img alt="한 10대 청소년 형제가 왕국회관에서 청소용품의 재고를 확인하고 있습니다. 로비에서는 한 형제가 출판물을 진열하고 있고 한 자매가 청소기를 사용해 바닥을 청소하고 있습니다." class="south_center" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/520" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/521" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="59" id="p59"><span class="dc-screenReaderText"><strong>삽화</strong></span> <span class="du-bgColor--orange-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>다</strong></span></p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">한 10대 청소년 형제가 왕국회관에서 청소용품의 재고를 확인하고 있습니다. 로비에서는 한 형제가 출판물을 진열하고 있고 한 자매가 청소기를 사용해 바닥을 청소하고 있습니다.</td></tr></tbody></table></div></figure>
+</div>
+</li>
+</ul>
+</li>
+<li><p data-pid="34" id="p34">  청소년들이 용기 있게 말해야 할 어떤 상황이 있으며, 사무엘의 본은 그들에게 어떻게 도움이 됩니까?</p>
+
+</li>
+<li><p data-pid="36" id="p36">  당신은 다른 어떤 면에서 사무엘을 본받아 용기를 나타낼 수 있습니까?</p>
+
+</li>
+</ul>
+<h2 class="du-color--orange-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="38" id="p38"><strong>시야를 넓혀 생각해 보기</strong></h2>
+<ul><li><p data-pid="39" id="p39">  이 성경 기록을 통해 여호와에 대해 무엇을 배울 수 있을까?</p>
+
+</li>
+<li><p data-pid="41" id="p41">  이 성경 기록은 여호와의 목적과 어떤 관련이 있을까?</p>
+
+</li>
+<li><p data-pid="43" id="p43">  부활된 사무엘을 만나면 무엇을 물어볼까?</p>
+
+</li>
+</ul>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--warmGray-50 du-borderStyle-top--solid du-borderColor--orange-700 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--4 du-padding-bottom--8" id="tt90">
+<h2 class="du-color--orange-700 du-margin-top--0" data-pid="45" id="p45"><strong>더 찾아보기</strong></h2>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt92">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f6">
+<figure>
+<a class="dc-iconOverlay--play" data-video="webpubvid://?pub=jwb&amp;issue=202005&amp;track=3" href="https://www.jw.org/finder?lank=pub-jwb_202005_3_VIDEO&amp;wtlocale=KO"><img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/522" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/523" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt93">
+<p data-pid="46" id="p46">청소년과 성인들이 옳은 일을 하기 위해 용기를 내야 할 어떤 상황이 있습니까?</p>
+<p data-pid="47" id="p47"><a data-video="webpubvid://?pub=jwb&amp;issue=202005&amp;track=3&amp;langwritten=KO" href="https://www.jw.org/finder?lank=pub-jwb_202005_3_VIDEO&amp;wtlocale=KO"><strong><em>이 사람들을 본받으십시오—사무엘</em> (4:53)</strong></a></p>
+</div>
+</div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Video Transcript] 이 사람들을 본받으십시오—사무엘 (video duration: 4:53)</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px">사무엘은 여호와께서 말씀하시는 걸 들었을 때 겨우 제 나이 또래였죠. 사무엘은 엘리를 존경했지만, 여호와의 표준을 지지해야 했습니다. 저도 그렇게 해야 할 때가 올 줄은 몰랐어요. 전 형을 사랑했고 언제나 형처럼 되고 싶었죠. 그런데 형이 학교 친구들과 어울려 놀 때 찍은 사진들을 보니까 형은 이중생활을 하고 있었어요.</div><div style="margin-top: 0; margin-bottom: 8px">형을 곤란하게 만들고 싶진 않았어요. 하지만 가만히 있으면 안 된다는 걸 알았죠. 형한테 부모님께 말씀드리라고 했어요. 형은 절대 말하지 말라고 했죠. 사무엘은 용기 있게 “아무것도 숨기지 않았습니다.” 그리고 ‘여호와께서 사무엘과 함께 계셨어요.’</div><div style="margin-top: 0; margin-bottom: 8px"><em>[2:03]</em></div><div style="margin-top: 0; margin-bottom: 8px">이 일을 숨길 순 없었죠. 부모님께 말씀드리기가 쉽진 않았어요. 그래도 그게 옳은 일이었습니다. 물론, 대니가 자랑스러웠죠. 하지만 ... ... 그땐 좀 정신이 없었어요. 혹시 대니가 오해한 건 아닐까 하고 생각했어요. 무슨 일이 있었는지 알아야 했습니다.</div><div style="margin-top: 0; margin-bottom: 8px">그 애를 도와주고 싶었어요. 이런 일이 생기니까 자책감이 많이 들었습니다. 그때 사무엘의 본을 생각해 봤어요. 사무엘, 우리 말을 들어 보십시오. 당신은 나이가 들었고, 아들들은 당신 같지 않다고요. 속이고, 뇌물을 받아요. 여호와의 규칙을 구부립니다.</div><div style="margin-top: 0; margin-bottom: 8px">자기들 마음대로요. 충실한 사무엘도 아들들이 여호와의 표준에서 빗나갔어요. 우린 아들을 돕고 싶었습니다. 사무엘이 흔들림없이 계속 충실했고 여호와께서 그의 곁에 계셨던 것처럼, 우리도 여호와의 방식으로 모든 일을 한다면 그분이 계속 우리와 함께하실 것입니다.</div></td></tr></tbody></table></div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Video Transcript] 이 사람들을 본받으십시오—사무엘 (video duration: 4:53)</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px">사무엘은 여호와께서 말씀하시는 걸 들었을 때 겨우 제 나이 또래였죠. 사무엘은 엘리를 존경했지만, 여호와의 표준을 지지해야 했습니다. 저도 그렇게 해야 할 때가 올 줄은 몰랐어요. 전 형을 사랑했고 언제나 형처럼 되고 싶었죠. 그런데 형이 학교 친구들과 어울려 놀 때 찍은 사진들을 보니까 형은 이중생활을 하고 있었어요.</div><div style="margin-top: 0; margin-bottom: 8px">형을 곤란하게 만들고 싶진 않았어요. 하지만 가만히 있으면 안 된다는 걸 알았죠. 형한테 부모님께 말씀드리라고 했어요. 형은 절대 말하지 말라고 했죠. 사무엘은 용기 있게 “아무것도 숨기지 않았습니다.” 그리고 ‘여호와께서 사무엘과 함께 계셨어요.’</div><div style="margin-top: 0; margin-bottom: 8px"><em>[2:03]</em></div><div style="margin-top: 0; margin-bottom: 8px">이 일을 숨길 순 없었죠. 부모님께 말씀드리기가 쉽진 않았어요. 그래도 그게 옳은 일이었습니다. 물론, 대니가 자랑스러웠죠. 하지만 ... ... 그땐 좀 정신이 없었어요. 혹시 대니가 오해한 건 아닐까 하고 생각했어요. 무슨 일이 있었는지 알아야 했습니다.</div><div style="margin-top: 0; margin-bottom: 8px">그 애를 도와주고 싶었어요. 이런 일이 생기니까 자책감이 많이 들었습니다. 그때 사무엘의 본을 생각해 봤어요. 사무엘, 우리 말을 들어 보십시오. 당신은 나이가 들었고, 아들들은 당신 같지 않다고요. 속이고, 뇌물을 받아요. 여호와의 규칙을 구부립니다.</div><div style="margin-top: 0; margin-bottom: 8px">자기들 마음대로요. 충실한 사무엘도 아들들이 여호와의 표준에서 빗나갔어요. 우린 아들을 돕고 싶었습니다. 사무엘이 흔들림없이 계속 충실했고 여호와께서 그의 곁에 계셨던 것처럼, 우리도 여호와의 방식으로 모든 일을 한다면 그분이 계속 우리와 함께하실 것입니다.</div></td></tr></tbody></table></div>
+<div class="dc-columns-desktopOnly du-margin-top--8" id="tt95">
+<div class="dc-column-width--oneQuarter du-margin-inlineEnd-desktopOnly--4" id="f7">
+<figure>
+<a href="https://www.jw.org/finder?wtlocale=KO&amp;docid=502016134"><img alt="" class="suppressZoom" data-img-small-src="/ko/wol/mp/r8/lp-ko/wcg/2025/524" src="https://wol.jw.org/ko/wol/mp/r8/lp-ko/wcg/2025/525" style="max-width: min(100%, 700px); height: auto;"/></a>
+</figure>
+</div>
+<div class="dc-column-width--threeQuarters du-margin-top-mobileOnly--4 du-margin-children--0" id="tt96">
+<p data-pid="48" id="p48">주위 사람들이 하느님을 존중하지 않았는데도 어린 사무엘은 올바른 선택을 했습니다.</p>
+<p data-pid="49" id="p49"><a href="https://wol.jw.org/ko/wol/pc/r8/lp-ko/1102025921/4/0"><strong>“사무엘이 여호와를 섬기기로 결심하다”</strong> (「웹만성」 기사 15)</a></p>
+</div>
+</div><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[“사무엘이 여호와를 섬기기로 결심하다” (「웹만성」 기사 15)]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="featureTtl" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><strong>만화로 배우는 성경 이야기</strong></div><h1 data-pid="2" id="p2"><span aria-hidden="true" class="pageNum" data-before-text="15" data-no="15" id="page15"></span><strong>사무엘이 여호와를 섬기기로 결심하다</strong></h1><div data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="1"></span>주위 사람들이 하느님을 존중하지 않았는데도 어린 사무엘은 어떻게 했나요?</div><div data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="2"></span>만화로 배우는 이 이야기를 다운로드해서 읽거나 인쇄해서 읽어 보세요.</div><div data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><a data-online-link="https://www.jw.org/finder?wtlocale=KO&amp;docid=502016134" href="https://wol.jw.org/wol/webpubdl?docid=502016134&amp;lang=KO&amp;track=1">다운로드</a></div></td></tr></tbody></table></div>
+</div>
+</div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="용기 있게 하느님과 함께 걸으십시오 {StartingPageNumber}-{EndingPageNumber}면"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="용기 있게 하느님과 함께 걸으십시오 {PageNumber}면"/>
+<input id="documentDescription" type="hidden" value="용기 있게 하느님과 함께 걸으십시오"/>
+<input id="englishSym" type="hidden" value="wcg"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="wcg"/>
+<input id="chapNo" type="hidden" value="21"/>
+<input id="issue" type="hidden" value=""/>
+<input id="docId" type="hidden" value="1102025921"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=KO&amp;docid=1102025921&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="여호와의 말씀을 용기 있게 전한 소년"/>
+<input id="parentTitle" type="hidden" value="용기 있게 하느님과 함께 걸으십시오"/>
+<input id="contentThumbnail" type="hidden" value="/ko/wol/d/r8/lp-ko/1102025921/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>

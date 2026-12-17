@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1.0">
+    <title>December 21-27 — Watchtower ONLINE LIBRARY</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📚️</text></svg>'>
+    <link rel="stylesheet" type="text/css" href="css/media-player.css">
+    <link rel="stylesheet" type="text/css" href="css/+0+61168f8ef805085f5a3c0118b14679f74c9e62a4.css">
+    <link rel="stylesheet" type="text/css" href="css/+1+f8319dd08c749624466cb777b7d528e1a42d7368.css">
+    <link rel="stylesheet" type="text/css" href="css/+2+5d2eb5ef7c9596dbff2d788068e17d032a133431.css">
+    <link rel="stylesheet" type="text/css" href="css/+3+aee75b6d2adccad654b2fadcb546843cb5e22ec3.css">
+    <link rel="stylesheet" type="text/css" href="css/+4+8e88767df25ab64a01fbca78b3da690fc156253d.css">
+    <style>
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'jw-icons-all';
+            src: url('fonts/jw-icons-all-ad2eb6a.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @media screen and (min-width: 600px) {
+            .document, .bible {
+                max-width: 600px;
+                margin: 0 auto;
+                padding: 16px 50px 80px;
+            }
+            .document .dc-bleedToArticleEdge, .bible .dc-bleedToArticleEdge {
+                margin-left: -50px;
+                margin-right: -50px;
+            }
+            .document .dc-paddingToContentEdge, .bible .dc-paddingToContentEdge {
+                padding-left: 50px;
+                padding-right: 50px;
+            }
+        }
+        #content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 0px;
+        }
+        .inserted-reference {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            background-color: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            font-size: 0.95em;
+        }
+        .inserted-reference-header {
+            margin: 0;
+            padding: 4px 16px;
+            background-color: #e2e6ea;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        .inserted-reference-header a, .note-card-header a {
+            font-weight: bold;
+            text-decoration: none;
+            color: #1a73e8;
+        }
+        .inserted-reference-header a:hover, .note-card-header a:hover {
+            text-decoration: underline;
+        }
+        .inserted-reference > *:not(.inserted-reference-header) {
+            margin: 12px 16px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .image-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-style: italic;
+            text-align: left;
+            max-width: 100%;
+        }
+        
+        /* Custom Lightbox Styles */
+        .custom-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            /* user-select: none; */
+            /* -webkit-user-select: none; */
+        }
+        .custom-lightbox.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        .custom-lightbox-content {
+            position: relative;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-lightbox-img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            background-color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .custom-lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+            color: #fff;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10002;
+            transition: transform 0.2s ease;
+        }
+        .custom-lightbox-close:hover {
+            transform: scale(1.1);
+        }
+        .custom-lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.7);
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.2s ease, transform 0.2s ease;
+            padding: 20px;
+        }
+        .custom-lightbox-nav:hover {
+            color: #fff;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .custom-lightbox-prev {
+            left: 0px;
+        }
+        .custom-lightbox-next {
+            right: 0px;
+        }
+        .custom-lightbox-caption {
+            color: #ccc;
+            margin-top: 15px;
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 80%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body, #content {
+                background-color: #202124 !important;
+                color: #e2e8f0;
+            }
+            .document, .bible, .article, #article {
+                background-color: #282a2d !important;
+                color: #e2e8f0;
+            }
+            .scalableui, .bodyTxt {
+                background-color: transparent !important;
+                color: #e2e8f0;
+            }
+            .du-bgColor--bgSecondary, .du-bgColor--warmGray-50,
+            [class*="du-bgColor--bgSecondary"], [class*="du-bgColor--warmGray-"],
+            #tt9, .document #tt9, body #tt9,
+            .document [class*="du-bgColor--bgSecondary"], body [class*="du-bgColor--bgSecondary"],
+            .document [class*="du-bgColor--warmGray-"], body [class*="du-bgColor--warmGray-"] {
+                background-color: #35373b !important;
+                color: #e2e8f0 !important;
+            }
+            .du-borderColor--borderDefault, hr {
+                border-color: #44474c !important;
+            }
+            .du-color--teal-700 {
+                color: #2dd4bf !important;
+            }
+            h1, h2, h3, h4, h5, h6, strong {
+                color: #f8fafc;
+            }
+            a, a.b, a.vl, a.fn, a:visited {
+                color: #60a5fa;
+            }
+            a:hover, a.b:hover, a.vl:hover, a.fn:hover {
+                color: #93c5fd;
+            }
+            .du-color--textSubdued, .pageNum, .themeScrp {
+                color: #9ca3af !important;
+            }
+            .inserted-reference {
+                background-color: #303236;
+                border: 1px solid #44474c;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .inserted-reference-header {
+                background-color: #26282b;
+                border-bottom: 1px solid #44474c;
+                color: #d1d5db;
+            }
+            .inserted-reference-header a {
+                color: #60a5fa;
+            }
+            .inserted-reference-header a:hover {
+                color: #93c5fd;
+            }
+            .note-card-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+                box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            .note-card-header {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #d1d5db !important;
+            }
+            .note-card-header a {
+                color: #60a5fa !important;
+            }
+            .note-card-body {
+                color: #e2e8f0 !important;
+            }
+            .box-supplement-table {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .box-supplement-table th {
+                background-color: #26282b !important;
+                border-bottom-color: #44474c !important;
+                color: #f8fafc !important;
+            }
+            .box-supplement-table th h1, .box-supplement-table th h2,
+            .box-supplement-table th h3, .box-supplement-table th h4,
+            .box-supplement-table th strong, .box-supplement-table th p {
+                color: #f8fafc !important;
+            }
+            .box-supplement-table td {
+                color: #e2e8f0 !important;
+            }
+            .image-caption {
+                color: #9ca3af;
+            }
+            .custom-lightbox-img {
+                background-color: #282a2d;
+            }
+            .custom-lightbox-caption {
+                color: #e2e8f0;
+            }
+            .gems-global-controls {
+                background-color: #303236 !important;
+                border-color: #44474c !important;
+            }
+            .gems-global-controls button {
+                background-color: #3a3d42 !important;
+                border: 1px solid #4f5358 !important;
+                color: #e2e8f0 !important;
+            }
+            .gems-global-controls button:hover {
+                background-color: #484c52 !important;
+                color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body  class="showRuby cc-theme--light DynamicLayout">
+    <div id="content" class="content">
+        <article class="article document html5 pub-mwb docId-202026408 pub-mwb26 pub-mwb pub-mwb26 docClass-106 jwac showRuby ml-E ms-ROMAN dir-ltr includeSecondaryNav" data-lang="E" dir="ltr" id="article" lang="en" role="article">
+<div class="scalableui">
+<header>
+<h1 class="du-fontSize--basePlus2 du-color--textSubdued" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="12" data-no="12" id="page12"></span>DECEMBER 21-27</h1>
+<h2 class="du-fontSize--base du-margin-top--2 du-margin-top-desktopOnly--4" data-pid="2" id="p2"><a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/0/0"><strong>EZEKIEL 7-8</strong></a></h2>
+</header>
+<div class="bodyTxt">
+<h3 class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-horizontal--8 du-fontSize--base du-borderStyle-top--solid du-borderColor--borderDefault du-borderWidth--2 du-padding-top--4 du-padding-top-desktopOnly--5" data-pid="3" id="p3"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/0/0"><strong>Song 128</strong></a> <strong>and Prayer | Opening Comments</strong> <span class="du-fontWeight--normal">(1 min.)</span></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Song 128]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="157" data-no="157" id="page157"></span><strong>SONG 128</strong></p>
+<h1 data-pid="2" id="p2"><strong>Enduring to the End</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016928/0/0">Matthew 24:13</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">God’s Word and all it promises</p>
+<p class="sz" data-pid="5" id="p5">Give reason to endure.</p>
+<p class="sp" data-pid="6" id="p6">The things you’ve learned and come to love</p>
+<p class="sz" data-pid="7" id="p7">Are all well-founded and sure.</p>
+<p class="sp" data-pid="8" id="p8">Be stabilized in holy faith,</p>
+<p class="sz" data-pid="9" id="p9">Keeping God’s day close in mind.</p>
+<p class="sp" data-pid="10" id="p10">Stand firm in your integrity;</p>
+<p class="sz" data-pid="11" id="p11">By tests you will be refined.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="12" id="p12">Maintain the love you had at first,</p>
+<p class="sz" data-pid="13" id="p13">Which somehow could be lost.</p>
+<p class="sp" data-pid="14" id="p14">Despite the trials you will meet,</p>
+<p class="sz" data-pid="15" id="p15">Endure no matter the cost.</p>
+<p class="sp" data-pid="16" id="p16">Whatever test may come your way,</p>
+<p class="sz" data-pid="17" id="p17">Never yield to doubt or fear.</p>
+<p class="sp" data-pid="18" id="p18">Jehovah will provide escape,</p>
+<p class="sz" data-pid="19" id="p19">Our God ever will be near.</p>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="20" id="p20"><span aria-hidden="true" class="pageNum" data-before-text="158" data-no="158" id="page158"></span>All those enduring to the end</p>
+<p class="sz" data-pid="21" id="p21">Are those who will be saved.</p>
+<p class="sp" data-pid="22" id="p22">The book of life will list their names,</p>
+<p class="sz" data-pid="23" id="p23">A record clearly engraved.</p>
+<p class="sp" data-pid="24" id="p24">So let endurance be your aim;</p>
+<p class="sz" data-pid="25" id="p25">Let it have its work complete.</p>
+<p class="sp" data-pid="26" id="p26">Jehovah’s favor you will know;</p>
+<p class="sz" data-pid="27" id="p27">With joy you will be replete.</p>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="28" id="p28">(See also <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016928/1/0">Heb. 6:19;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016928/1/1"> Jas. 1:4;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016928/1/2"> 2 Pet. 3:12;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016928/1/3"> Rev. 2:4</a>.)</p>
+</div>
+<p class="sb" data-pid="29" id="p29"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+<div class="du-fontSize--basePlus2 dc-icon--gem dc-icon-layout--top dc-icon-bgColor--teal-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-margin-top--8 du-margin-bottom--2" id="tt7">
+<h2 class="du-fontSize--base du-color--teal-700 du-margin-vertical--0" data-pid="4" id="p4"><strong>TREASURES FROM GOD’S WORD</strong></h2>
+</div>
+<div class="dc-bleedToArticleEdge dc-paddingToContentEdge du-bgColor--bgSecondary du-margin-top--8 du-padding-top--8 du-padding-bottom--4" id="tt9">
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-vertical--0" data-pid="5" id="p5"><strong>1. Jehovah’s Day Will Come on Time</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt11">
+<div class="du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt12">
+<p data-pid="6" id="p6">(10 min.)</p>
+</div>
+<p data-pid="7" id="p7">Jehovah is a precise Timekeeper (<a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/1/0">Eze 7:3</a>; <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/1/0"><em>rr</em> 66-68 ¶13-15</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eze 7:3]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v26-7-3-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20696">3 </a>The end is now upon you, and I will unleash my anger against you, and I will judge you according to your ways and call you to account for all your detestable deeds. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[rr 66-68 ¶13-15]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="sb" data-pid="20" data-rel-pid="[41]" id="p20" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="13"><strong><sup>13</sup></strong></span> Besides foretelling <em>how</em> Jerusalem would be destroyed, Ezekiel also acted out <em>when</em> that would happen. Ezekiel was told <span aria-hidden="true" class="pageNum" data-before-text="67" data-no="67" id="page67"></span>by Jehovah to lie on his left side for 390 days and on his right side for 40 days. Each day represented a year. <strong>(Read</strong> <a class="b" data-bid="22-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/21/0"><strong>Ezekiel 4:4-6;</strong></a><a class="b" data-bid="22-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/21/1"> Num. 14:34</a>) That enactment, which Ezekiel must have performed for only a part of each day, pointed to the exact year of Jerusalem’s destruction. The 390 years of Israel’s error evidently began in 997 B.C.E., the year that the 12-tribe kingdom was divided into two parts. (<a class="b" data-bid="23-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/22/0">1 Ki. 12:12-20</a>) The 40 years of Judah’s sin likely began in 647 B.C.E., which was the year that Jeremiah was commissioned as a prophet to warn the kingdom of Judah, in clear-cut terms, about its coming destruction. (<a class="b" data-bid="24-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/23/0">Jer. 1:1, 2,</a><a class="b" data-bid="24-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/23/1"> 17-19;</a><a class="b" data-bid="24-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/23/2"> 19:3, 4</a>) Thus, both time periods would end in 607 B.C.E., the exact year in which Jerusalem fell and was destroyed, just as Jehovah had foretold.<a class="fn" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102017166/1" id="footnotesource2">b</a><em> (Footnote: By allowing the destruction of Jerusalem, Jehovah expressed his judgment against not only the two-tribe kingdom of Judah but also the ten-tribe kingdom of Israel. (Jer. 11:17; Ezek. 9:9, 10) See Insight on the Scriptures, Vol. 1, p. 462, “Chronology​—From 997 B.C.E. to Desolation of Jerusalem.”)</em></div><div class="sb" data-pid="21" data-rel-pid="[42]" id="p21" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="14"><strong><sup>14</sup></strong></span> At the time that Ezekiel received the prophecy of the 390 days and the 40 days, he may not have discerned the <span aria-hidden="true" class="pageNum" data-before-text="68" data-no="68" id="page68"></span>exact year of Jerusalem’s end. Nevertheless, in the years leading up to its destruction, he repeatedly warned the Jews that Jehovah’s judgment was coming. “The end is <em>now</em> upon you,” he proclaimed. <strong>(Read</strong> <a class="b" data-bid="25-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/24/0"><strong>Ezekiel 7:3,</strong></a><a class="b" data-bid="25-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/24/1"> <strong>5-10</strong></a><strong>.)</strong> Ezekiel had no doubt that Jehovah would prove to be an exact timekeeper. (<a class="b" data-bid="26-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/25/0">Isa. 46:10</a>) The prophet also foretold what events would precede the destruction of Jerusalem: “There will come disaster upon disaster.” Those events, in turn, would lead up to the breakdown of social, religious, and governmental structures.​—<a class="b" data-bid="27-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/26/0">Ezek. 7:11-13,</a><a class="b" data-bid="27-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/26/1"> 25-27</a>.</div><div class="sb" data-pid="22" data-rel-pid="[43]" id="p22" style="margin-top: 0; margin-bottom: 8px"><span class="parNum" data-pnum="15"><strong><sup>15</sup></strong></span> A few years after Ezekiel proclaimed Jerusalem’s fall, the prophecy began to be fulfilled. In 609 B.C.E., Ezekiel learned that the attack against Jerusalem had begun. At that time, the sound of the trumpet summoned the inhabitants to defend their city, but as Ezekiel had foretold, “no one” was “going to the battle.” (<a class="b" data-bid="28-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/27/0">Ezek. 7:14</a>) Jerusalem’s inhabitants did not rally to the city’s defense to fight the Babylonian invaders. Some Jews may have thought that Jehovah would come to their rescue. He had done so before when the Assyrians had threatened to take Jerusalem and an angel of Jehovah had destroyed most of their army. (<a class="b" data-bid="29-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/28/0">2 Ki. 19:32</a>) But no angelic help arrived this time. Before long, the besieged city resembled a “cooking pot” that was put “on the fire,” and its inhabitants were caught like “pieces of meat” inside the pot. (<a class="b" data-bid="30-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/29/0">Ezek. 24:1-10</a>) After an agonizing siege that lasted 18 months, Jerusalem was destroyed.</div></td></tr></tbody></table></div>
+<p data-pid="8" id="p8">When Jehovah’s set time arrived, the Israelites had not changed their detestable ways, so he acted against them (<a class="b" data-bid="3-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/2/0">Eze 7:4,</a><a class="b" data-bid="3-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/2/1"> 10</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eze 7:4,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v26-7-4-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20697">4 </a>My eye will not feel sorry for you; nor will I feel compassion,<a class="b" data-bid="137-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/136">+</a> for I will bring upon you the results of your own ways, and you will suffer the consequences of your detestable deeds.<a class="b" data-bid="138-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/137">+</a> And you will have to know that I am Jehovah.’<a class="b" data-bid="139-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/138">+</a></span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[10]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v26-7-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20703">10 </a>“‘Look, the day! Look, it is coming!<a class="b" data-bid="146-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/145">+</a> Your turn<a class="fn" data-fnid="38" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/37" id="footnotesource38">*</a><em> (Footnote: Or possibly, “The garland.”)</em> has come; the rod has blossomed and presumptuousness has sprouted. </span></td></tr></tbody></table></div>
+<p data-pid="9" id="p9">Knowing that Jehovah’s day will come on time moves us to make wise use of our time (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/2/0"><em>rr</em> 70 ¶19</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[rr 70 ¶19]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="parNum" data-pnum="19"><strong><sup>19</sup></strong></span> In summary, what are some of the ways that Ezekiel’s prophetic statements about the fall of Jerusalem affect us today? They remind us that the time still available for helping others to become God’s servants is limited. Hence, we carry out the disciple-making work with urgency. We rejoice greatly when honesthearted individuals begin to worship our Father, Jehovah. However, even to those who do not take that step, we continue to give the warning that Ezekiel gave to the people in his day: “The end is now upon you.” (<a class="b" data-bid="40-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/39/0">Ezek. 3:19,</a><a class="b" data-bid="40-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/39/1"> 21;</a><a class="b" data-bid="40-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/39/2"> 7:3</a>) At the same time, we are determined to maintain our trust in Jehovah and to keep his pure worship first and foremost in our life.​—<a class="b" data-bid="41-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/40/0">Ps. 52:7, 8;</a><a class="b" data-bid="41-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/40/1"> Prov. 11:28;</a><a class="b" data-bid="41-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102017166/40/2"> Matt. 6:33</a>.</td></tr></tbody></table></div>
+</div>
+<div class="du-margin-top--8" id="f1">
+<figure>
+<img alt="A brother conducts a Bible study with a convenience store worker late at night." data-img-small-src="/en/wol/mp/r1/lp-e/mwb26/2026/468" src="https://wol.jw.org/en/wol/mp/r1/lp-e/mwb26/2026/469" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption">
+<p data-pid="44" id="p44">We use our time wisely when we preach at the times when we are most likely to find people</p>
+</figcaption>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">A brother conducts a Bible study with a convenience store worker late at night.</td></tr></tbody></table></div></figure>
+</div>
+</div>
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-top--8 du-margin-bottom--0" data-pid="10" id="p10"><strong>2. Spiritual Gems</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt14">
+<div class="du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt15">
+<p data-pid="11" id="p11">(10 min.)</p>
+</div>
+<ul class="du-listStyleType--none du-padding-inlineStart--0"><li><p data-pid="12" id="p12"><a class="b" data-bid="4-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/3/0">Eze 7:19</a>​—In what sense will this prophecy be fulfilled, and what is the lesson for us? (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/3/0"><em>w24.09</em> 11 ¶14</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eze 7:19]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v26-7-19-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20712">19 </a>“‘They will throw their silver into the streets, and their gold will become abhorrent to them. Neither their silver nor their gold will be able to save them in the day of Jehovah’s fury.<a class="b" data-bid="157-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/156">+</a> They<a class="fn" data-fnid="44" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/43" id="footnotesource44">*</a><em> (Footnote: Or “Their souls.”)</em> will not be satisfied, nor will they fill their stomachs, for it<a class="fn" data-fnid="45" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/44" id="footnotesource45">*</a><em> (Footnote: That is, their silver and their gold.)</em> has become a stumbling block causing their error. </span></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[w24.09 11 ¶14]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="parNum" data-pnum="14"><strong><sup>14</sup></strong></span> We will be motivated to reject materialism if we have strong faith that the end of the present system of things is imminent. People will, in effect, “throw their silver into the streets” because they will realize that “neither their silver nor their gold will be able to save them in the day of Jehovah’s fury.” (<a class="b" data-bid="25-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2024561/24/0">Ezek. 7:19</a>) Rather than focus on accumulating as much money as we can, we need to make decisions that help us to live simple yet balanced lives. That includes resisting the temptation to take on unnecessary debt or to get bogged down caring for many material things. We will also carefully avoid becoming overly attached to the possessions we already have. (<a class="b" data-bid="26-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2024561/25/0">Matt. 6:19,</a><a class="b" data-bid="26-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/2024561/25/1"> 24</a>) Our faith may be tested with regard to material things and other matters <span aria-hidden="true" class="pageNum" data-before-text="12" data-no="12" id="page12"></span>as we wait for the end of this system to come.</td></tr></tbody></table></div>
+
+</li>
+<li class="du-margin-top--8"><p data-pid="14" id="p14">What spiritual gems from this week’s Bible reading would you like to share?</p>
+
+</li>
+</ul>
+</div>
+<h3 class="du-fontSize--base du-color--teal-700 du-margin-top--8 du-margin-bottom--0" data-pid="16" id="p16"><strong>3. Bible Reading</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt28">
+<p data-pid="17" id="p17">(4 min.) <a class="b" data-bid="5-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/4/0">Eze 8:7-18</a> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/4/0"><em>th</em> study 2</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eze 8:7-18]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-7-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20727">7 </a>Then he brought me to the entrance of the courtyard, and when I looked, I saw a hole in the wall. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-8-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20728">8 </a>He said to me: “Son of man, please bore through the wall.” So I bored through the wall, and I saw an entryway. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-9-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20729">9 </a>He said to me: “Go in and see the evil, detestable things that they are doing here.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-10-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20730">10 </a>So I went in and looked, and I saw all sorts of images of creeping things and loathsome beasts<a class="b" data-bid="180-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/179">+</a> and all the disgusting idols<a class="fn" data-fnid="56" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/55" id="footnotesource56">*</a><em> (Footnote: The Hebrew term may be related to a word for “dung” and is used as an expression of contempt.)</em> of the house of Israel;<a class="b" data-bid="181-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/180">+</a> they were carved on the wall all around. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-11-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20731">11 </a>And 70 of the elders of the house of Israel were standing before them, with Ja·az·a·niʹah the son of Shaʹphan<a class="b" data-bid="182-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/181">+</a> standing among them. Each one had his censer in his hand, and the perfumed cloud of incense was ascending.<a class="b" data-bid="183-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/182">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-12-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20732">12 </a>He said to me: “Son of man, do you see what the elders of the house of Israel are doing in the darkness, each one in the inner rooms where his idols are displayed?<a class="fn" data-fnid="57" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/56" id="footnotesource57">*</a><em> (Footnote: Or “in the inner rooms of his showpiece?”)</em> For they are saying, ‘Jehovah is not seeing us. Jehovah has left the land.’”<a class="b" data-bid="184-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/183">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-13-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20733">13 </a>And he went on to say to me: “You will see detestable things that are even more terrible that they are doing.” </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-14-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20734">14 </a>So he brought me to the entrance of the north gate of the house of Jehovah, and there I saw women sitting and weeping over the god Tamʹmuz.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-15-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20735">15 </a>And he further said to me: “Do you see this, O son of man? You will see detestable things that are even more terrible than these.”<a class="b" data-bid="185-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/184">+</a> </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-16-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20736">16 </a>So he brought me to the inner courtyard of the house of Jehovah.<a class="b" data-bid="186-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/185">+</a> There at the entrance of the temple of Jehovah, between the porch and the altar, were about 25 men with their backs to the temple of Jehovah and their faces to the east; they were bowing down to the sun in the east.<a class="b" data-bid="187-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/186">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-17-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20737">17 </a>He said to me: “Son of man, do you see this? Is it a trivial thing for the house of Judah to do these detestable things, to fill the land with violence<a class="b" data-bid="188-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/187">+</a> and keep offending me? Here they are thrusting out the branch<a class="fn" data-fnid="58" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070130/57" id="footnotesource58">*</a><em> (Footnote: Apparently a branch used in idolatrous worship.)</em> to my nose. </span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v26-8-18-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20738">18 </a>So I will act in rage. My eye will not feel sorry; nor will I feel compassion.<a class="b" data-bid="189-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/188">+</a> Even though they cry out loudly in my ears, I will not hear them.”<a class="b" data-bid="190-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/189">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[th study 2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="5" data-no="5" id="page5"></span><strong>STUDY 2</strong></p>
+<h1 data-pid="2" id="p2"><strong>Conversational Manner</strong></h1>
+</header>
+<div class="bodyTxt">
+<div class="west_left eighth suppressZoom" id="f1">
+<figure>
+<img alt="Cited scripture" class="west_left eighth suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/th/2018/25" height="104" src="https://wol.jw.org/en/wol/mp/r1/lp-e/th/2018/26" width="150"/>
+</figure>
+</div>
+<h2 data-pid="3" id="p3"><a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102018442/0/0"><strong>2 Corinthians 2:17</strong></a></h2>
+<div class="grpItems du-clearfix"><p data-pid="4" id="p4"><strong>SUMMARY:</strong> Speak in a natural, sincere way that conveys how you feel about the topic and your listeners.</p>
+<table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Embedded Video]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/4/0" style="display: block;" target="_blank"><img src="https://wol.jw.org/en/wol/mp/r1/lp-e/th/2018/31" style="display: block; margin: 0 auto; max-width: min(100%, 700px); height: auto;"/></a></td></tr></tbody></table>
+<h2 data-pid="5" id="p5"><strong>HOW TO DO IT:</strong></h2>
+</div><ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="6" id="p6"> <strong>Prepare prayerfully and carefully.</strong> Pray for help to concentrate, not on yourself, but on your message. Fix in your mind the main points you need to convey. Express thoughts in your own words; do not simply recite expressions word for word as they appear in print.</p>
+<table class="box-supplement-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; background-color: #f1f3f5; border-top: 1px solid #a7a7a7; border-left: 1px solid #a7a7a7; border-right: 1px solid #a7a7a7; border-bottom: 1px solid #a7a7a7; border-radius: 0px;"><tbody><tr><td style="padding: 15px 33px 30px; font-size: 1.2em; line-height: 1.5; color: #212529; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; border-top-left-radius: 0px; border-top-right-radius: 0px;"><div class="grpItems imgWestEighth"><div class="west_left eighth suppressZoom" id="f2">
+<figure>
+<img alt="Practical tip" class="west_left eighth suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/th/2018/27" height="104" src="https://wol.jw.org/en/wol/mp/r1/lp-e/th/2018/28" width="150"/>
+</figure>
+</div>
+<p data-pid="7" id="p7">If you plan to read from the Bible or another publication, get to know the passage well so that your reading will be fluent. If people are quoted, read their words with feeling, without being overly dramatic.</p>
+</div></td></tr></tbody></table>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="8" id="p8"> <strong>Speak from the heart.</strong> Think about why your listeners need to hear the message. Focus on them. Then your posture, gestures, and facial expressions will convey warm sincerity and friendliness.</p>
+<table class="box-supplement-table" style="width: 100%; border-collapse: separate; border-spacing: 0; margin: 16px 0; background-color: #f1f3f5; border-top: 1px solid #a7a7a7; border-left: 1px solid #a7a7a7; border-right: 1px solid #a7a7a7; border-bottom: 1px solid #a7a7a7; border-radius: 0px;"><tbody><tr><td style="padding: 15px 33px 30px; font-size: 1.2em; line-height: 1.5; color: #212529; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; border-top-left-radius: 0px; border-top-right-radius: 0px;"><div class="grpItems imgWestEighth"><div class="west_left eighth suppressZoom" id="f3">
+<figure>
+<img alt="Practical tip" class="west_left eighth suppressZoom" data-img-small-src="/en/wol/mp/r1/lp-e/th/2018/29" height="104" src="https://wol.jw.org/en/wol/mp/r1/lp-e/th/2018/30" width="150"/>
+</figure>
+</div>
+<p data-pid="9" id="p9">Do not confuse naturalness with casualness. Maintain the dignity of your message by using clear speech and proper grammar.</p>
+</div></td></tr></tbody></table>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="10" id="p10"> <strong>Look at your listeners.</strong> Maintain eye contact where it is not offensive to do so. When you give a discourse, look at one individual in the audience at a time, rather than looking at or scanning over the entire group.</p>
+</li>
+</ul>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<div class="dc-icon--wheat dc-icon-layout--top dc-icon-bgColor--gold-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-fontSize--basePlus2 du-borderStyle-bottom--solid du-borderColor--borderDefault du-borderWidth--1 du-margin-top--12 du-margin-bottom--2 du-padding-bottom--2" id="tt29">
+<h2 class="du-fontSize--base du-color--gold-700 du-margin-vertical--0" data-pid="18" id="p18"><strong>APPLY YOURSELF TO THE FIELD MINISTRY</strong></h2>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="19" id="p19"><strong>4. Starting a Conversation</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt32">
+<p data-pid="20" id="p20">(3 min.) HOUSE TO HOUSE. (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/5/0"><em>lmd</em> lesson 1 point 4</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[lmd lesson 1 point 4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div data-pid="16" id="p16" style="margin-top: 0; margin-bottom: 8px">4. <strong>Be observant.</strong> Ask yourself:</div><ol class="du-listStyleType--lowerAlpha du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="17" id="p17">               ‘What is the person currently doing? What might he be thinking about?’</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="18" id="p18">               ‘What do the person’s clothing, appearance, or home tell me about his beliefs or culture?’</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="19" id="p19">               ‘Is this a good time to talk to the person?’</p>
+</li></ol></td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="21" id="p21"><strong>5. Following Up</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt34">
+<p data-pid="22" id="p22">(4 min.) HOUSE TO HOUSE. Talk to a family member other than the one who originally showed interest. (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/6/0"><em>lmd</em> lesson 9 point 3</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[lmd lesson 9 point 3]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">3. <strong>Listen carefully.</strong> Allow the person to express himself. Do not interrupt him or quickly dismiss his feelings, concerns, or objections. By paying attention, you show him that you care about what he thinks.</td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-color--gold-700 du-margin-top--8 du-margin-bottom--0" data-pid="23" id="p23"><strong>6. Making Disciples</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt36">
+<p data-pid="24" id="p24">(5 min.) Help your student prepare to witness to a relative. (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/7/0"><em>lmd</em> lesson 12 point 3</a>)</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[lmd lesson 12 point 3]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div data-pid="13" id="p13" style="margin-top: 0; margin-bottom: 8px">3. <strong>Help your student set and reach goals.</strong></div><ol class="du-listStyleType--lowerAlpha du-padding-inlineStart--10 du-padding-inlineStart-desktopOnly--12"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="14" id="p14">               Use the “Goal” feature in each lesson of <em>Enjoy Life Forever!</em></p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="15" id="p15">               Help your student identify specific steps to reach both short-term and long-term goals.</p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="16" id="p16">               Commend your student regularly for his progress.</p>
+</li></ol></td></tr></tbody></table></div>
+</div>
+<div class="dc-icon--sheep dc-icon-layout--top dc-icon-bgColor--red-600 dc-icon-color--white dc-icon-margin-inlineEnd--8 dc-icon-padding--5 dc-icon-size--baseMinus1 du-fontSize--basePlus2 du-borderStyle-bottom--solid du-borderColor--borderDefault du-borderWidth--1 du-margin-top--12 du-margin-bottom--2 du-padding-bottom--2" id="tt37">
+<h2 class="du-fontSize--base du-color--maroon-600 du-margin-vertical--0" data-pid="25" id="p25"><span aria-hidden="true" class="pageNum" data-before-text="13" data-no="13" id="page13"></span><strong>LIVING AS CHRISTIANS</strong></h2>
+</div>
+<h3 class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-horizontal--8 du-fontSize--base" data-pid="26" id="p26"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/8/0"><strong>Song 139</strong></a></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Song 139]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="170" data-no="170" id="page170"></span><strong>SONG 139</strong></p>
+<h1 data-pid="2" id="p2"><strong>See Yourself When All Is New</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/0/0">Revelation 21:1-5</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">Just see yourself, just see me too;</p>
+<p class="sz" data-pid="5" id="p5">Just see us all in a world that is new.</p>
+<p class="sp" data-pid="6" id="p6">Think how you’ll feel, how it will be,</p>
+<p class="sz" data-pid="7" id="p7">To live in peace, to be truly free.</p>
+<p class="sp" data-pid="8" id="p8">No evil one will then prevail;</p>
+<p class="sz" data-pid="9" id="p9">Rule by our God cannot ever fail.</p>
+<p class="sp" data-pid="10" id="p10">The time will have come for a new earthly start,</p>
+<p class="sz" data-pid="11" id="p11">The song of our praises</p>
+<p class="sz" data-pid="12" id="p12">will pour out from our heart:</p>
+<div class="chorus"><p class="se" data-pid="13" id="p13">(CHORUS)</p>
+<p class="sp" data-pid="14" id="p14">“We thank you, our God, for all you have done.</p>
+<p class="sz" data-pid="15" id="p15" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All things are new by the rule of your Son.</p>
+<p class="sp" data-pid="16" id="p16">The fullness of our heart overflows in our song;</p>
+<p class="sz" data-pid="17" id="p17" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All glory and honor and praise to you belong.”</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="18" id="p18"><span aria-hidden="true" class="pageNum" data-before-text="171" data-no="171" id="page171"></span>Now see yourself, and see me too;</p>
+<p class="sz" data-pid="19" id="p19">And look ahead to a world that is new.</p>
+<p class="sp" data-pid="20" id="p20">No sight we see, no sound we hear</p>
+<p class="sz" data-pid="21" id="p21">Will cause alarm or give rise to fear.</p>
+<p class="sp" data-pid="22" id="p22">All has come true, just as he said;</p>
+<p class="sz" data-pid="23" id="p23">Now over mankind, his tent is spread.</p>
+<p class="sp" data-pid="24" id="p24">He now will awaken those sleeping in death;</p>
+<p class="sz" data-pid="25" id="p25">Their voices will join ours with</p>
+<p class="sz" data-pid="26" id="p26">ev’ry grateful breath:</p>
+<div class="chorus"><p class="se" data-pid="27" id="p27">(CHORUS)</p>
+<p class="sp" data-pid="28" id="p28">“We thank you, our God, for all you have done.</p>
+<p class="sz" data-pid="29" id="p29" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All things are new by the rule of your Son.</p>
+<p class="sp" data-pid="30" id="p30">The fullness of our heart overflows in our song;</p>
+<p class="sz" data-pid="31" id="p31" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">All glory and honor and praise to you belong.”</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="closingContent"><p class="se" data-pid="32" id="p32">(See also <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/0">Ps. 37:10, 11;</a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/1"> Isa. 65:17;</a><a class="b" data-bid="2-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/2"> John 5:28;</a><a class="b" data-bid="2-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102016939/1/3"> 2 Pet. 3:13</a>.)</p>
+</div>
+<p class="sb" data-pid="33" id="p33"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+<h3 class="du-fontSize--base du-color--maroon-600 du-margin-top--8 du-margin-bottom--0" data-pid="27" id="p27"><strong>7. Imagine the Outcome</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt42">
+<div class="du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt43">
+<p data-pid="28" id="p28">(15 min.) Discussion.</p>
+</div>
+<p data-pid="29" id="p29">Jehovah told unfaithful Israel: “I will bring upon you the results of your own ways, and you will suffer the consequences of your detestable deeds.” (<a class="b" data-bid="6-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/5/0">Eze 7:4</a>) What lesson can we learn?</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Eze 7:4]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v26-7-4-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070130/20697">4 </a>My eye will not feel sorry for you; nor will I feel compassion,<a class="b" data-bid="137-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/136">+</a> for I will bring upon you the results of your own ways, and you will suffer the consequences of your detestable deeds.<a class="b" data-bid="138-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/137">+</a> And you will have to know that I am Jehovah.’<a class="b" data-bid="139-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070130/138">+</a></span></td></tr></tbody></table></div>
+<p data-pid="30" id="p30">Before embarking on a course of action, we are wise to imagine the outcome. (<a class="b" data-bid="7-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/6/0">De 32:29</a>) For example, when tempted to engage in serious wrongdoing, we should stop and think of the blessings that we enjoy from keeping our integrity and the consequences that we would suffer if we were to succumb to the temptation.​—<a class="b" data-bid="8-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/7/0">Isa 59:2</a>.</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[De 32:29]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v5-32-29-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070109/5787">29 </a>If only they were wise!<a class="b" data-bid="1137-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070109/1136">+</a> They would ponder over this.<a class="b" data-bid="1138-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070109/1137">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v5-32-29-2">They would think about their outcome.<a class="b" data-bid="1139-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070109/1138">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Isa 59:2]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-59-2-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070127/18918">2 </a>No, your own errors have separated you from your God.<a class="b" data-bid="1677-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070127/1676">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-59-2-2">Your sins have made him hide his face from you,</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v23-59-2-3">And he refuses to hear you.<a class="b" data-bid="1678-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070127/1677">+</a></span></div></td></tr></tbody></table></div>
+<p data-pid="31" id="p31"><span class="du-color--maroon-600"><strong>Read</strong></span> <a class="b" data-bid="9-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/8/0"><strong>Proverbs 27:11</strong></a> <span class="du-color--maroon-600"><strong>and</strong></span> <a class="b" data-bid="10-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/9/0"><strong>Philippians 4:7</strong></a><strong>.</strong> Then ask the audience:</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Proverbs 27:11]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-27-11-1"><a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070124/17296">11 </a>Be wise, my son, and make my heart rejoice,<a class="b" data-bid="870-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/869">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v20-27-11-2">So that I can make a reply to him who taunts me.<a class="b" data-bid="871-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070124/870">+</a></span></div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Philippians 4:7]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><span class="v" id="v50-4-7-1"><a class="vl vx vp study" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070154/29541">7 </a>and the peace<a class="b" data-bid="106-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/105">+</a> of God that surpasses all understanding will guard your hearts<a class="b" data-bid="107-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070154/106">+</a> and your mental powers by means of Christ Jesus.</span></td></tr></tbody></table></div>
+<ul><li><p data-pid="32" id="p32">  What blessings do we enjoy from keeping our integrity?</p>
+
+</li>
+</ul>
+<p data-pid="34" id="p34"><span class="du-color--maroon-600"><strong>Read</strong></span> <a class="b" data-bid="11-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/202026408/10/0"><strong>Psalm 38:3-8</strong></a><strong>.</strong> Then ask the audience:</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Psalm 38:3-8]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-3-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14527">3 </a>My whole body is sick<a class="fn" data-fnid="238" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/237" id="footnotesource238">*</a><em> (Footnote: Lit., “There is no sound spot in my flesh.”)</em> because of your indignation.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-3-2">There is no peace within my bones because of my sin.<a class="b" data-bid="750-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/749">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-4-1"> <a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14528">4 </a>For my errors loom over my head;<a class="b" data-bid="751-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/750">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-4-2">Like a heavy burden, they are too much for me to bear.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-5-1"> <a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14529">5 </a>My wounds stink and fester</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-5-2">Because of my foolishness.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-6-1"> <a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14530">6 </a>I am distressed and extremely downcast;</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-6-2">I walk around sad all day long.</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-7-1"> <a class="vl vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14531">7 </a>There is a burning within me;<a class="fn" data-fnid="239" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/238" id="footnotesource239">*</a><em> (Footnote: Lit., “My loins are full of burning.”)</em></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-7-2">My whole body is sick.<a class="b" data-bid="752-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1001070123/751">+</a></span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-8-1"> <a class="vl vx vp" href="https://wol.jw.org/en/wol/dx/r1/lp-e/1001070123/14532">8 </a>I have grown numb and become completely crushed;</span></div><div style="margin-top: 0; margin-bottom: 8px"><span class="v" id="v19-38-8-2">My anguished heart makes me groan aloud.<a class="fn" data-fnid="240" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1001070123/239" id="footnotesource240">*</a><em> (Footnote: Or “roar.”)</em></span></div></td></tr></tbody></table></div>
+<ul><li><p data-pid="35" id="p35">  What bad consequences of giving in to sin might we imagine?</p>
+
+</li>
+</ul>
+</div>
+<div class="north_center" id="f2">
+<figure>
+<img alt="A woman hiking on a trail comes to a crossroads with two paths." class="north_center" data-img-small-src="/en/wol/mp/r1/lp-e/mwb26/2026/470" src="https://wol.jw.org/en/wol/mp/r1/lp-e/mwb26/2026/471" style="max-width: min(100%, 700px); height: auto;"/>
+<div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Image Description]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">A woman hiking on a trail comes to a crossroads with two paths.</td></tr></tbody></table></div></figure>
+</div>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6" id="tt59">
+<p data-pid="37" id="p37"><a data-video="webpubvid://?pub=osg&amp;track=16&amp;langwritten=E" href="https://www.jw.org/finder?lank=pub-osg_16_VIDEO&amp;wtlocale=E"><strong>Play the VIDEO</strong></a> <strong><em>Imagine the Time.</em></strong> Then ask the audience:</p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Video Transcript] Imagine the Time (video duration: 3:37)</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div style="margin-top: 0; margin-bottom: 8px">Life is hard, and it wears us down. There’s not enough to go around. I close my eyes, and there I see That ev’ry hope has come to be. Imagine the time when there’s no more pain, When life’s so good and we are young again. Imagine the time when we wake up and say, “Thank you, thank you for this new life and this brand new day!” Not a sound has ever touched my ears, And eyes grow dim with passing years.</div><div style="margin-top: 0; margin-bottom: 8px">But ears will hear when music plays. And eyes will see each brand new day. Imagine the time when there’s no more pain, When life’s so good and we are young again. Imagine the time when we wake up and say, “Thank you, thank you for this new life and this brand new day!” I might not be the way I want to be. But one day soon, I’ll be running free! Imagine the time when there’s no more pain, When life’s so good and we are young again.</div><div style="margin-top: 0; margin-bottom: 8px">Imagine the time when we’re dancing out the door! Ev’ry day is better than before. Imagine the time when there’s no more pain, When life’s so good and we are young again. Imagine the time when we wake up and say, “Thank you, thank you for this brand new day!”</div></td></tr></tbody></table></div>
+<ul><li><p data-pid="38" id="p38">  What future blessings do you look forward to receiving in the new world?</p>
+
+</li>
+</ul>
+</div>
+<h3 class="du-fontSize--base du-color--maroon-600 du-margin-top--8 du-margin-bottom--0" data-pid="40" id="p40"><strong>8. Congregation Bible Study</strong></h3>
+<div class="du-margin-inlineStart--5 du-margin-inlineStart-desktopOnly--6 du-color--textSubdued du-margin-top--1 du-margin-children-vertical--0" id="tt68">
+<p data-pid="41" id="p41">(30 min.) <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/9/0"><em>wcg</em> intro to section 2,</a><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0"> timeline</a>, and <a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/11/0">chap. 22</a></p><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[wcg intro to section 2,]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="contextTtl du-color--gold-700" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="102" data-no="102" id="page102"></span><strong>SECTION 2</strong></div><h1 class="du-color--coolGray-600" data-pid="2" id="p2"><strong>From the Days of the Kings to the Rebuilding of Jerusalem</strong></h1><div data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">This section covers a period of some six centuries. We start with Jonathan, the son of King Saul; then we discuss David, the first truly faithful king of Israel. We come down to the time when God’s people returned from exile in Babylon and rebuilt Jerusalem. We will find encouragement in the examples of Abigail, Nathan, Elijah, Daniel, Esther, Nehemiah, and others. They faced such challenges as ruling over Jehovah’s rebellious people, coping with the sins of rulers who went astray, and standing up for the truth when God’s chosen nation drifted into apostasy and wickedness.</div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[timeline]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><h1 class="du-color--coolGray-600 du-margin-top--10" data-pid="1" id="p1"><span aria-hidden="true" class="pageNum" data-before-text="104" data-no="104" id="page104"></span><strong>Section 2 Timeline</strong></h1><div data-pid="2" id="p2" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="105" data-no="105" id="page105"></span><strong>From the Days of the Kings to the Rebuilding of Jerusalem</strong></div><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="3" id="p3"><strong>United Kingdom</strong></h2><div data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px"><strong>PERSON</strong></div><div data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px"><strong>DATE</strong></div><div data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px">Samuel</div><div data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px">1180*-1080* B.C.E.</div><div data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px">Jonathan</div><div data-pid="9" id="p9" style="margin-top: 0; margin-bottom: 8px">1138*-1078* B.C.E.</div><div data-pid="10" id="p10" style="margin-top: 0; margin-bottom: 8px">David</div><div data-pid="11" id="p11" style="margin-top: 0; margin-bottom: 8px">1107-1037 B.C.E.</div><div data-pid="12" id="p12" style="margin-top: 0; margin-bottom: 8px">Abigail, Nathan<a class="fn" data-fnid="1" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102025964/0" id="footnotesource1">a</a><em> (Footnote: b c These lifespans are consolidated into a single line.)</em></div><div data-pid="13" id="p13" style="margin-top: 0; margin-bottom: 8px">1100*-1000* B.C.E.</div><div data-pid="14" id="p14" style="margin-top: 0; margin-bottom: 8px">Mephibosheth</div><div data-pid="15" id="p15" style="margin-top: 0; margin-bottom: 8px">1083*-1000* B.C.E.</div><div data-pid="16" id="p16" style="margin-top: 0; margin-bottom: 8px">*Approximate date.</div><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="17" id="p17"><strong>Divided Kingdom</strong></h2><div data-pid="18" id="p18" style="margin-top: 0; margin-bottom: 8px"><strong>PERSON</strong></div><div data-pid="19" id="p19" style="margin-top: 0; margin-bottom: 8px"><strong>DATE</strong></div><div data-pid="20" id="p20" style="margin-top: 0; margin-bottom: 8px">Jehoiada</div><div data-pid="21" id="p21" style="margin-top: 0; margin-bottom: 8px">1005*-875* B.C.E.</div><div data-pid="22" id="p22" style="margin-top: 0; margin-bottom: 8px">Asa</div><div data-pid="23" id="p23" style="margin-top: 0; margin-bottom: 8px">1000*-937 B.C.E.</div><div data-pid="24" id="p24" style="margin-top: 0; margin-bottom: 8px">Elijah, Widow of Zarephath<a class="fn" data-fnid="2" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102025964/1" id="footnotesource2">b</a><em> (Footnote: b c These lifespans are consolidated into a single line.)</em></div><div data-pid="25" id="p25" style="margin-top: 0; margin-bottom: 8px">970*-900* B.C.E.</div><div data-pid="26" id="p26" style="margin-top: 0; margin-bottom: 8px">Elisha</div><div data-pid="27" id="p27" style="margin-top: 0; margin-bottom: 8px">950*-850* B.C.E.</div><div data-pid="28" id="p28" style="margin-top: 0; margin-bottom: 8px">Little Israelite Girl</div><div data-pid="29" id="p29" style="margin-top: 0; margin-bottom: 8px">925*-825* B.C.E.</div><div data-pid="30" id="p30" style="margin-top: 0; margin-bottom: 8px">Hezekiah</div><div data-pid="31" id="p31" style="margin-top: 0; margin-bottom: 8px">771-716 B.C.E.</div><div data-pid="32" id="p32" style="margin-top: 0; margin-bottom: 8px">Manasseh</div><div data-pid="33" id="p33" style="margin-top: 0; margin-bottom: 8px">728-661 B.C.E.</div><div data-pid="34" id="p34" style="margin-top: 0; margin-bottom: 8px">Josiah</div><div data-pid="35" id="p35" style="margin-top: 0; margin-bottom: 8px">667-628 B.C.E.</div><div data-pid="36" id="p36" style="margin-top: 0; margin-bottom: 8px">*Approximate date.</div><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="37" id="p37"><strong>Exile to Babylon</strong></h2><div data-pid="38" id="p38" style="margin-top: 0; margin-bottom: 8px"><strong>PERSON</strong></div><div data-pid="39" id="p39" style="margin-top: 0; margin-bottom: 8px"><strong>DATE</strong></div><div data-pid="40" id="p40" style="margin-top: 0; margin-bottom: 8px">Daniel, Hananiah, Mishael, Azariah<a class="fn" data-fnid="3" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102025964/2" id="footnotesource3">c</a><em> (Footnote: b c These lifespans are consolidated into a single line.)</em></div><div data-pid="41" id="p41" style="margin-top: 0; margin-bottom: 8px">635*-535* B.C.E.</div><div data-pid="42" id="p42" style="margin-top: 0; margin-bottom: 8px">*Approximate date.</div><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="43" id="p43"><strong>Postexilic Period</strong></h2><div data-pid="44" id="p44" style="margin-top: 0; margin-bottom: 8px"><strong>PERSON</strong></div><div data-pid="45" id="p45" style="margin-top: 0; margin-bottom: 8px"><strong>DATE</strong></div><div data-pid="46" id="p46" style="margin-top: 0; margin-bottom: 8px">Esther</div><div data-pid="47" id="p47" style="margin-top: 0; margin-bottom: 8px">515*-415* B.C.E.</div><div data-pid="48" id="p48" style="margin-top: 0; margin-bottom: 8px">Nehemiah</div><div data-pid="49" id="p49" style="margin-top: 0; margin-bottom: 8px">485*-385* B.C.E.</div><div data-pid="50" id="p50" style="margin-top: 0; margin-bottom: 8px">*Approximate date.</div><h2 class="du-color--gold-700 du-margin-top--0" data-pid="51" id="p51"><strong>Major Events</strong></h2><div data-pid="52" id="p52" style="margin-top: 0; margin-bottom: 8px"><strong>1600</strong><a class="fn" data-fnid="4" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102025964/3" id="footnotesource4">d</a><em> (Footnote: e Approximate date.)</em> <strong>B.C.E.</strong></div><div data-pid="53" id="p53" style="margin-top: 0; margin-bottom: 8px">WORLD POWER: Egypt</div><div data-pid="54" id="p54" style="margin-top: 0; margin-bottom: 8px"><strong>1027 B.C.E.</strong></div><div data-pid="55" id="p55" style="margin-top: 0; margin-bottom: 8px">Solomon’s temple completed</div><div data-pid="56" id="p56" style="margin-top: 0; margin-bottom: 8px"><strong>997 B.C.E.</strong></div><div data-pid="57" id="p57" style="margin-top: 0; margin-bottom: 8px">Israel divided into two kingdoms</div><div data-pid="58" id="p58" style="margin-top: 0; margin-bottom: 8px"><strong>After 874</strong><a class="fn" data-fnid="5" href="https://wol.jw.org/en/wol/fn/r1/lp-e/1102025964/4" id="footnotesource5">e</a><em> (Footnote: e Approximate date.)</em> <strong>B.C.E.</strong></div><div data-pid="59" id="p59" style="margin-top: 0; margin-bottom: 8px">WORLD POWER: Assyria</div><div data-pid="60" id="p60" style="margin-top: 0; margin-bottom: 8px"><strong>740 B.C.E.</strong></div><div data-pid="61" id="p61" style="margin-top: 0; margin-bottom: 8px">Assyria defeats ten-tribe kingdom</div><div data-pid="62" id="p62" style="margin-top: 0; margin-bottom: 8px"><strong>625 B.C.E.</strong></div><div data-pid="63" id="p63" style="margin-top: 0; margin-bottom: 8px">WORLD POWER: Babylon</div><div data-pid="64" id="p64" style="margin-top: 0; margin-bottom: 8px"><strong>607 B.C.E.</strong></div><div data-pid="65" id="p65" style="margin-top: 0; margin-bottom: 8px">Nebuchadnezzar destroys Jerusalem</div><div data-pid="66" id="p66" style="margin-top: 0; margin-bottom: 8px"><strong>539 B.C.E.</strong></div><div data-pid="67" id="p67" style="margin-top: 0; margin-bottom: 8px">WORLD POWER: Medo-Persia</div><div data-pid="68" id="p68" style="margin-top: 0; margin-bottom: 8px"><strong>537 B.C.E.</strong></div><div data-pid="69" id="p69" style="margin-top: 0; margin-bottom: 8px">Jews released from Babylon</div><div data-pid="70" id="p70" style="margin-top: 0; margin-bottom: 8px"><strong>515 B.C.E.</strong></div><div data-pid="71" id="p71" style="margin-top: 0; margin-bottom: 8px">Temple rebuilt in Jerusalem</div><div data-pid="72" id="p72" style="margin-top: 0; margin-bottom: 8px"><strong>455 B.C.E.</strong></div><div data-pid="73" id="p73" style="margin-top: 0; margin-bottom: 8px">Jerusalem’s walls completed</div><div data-pid="75" id="p75" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0#footnotesource1">a</a> <a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0#footnotesource2">b</a> <a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0#footnotesource3">c</a> These lifespans are consolidated into a single line.</div><div data-pid="76" id="p76" style="margin-top: 0; margin-bottom: 8px"><a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0#footnotesource4">d</a> <a class="fn-symbol" href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/10/0#footnotesource5">e</a> Approximate date.</div></td></tr></tbody></table><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[chap. 22]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;"><div class="contextTtl du-letterSpacing--1 du-color--gold-700 du-borderColor--gold-400 du-borderStyle-bottom--solid du-borderWidth--1 du-padding-vertical--2" data-pid="1" id="p1" style="margin-top: 0; margin-bottom: 8px"><span aria-hidden="true" class="pageNum" data-before-text="106" data-no="106" id="page106"></span><strong>22</strong> JONATHAN</div><h1 class="du-color--coolGray-600 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="2" id="p2"><strong>His Loyalty Called for Courage</strong></h1><div data-pid="3" id="p3" style="margin-top: 0; margin-bottom: 8px">TWO men, both of them armed, climbed swiftly up a steep, rocky incline. They were attacking an entire garrison of Philistine soldiers. In the lead was Jonathan, the son of Israel’s first king, Saul. Following Jonathan was his brave armor-bearer, who had been spurred on by Jonathan’s words: “Nothing can hinder Jehovah from saving by many or by few.” Jehovah soon proved Jonathan right​—those 2 men struck down about 20 soldiers! And that paved the way for an even greater victory for God’s people.</div><div data-pid="4" id="p4" style="margin-top: 0; margin-bottom: 8px">On its own, that account marks Jonathan as a man of outstanding courage. But he showed that quality many times in his life. He was a profoundly loyal man, and loyalty often calls for courage. Jonathan was a loyal son to Saul, but in time Saul went bad, turning disobedient to Jehovah. Jonathan needed courage to put his loyalty to Jehovah first.</div><div data-pid="5" id="p5" style="margin-top: 0; margin-bottom: 8px">Decades later, when Jonathan was likely nearing 50 years of age, he befriended young David. That youth had just killed the Philistine giant Goliath. No doubt, Saul and all the people heaped praise on David. How did Jonathan feel? He showed not a trace of jealousy. On the contrary, he gave his own fighting gear to David, including his bow. That was a remarkable gift, for it seems that Jonathan was a renowned archer. Though Jonathan was some 30 years older than David, they made a vow of friendship that neither man ever broke.</div><div data-pid="52" id="p52" style="margin-top: 0; margin-bottom: 8px"><strong>Jonathan had to put his loyalty to his God above loyalty to his own father</strong></div><div data-pid="6" id="p6" style="margin-top: 0; margin-bottom: 8px">Saul too loved David at first. Soon, though, his love withered and turned to bitter jealousy. He expected Jonathan to follow suit. But Jonathan remained David’s loyal friend, even though Jehovah had selected David to be Israel’s next king instead of him. When Saul said that he intended to put David to death, Jonathan stood up for his friend. That took great courage. Though Saul was advanced in years, he was still a mighty warrior. Once when Jonathan came to his friend’s defense, Saul hurled a spear at him, his own son! The king missed his target, but Jonathan felt deeply hurt nonetheless. He loyally went to David and told him of Saul’s murderous intentions. Jonathan also entrusted the care of his <span aria-hidden="true" class="pageNum" data-before-text="107" data-no="107" id="page107"></span>own family to David should the need ever arise.</div><div data-pid="7" id="p7" style="margin-top: 0; margin-bottom: 8px">Saul forced David to become a fugitive. The king even used his army to chase David, forcing him to flee from one hiding place to another. Did Jonathan join in those military campaigns? The Bible never mentions such a thing, and it seems highly improbable. On one occasion, Jonathan learned where David was hiding, and he went to see his friend. Why? We read that Jonathan “helped him find strength in Jehovah.” He told David: “Do not be afraid, for my father Saul will not find you; you will be king over Israel, and I will become second to you.” The two friends then parted; it was the last time they met.</div><div data-pid="8" id="p8" style="margin-top: 0; margin-bottom: 8px">Not long afterward, Jonathan was fighting loyally at his father’s side against the real enemy, an army of Philistines. But Saul had become a wicked apostate by this time, even resorting to spiritism. Jehovah’s blessing was not with Saul. The king was wounded, and then he killed himself. Three of his sons, including Jonathan, died in battle that day.</div><div data-pid="9" id="p9" style="margin-top: 0; margin-bottom: 8px">David was grief-stricken. He composed a dirge to express his mourning and his love for his dear friend. He called it “The Bow,” possibly in honor of the gift Jonathan had given him years earlier. “I am distressed over you, my brother Jonathan; you were very dear to me,” David wrote. He honored his vow to his fallen friend. After David became king, he searched out any of Jonathan’s relatives and he found a crippled son. David took that son, Mephibosheth, to live nearby in Jerusalem and cared for him from then on.</div><h3 class="du-color--gold-700 du-borderStyle-top--solid du-borderColor--gold-400 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="10" id="p10"><strong>Read the Bible account:</strong></h3><ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="11" id="p11"> <a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/0"><strong>1 Samuel 13:2,</strong></a><a class="b" data-bid="1-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/1"> <strong>19-23;</strong></a><a class="b" data-bid="1-3" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/2"> <strong>14:1-15;</strong></a><a class="b" data-bid="1-4" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/3"> <strong>16:21;</strong></a><a class="b" data-bid="1-5" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/4"> <strong>18:1-9;</strong></a><a class="b" data-bid="1-6" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/5"> <strong>19:4-6;</strong></a><a class="b" data-bid="1-7" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/6"> <strong>20:1-42;</strong></a><a class="b" data-bid="1-8" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/7"> <strong>23:16-18;</strong></a><a class="b" data-bid="1-9" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/8"> <strong>28:6-8;</strong></a><a class="b" data-bid="1-10" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/0/9"> <strong>31:1-6</strong></a></p>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="12" id="p12"> <a class="b" data-bid="2-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/1/0"><strong>2 Samuel 1:17-27;</strong></a><a class="b" data-bid="2-2" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102025922/1/1"> <strong>9:1-7</strong></a></p>
+</li></ul><h3 class="du-color--gold-700 du-borderStyle-top--solid du-borderColor--gold-400 du-borderWidth--2 du-margin-top--4 du-margin-top-desktopOnly--8 du-padding-top--2" data-pid="13" id="p13"><strong>For discussion:</strong></h3><div data-pid="14" id="p14" style="margin-top: 0; margin-bottom: 8px"><strong>In what ways did Jonathan show courage?</strong></div><h2 class="du-color--gold-700 du-borderStyle-top--solid du-borderColor--gold-400 du-borderWidth--10 du-margin-top--8 du-margin-top-desktopOnly--12 du-padding-top--2" data-pid="16" id="p16"><span aria-hidden="true" class="pageNum" data-before-text="108" data-no="108" id="page108"></span><strong>Dig Deeper</strong></h2><ol class="du-listStyleType--source"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="17" id="p17"><strong>Who were the Philistines?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025922/0/0"><em>w95</em> 2/1 31</a>)</p>
+
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="19" id="p19"><strong>How does the word “pim” testify to the accuracy of this account?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025922/1/0"><em>w05</em> 3/15 29</a>) <span class="du-color--gold-700"><strong>A</strong></span></p>
+
+<div class="south_center" id="f3">
+<figure>
+<img alt="Someone holding a pim weight stone in the palm of his hand." class="south_center" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/540" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/541" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="54" id="p54"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--gold-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>A</strong></span><span class="dc-screenReaderText"><strong>:</strong> </span>A pim weight stone</p>
+</figcaption>
+</figure>
+</div>
+</li></ol><ol class="du-listStyleType--source"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="21" id="p21"><strong>What might have made it difficult to cross the ravine pass of Michmash? What may have helped Jonathan to do so?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025922/2/0"><em>it</em> “Michmas[h]” ¶4</a>) <span class="du-color--gold-700"><strong>B</strong></span></p>
+
+</li></ol><div class="dc-screenReaderText imgCredit" data-pid="58" id="p58" style="margin-top: 0; margin-bottom: 8px">Todd Bolen/​BiblePlaces.com</div><div data-pid="56" id="p56" style="margin-top: 0; margin-bottom: 8px"><strong>Picture B:</strong> Possible location of the ravine pass of Michmash</div><div data-pid="23" id="p23" style="margin-top: 0; margin-bottom: 8px"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--gold-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>B</strong></span><span class="dc-screenReaderText"><strong>:</strong> </span>Possible location of the ravine pass of Michmash</div><div data-pid="24" id="p24" style="margin-top: 0; margin-bottom: 8px"><span class="imgCredit du-color--white">Todd Bolen/​BiblePlaces.com</span></div><ol class="du-listStyleType--source"><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="25" id="p25"><strong>To what extent did David go to keep his promise to care for Jonathan’s family?</strong> (<a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025922/3/0"><em>it</em> “Mephibosheth” No. 2 ¶1</a>)</p>
+
+</li></ol><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="27" id="p27"><span aria-hidden="true" class="pageNum" data-before-text="109" data-no="109" id="page109"></span><strong>Reflect on the Lessons</strong></h2><ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="28" id="p28">  Jonathan put his loyalty to Jehovah ahead of his loyalty to Saul. In what situations might we face a similar conflict of loyalties? <span class="du-color--gold-700"><strong>C</strong></span></p>
+
+<div class="south_center" id="f5">
+<figure>
+<img alt="A sister thinking deeply while her husband kneels before a Buddhist altar at their home." class="south_center" data-img-small-src="/en/wol/mp/r1/lp-e/wcg/2025/546" src="https://wol.jw.org/en/wol/mp/r1/lp-e/wcg/2025/547" style="max-width: min(100%, 700px); height: auto;"/>
+<figcaption class="figcaption du-clearfix du-margin--0 du-padding-top--3 du-margin-children--0">
+<p data-pid="60" id="p60"><span class="dc-screenReaderText"><strong>Picture</strong> </span><span class="du-bgColor--gold-600 du-color--white du-fontSize--basePlus2 du-float--inlineStart du-margin-inlineEnd--3 du-padding-vertical--1 du-padding-horizontal--3"><strong>C</strong></span></p>
+</figcaption>
+</figure>
+</div>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="30" id="p30">  What does Jonathan’s relationship with David teach you about . . .</p>
+<ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="31" id="p31">  friendship?</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="33" id="p33">  humility?</p>
+
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="35" id="p35">  loyalty?</p>
+
+</li>
+</ul>
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="37" id="p37">  In what other ways might you imitate the courage of Jonathan?</p>
+
+</li></ul><h2 class="du-color--gold-700 du-margin-top--8 du-margin-top-desktopOnly--12" data-pid="39" id="p39"><strong>Meditate on the Bigger Picture</strong></h2><ul><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="40" id="p40">  What does this account teach me about Jehovah?</p>
+
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="42" id="p42">  How does the account tie in with Jehovah’s purposes?</p>
+
+</li><li style="line-height: 1.5; margin-bottom: 15px"><p data-pid="44" id="p44">  What would I like to ask Jonathan in the resurrection?</p>
+
+</li></ul><h2 class="du-color--gold-700 du-margin-top--0" data-pid="46" id="p46"><strong>Learn More</strong></h2><div data-pid="47" id="p47" style="margin-top: 0; margin-bottom: 8px">What made Jonathan and David such close friends, and how can we enjoy similar friendships today?</div><div data-pid="48" id="p48" style="margin-top: 0; margin-bottom: 8px"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/1102025922/4/0"><strong>“Keep Cultivating Tender Affection”</strong> (<em>w21.01</em> 20-25)</a></div><div data-pid="49" id="p49" style="margin-top: 0; margin-bottom: 8px">Help your children to understand events and lessons from the life of Jonathan.</div><div data-pid="50" id="p50" style="margin-top: 0; margin-bottom: 8px"><a class="fb" href="https://www.jw.org/finder?docID=502012440&amp;prefer=content&amp;wtlocale=E"><strong>“Jonathan”</strong> (Web Bible character card)</a></div></td></tr></tbody></table></div>
+</div>
+<h3 class="du-fontSize--base du-borderStyle-top--solid du-borderColor--borderDefault du-borderWidth--2 du-margin-top--12 du-padding-top--4 du-padding-top-desktopOnly--5" data-pid="42" id="p42"><strong>Concluding Comments</strong> <span class="du-fontWeight--normal">(3 min.)</span> <strong>|</strong> <span class="dc-icon--music dc-icon-size--basePlus1 dc-icon-margin-inlineStart--2 dc-icon-margin-inlineEnd--8"><a href="https://wol.jw.org/en/wol/pc/r1/lp-e/202026408/12/0"><strong>Song 154</strong></a></span> <strong>and Prayer</strong></h3><div class="inserted-reference-container"><table class="note-card-table" style="width: calc(100% - 30px); border-collapse: separate; border-spacing: 0; margin: 12px 0 12px 30px; background-color: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px;"><thead><tr><th class="note-card-header" style="background-color: #e2e6ea; padding: 6px 16px; border-bottom: 1px solid #dee2e6; font-size: 1em; color: #495057; font-weight: bold; text-align: left; border-top-left-radius: 7px; border-top-right-radius: 7px;">[Song 154]</th></tr></thead><tbody><tr><td class="note-card-body" style="padding: 12px 16px; font-size: 1.15em; border-bottom-left-radius: 7px; border-bottom-right-radius: 7px; color: #212529;">
+<header>
+<p class="contextTtl" data-pid="1" id="p1"><strong>SONG 154</strong></p>
+<h1 data-pid="2" id="p2"><strong>Unfailing Love</strong></h1>
+</header> 
+<p class="themeScrp" data-pid="3" id="p3">(<a class="b" data-bid="1-1" href="https://wol.jw.org/en/wol/bc/r1/lp-e/1102022954/0/0">1 Corinthians 13:8</a>)</p>
+<div class="bodyTxt">
+<ol><li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="4" id="p4">Look around us now;</p>
+<p class="sz" data-pid="5" id="p5">See the love on each face—</p>
+<p class="sp" data-pid="6" id="p6">Out there in the world, hard to find.</p>
+<p class="sp" data-pid="7" id="p7">All these faithful friends</p>
+<p class="sz" data-pid="8" id="p8">With the love they all show,</p>
+<p class="sp" data-pid="9" id="p9">Glad to leave that old world behind.</p>
+<div class="chorus"><p class="se" data-pid="10" id="p10">(PRE-CHORUS)</p>
+<p class="sp" data-pid="11" id="p11">Love never fails; that’s promised.</p>
+<p class="sz" data-pid="12" id="p12" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">It always will endure.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="13" id="p13">(CHORUS)</p>
+<p class="sp" data-pid="14" id="p14">Love—unfailing love—</p>
+<p class="sz" data-pid="15" id="p15" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="16" id="p16">That’s what he is.</p>
+<p class="sp" data-pid="17" id="p17">Love—unfailing love—</p>
+<p class="sz" data-pid="18" id="p18" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="19" id="p19">And the love here today,</p>
+<p class="sz" data-pid="20" id="p20" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay—</p>
+<p class="sp" data-pid="21" id="p21">Unfailing love.</p>
+</div>
+</li>
+<li style="line-height: 1.5; margin-bottom: 15px"><p class="sl" data-pid="22" id="p22">Though sometimes it seems</p>
+<p class="sz" data-pid="23" id="p23">Like the cares of this life</p>
+<p class="sp" data-pid="24" id="p24">Weigh us down and feel hard to bear,</p>
+<p class="sp" data-pid="25" id="p25">Giving brings us joy</p>
+<p class="sz" data-pid="26" id="p26">When we share faith and hope,</p>
+<p class="sp" data-pid="27" id="p27">Comforted by God’s loving care.</p>
+<div class="chorus"><p class="se" data-pid="28" id="p28">(PRE-CHORUS)</p>
+<p class="sp" data-pid="29" id="p29">Love will remain; that’s promised.</p>
+<p class="sz" data-pid="30" id="p30" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">It always will endure.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="31" id="p31">(CHORUS)</p>
+<p class="sp" data-pid="32" id="p32">Love—unfailing love—</p>
+<p class="sz" data-pid="33" id="p33" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="34" id="p34">That’s what he is.</p>
+<p class="sp" data-pid="35" id="p35">Love—unfailing love—</p>
+<p class="sz" data-pid="36" id="p36" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="37" id="p37">And the love here today,</p>
+<p class="sz" data-pid="38" id="p38" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay.</p>
+</div>
+<div class="chorus"><p class="se" data-pid="39" id="p39">(CHORUS)</p>
+<p class="sp" data-pid="40" id="p40">Love—unfailing love—</p>
+<p class="sz" data-pid="41" id="p41" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what Jehovah gives.</p>
+<p class="sp" data-pid="42" id="p42">That’s what he is.</p>
+<p class="sp" data-pid="43" id="p43">Love—unfailing love—</p>
+<p class="sz" data-pid="44" id="p44" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">That’s what we need to live.</p>
+<p class="sp" data-pid="45" id="p45">And the love here today,</p>
+<p class="sz" data-pid="46" id="p46" style="display:block; text-indent:-1em; padding-left:2.5em; margin:.2em 1em">In our heart may it stay—</p>
+<p class="sp" data-pid="47" id="p47">Unfailing love,</p>
+<p class="sp" data-pid="48" id="p48">Unfailing love,</p>
+<p class="sp" data-pid="49" id="p49">Unfailing love.</p>
+</div>
+</li>
+</ol>
+</div>
+<p class="sb" data-pid="50" id="p50"></p>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</td></tr></tbody></table></div>
+</div>
+<!-- Root element of lightbox -->
+
+<div id="questionContainer">
+<ul></ul>
+</div>
+
+</div>
+<input id="bibleDocumentNavigationChapterManyVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseFormat" type="hidden" value="{BibleBookName} {BibleChapter}:{BibleVerse}"/>
+<input id="bibleDocumentNavigationChapterVerseRangeFormat" type="hidden" value="{BibleBookName} {StartingBibleChapter}:{StartingBibleVerse}-{EndingBibleChapter}:{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterManyVerseFormat" type="hidden" value="{BibleBookName} {StartingBibleVerse}-{EndingBibleVerse}"/>
+<input id="bibleDocumentNavigationSingleChapterSingleVerseFormat" type="hidden" value="{BibleBookName} {BibleVerse}"/>
+<input id="documentNavigationMultiplePagesPositionFormat" type="hidden" value="mwb26 November p. {StartingPageNumber}-{EndingPageNumber}"/>
+<input id="documentNavigationSinglePagePositionFormat" type="hidden" value="mwb26 November p. {PageNumber}"/>
+<input id="documentDescription" type="hidden" value="mwb26 November"/>
+<input id="englishSym" type="hidden" value="mwb"/>
+<input id="pubMediaServer" type="hidden" value="https://b.jw-cdn.org/apis/pub-media/GETPUBMEDIALINKS"/>
+<input id="audioPubSym" type="hidden" value="mwb"/>
+<input id="chapNo" type="hidden" value="-1"/>
+<input id="issue" type="hidden" value="202611"/>
+<input id="docId" type="hidden" value="202026408"/>
+<input id="documentInBible" type="hidden" value=""/>
+<input id="hasRuby" type="hidden" value="false"/>
+<input id="isRuby" type="hidden" value="false"/>
+<input id="shareBaseUrl" type="hidden" value="https://www.jw.org/finder?wtlocale=E&amp;docid=202026408&amp;srctype=wol&amp;srcid=share"/>
+<input id="shareType" type="hidden" value="document"/>
+<input id="contentTitle" type="hidden" value="December 21-27"/>
+<input id="parentTitle" type="hidden" value="Our Christian Life and Ministry—Meeting Workbook—2026"/>
+<input id="contentThumbnail" type="hidden" value="/en/wol/d/r1/lp-e/202026408/thumbnail"/>
+</article>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Gather all alternate presentation elements and their images
+        const altPresElements = Array.from(document.querySelectorAll('.alternatePresentation'));
+        const altImages = altPresElements.map(el => {
+            const img = el.querySelector('img');
+            if (img) {
+                return {
+                    src: img.getAttribute('data-alt-src') || img.getAttribute('src'),
+                    title: el.querySelector('.title')?.textContent || "Image"
+                };
+            }
+            return null;
+        }).filter(Boolean);
+
+        // 2. Create Lightbox DOM structure dynamically
+        const lightbox = document.createElement('div');
+        lightbox.className = 'custom-lightbox';
+        lightbox.innerHTML = `
+            <button class="custom-lightbox-close">&times;</button>
+            <button class="custom-lightbox-nav custom-lightbox-prev">&#10094;</button>
+            <div class="custom-lightbox-content">
+                <img class="custom-lightbox-img" src="" alt="" />
+            </div>
+            <button class="custom-lightbox-nav custom-lightbox-next">&#10095;</button>
+            <div class="custom-lightbox-caption"></div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('.custom-lightbox-img');
+        const lightboxCaption = lightbox.querySelector('.custom-lightbox-caption');
+        const closeBtn = lightbox.querySelector('.custom-lightbox-close');
+        const prevBtn = lightbox.querySelector('.custom-lightbox-prev');
+        const nextBtn = lightbox.querySelector('.custom-lightbox-next');
+
+        let currentGroup = [];
+        let currentIndex = 0;
+
+        const openLightbox = (group, index) => {
+            currentGroup = group;
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const updateLightbox = () => {
+            const item = currentGroup[currentIndex];
+            if (item) {
+                lightboxImg.src = item.src;
+                if (item.title && item.title.trim() !== "" && item.title.trim() !== "Printed Edition") {
+                    lightboxCaption.textContent = item.title;
+                    lightboxCaption.style.display = 'block';
+                } else {
+                    lightboxCaption.textContent = "";
+                    lightboxCaption.style.display = 'none';
+                }
+                if (currentGroup.length > 1) {
+                    prevBtn.style.display = 'block';
+                    nextBtn.style.display = 'block';
+                } else {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'none';
+                }
+            }
+        };
+
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            lightboxImg.src = '';
+            lightboxCaption.textContent = '';
+        };
+
+        const navigate = (direction) => {
+            if (currentGroup.length <= 1) return;
+            currentIndex = (currentIndex + direction + currentGroup.length) % currentGroup.length;
+            updateLightbox();
+        };
+
+        // Event Listeners
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('custom-lightbox-content')) {
+                closeLightbox();
+            }
+        });
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigate(-1);
+            if (e.key === 'ArrowRight') navigate(1);
+        });
+
+        // Attach click handlers to alternate presentations
+        altPresElements.forEach((el, index) => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLightbox(altImages, index);
+            });
+        });
+
+        // Attach click handlers to other zoomable figure images
+        document.querySelectorAll('article figure img:not(.suppressZoom)').forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+                const src = img.getAttribute('data-alt-src') || img.getAttribute('src');
+                const title = img.getAttribute('alt') || "";
+                openLightbox([{ src, title }], 0);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
